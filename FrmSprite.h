@@ -140,7 +140,7 @@ namespace RebelionGranja
 		void cubrirPantalla()
 		{
 			System::Drawing::Rectangle zona = Screen::PrimaryScreen->Bounds;
-			this->FormBorderStyle = FormBorderStyle::None;
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = FormStartPosition::Manual;
 			this->MaximizedBounds = zona;
 			this->Bounds = zona;
@@ -168,7 +168,7 @@ namespace RebelionGranja
 
 			this->Controls->Add(this->pnlSprite);
 			this->KeyPreview = true;
-			this->FormBorderStyle = FormBorderStyle::None;
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = FormStartPosition::Manual;
 			this->MaximizedBounds = Screen::PrimaryScreen->Bounds;
 			this->Bounds = Screen::PrimaryScreen->Bounds;

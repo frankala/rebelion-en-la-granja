@@ -1237,7 +1237,7 @@
 	{
 		string escena;
 		int bola = 0, vida = 5, her = 6, jefe = 5, fj = 1, elec = 0;
-		int f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, regla;
+		int f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, regla;
 		in >> escena >> bola >> ckX >> ckY >> vida >> her >> jefe >> fj;
 		in >> f1 >> f2 >> f3 >> f4 >> f5 >> f6 >> f7 >> f8 >> f9 >> f10 >> f11 >> f12 >> f13 >> f14 >> elec >> f15 >> f16 >> regla;
 		for (int i = 0; i < 12; i++) { int v = 0; in >> v; cineVisto[i] = v != 0; }
