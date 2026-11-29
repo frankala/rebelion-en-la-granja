@@ -24,9 +24,10 @@ namespace RebelionGranja
 			if (File::Exists(guardar))
 			{
 				Button^ seguir = gcnew Button();
+				seguir->Name = L"seguir";
 				seguir->Text = L"Continuar";
 				seguir->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
-				seguir->Size = System::Drawing::Size(250, 54);
+				seguir->Size = System::Drawing::Size(280, 48);
 				seguir->FlatStyle = FlatStyle::Flat;
 				seguir->BackColor = Color::FromArgb(92, 64, 36);
 				seguir->ForeColor = Color::FromArgb(236, 226, 206);
@@ -46,6 +47,8 @@ namespace RebelionGranja
 	private:
 		System::ComponentModel::IContainer^ components;
 		Button^ btnIniciar;
+		Button^ btnNivel2;
+		Button^ btnNivel3;
 		Button^ btnSalir;
 		Drawing::Font^ fuenteTitulo;
 		Drawing::Font^ fuenteCuerpo;
@@ -54,13 +57,16 @@ namespace RebelionGranja
 		{
 			this->components = gcnew System::ComponentModel::Container();
 			this->btnIniciar = gcnew Button();
+			this->btnNivel2 = gcnew Button();
+			this->btnNivel3 = gcnew Button();
 			this->btnSalir = gcnew Button();
 			this->fuenteTitulo = gcnew Drawing::Font(L"Georgia", 32, FontStyle::Bold);
 			this->fuenteCuerpo = gcnew Drawing::Font(L"Georgia", 14, FontStyle::Regular);
 
-			this->btnIniciar->Text = L"Iniciar juego";
+			this->btnIniciar->Name = L"n1";
+			this->btnIniciar->Text = L"Nivel 1";
 			this->btnIniciar->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
-			this->btnIniciar->Size = System::Drawing::Size(250, 54);
+			this->btnIniciar->Size = System::Drawing::Size(280, 48);
 			this->btnIniciar->Location = System::Drawing::Point(0, 0);
 			this->btnIniciar->FlatStyle = FlatStyle::Flat;
 			this->btnIniciar->BackColor = Color::FromArgb(214, 168, 72);
@@ -68,9 +74,30 @@ namespace RebelionGranja
 			this->btnIniciar->Cursor = Cursors::Hand;
 			this->btnIniciar->Click += gcnew EventHandler(this, &FrmInicio::btnIniciar_Click);
 
+			this->btnNivel2->Name = L"n2";
+			this->btnNivel2->Text = L"Nivel 2";
+			this->btnNivel2->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
+			this->btnNivel2->Size = System::Drawing::Size(280, 48);
+			this->btnNivel2->FlatStyle = FlatStyle::Flat;
+			this->btnNivel2->BackColor = Color::FromArgb(92, 64, 36);
+			this->btnNivel2->ForeColor = Color::FromArgb(236, 226, 206);
+			this->btnNivel2->Cursor = Cursors::Hand;
+			this->btnNivel2->Click += gcnew EventHandler(this, &FrmInicio::btnNivel2_Click);
+
+			this->btnNivel3->Name = L"n3";
+			this->btnNivel3->Text = L"Nivel 3";
+			this->btnNivel3->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
+			this->btnNivel3->Size = System::Drawing::Size(280, 48);
+			this->btnNivel3->FlatStyle = FlatStyle::Flat;
+			this->btnNivel3->BackColor = Color::FromArgb(72, 52, 40);
+			this->btnNivel3->ForeColor = Color::FromArgb(236, 226, 206);
+			this->btnNivel3->Cursor = Cursors::Hand;
+			this->btnNivel3->Click += gcnew EventHandler(this, &FrmInicio::btnNivel3_Click);
+
+			this->btnSalir->Name = L"salir";
 			this->btnSalir->Text = L"Salir";
 			this->btnSalir->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
-			this->btnSalir->Size = System::Drawing::Size(250, 54);
+			this->btnSalir->Size = System::Drawing::Size(280, 48);
 			this->btnSalir->Location = System::Drawing::Point(0, 0);
 			this->btnSalir->FlatStyle = FlatStyle::Flat;
 			this->btnSalir->BackColor = Color::FromArgb(48, 40, 34);
@@ -81,6 +108,8 @@ namespace RebelionGranja
 			this->btnSalir->Click += gcnew EventHandler(this, &FrmInicio::btnSalir_Click);
 
 			this->Controls->Add(this->btnIniciar);
+			this->Controls->Add(this->btnNivel2);
+			this->Controls->Add(this->btnNivel3);
 			this->Controls->Add(this->btnSalir);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::Manual;
@@ -100,13 +129,17 @@ namespace RebelionGranja
 			int w = this->ClientSize.Width;
 			int h = this->ClientSize.Height;
 			if (w < 1 || h < 1) return;
-			int y = h / 2 + 150;
-			this->btnIniciar->Location = System::Drawing::Point(w / 2 - 270, y);
-			this->btnSalir->Location = System::Drawing::Point(w / 2 + 20, y);
+			int y = h / 2 + 10;
+			int x = w / 2 - 140;
+			if (y < 280) y = 280;
 			for each (Control^ control in this->Controls)
 			{
-				if (control->Text == L"Continuar")
-					control->Location = System::Drawing::Point(w / 2 - 125, y + 70);
+				if (control->Name == L"n1" || control->Name == L"n2" || control->Name == L"n3"
+					|| control->Name == L"seguir" || control->Name == L"salir")
+				{
+					control->Location = System::Drawing::Point(x, y);
+					y += 56;
+				}
 			}
 		}
 
@@ -156,28 +189,72 @@ namespace RebelionGranja
 			intro->ShowDialog();
 			delete intro;
 			if (this->IsDisposed) return;
-			abrirPartida(false);
+			abrirPartida(false, 0);
+		}
+
+		System::Void btnNivel2_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			abrirPartida(false, 2);
+		}
+
+		System::Void btnNivel3_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			abrirPartida(false, 3);
 		}
 
 		System::Void btnContinuar_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			abrirPartida(true);
+			abrirPartida(true, 0);
 		}
 
-		void abrirPartida(bool continuar)
+		String^ rutaProgreso()
 		{
+			return Path::Combine(Application::StartupPath, "datos", "progreso.txt");
+		}
+
+		String^ rutaRespaldo()
+		{
+			return Path::Combine(Application::StartupPath, "datos", "progreso_respaldo.txt");
+		}
+
+		void respaldarProgreso()
+		{
+			String^ carpeta = Path::Combine(Application::StartupPath, "datos");
+			if (!Directory::Exists(carpeta)) Directory::CreateDirectory(carpeta);
+			if (File::Exists(rutaRespaldo())) File::Delete(rutaRespaldo());
+			if (File::Exists(rutaProgreso())) File::Copy(rutaProgreso(), rutaRespaldo());
+			else File::WriteAllText(rutaRespaldo(), "");
+		}
+
+		void restaurarProgreso()
+		{
+			if (!File::Exists(rutaRespaldo())) return;
+			if (File::ReadAllText(rutaRespaldo())->Length == 0)
+			{
+				if (File::Exists(rutaProgreso())) File::Delete(rutaProgreso());
+			}
+			else File::Copy(rutaRespaldo(), rutaProgreso(), true);
+			File::Delete(rutaRespaldo());
+		}
+
+		void abrirPartida(bool continuar, int capitulo)
+		{
+			bool prueba = capitulo >= 2;
+			if (prueba) respaldarProgreso();
 			this->Hide();
 			bool otra = true;
 			while (otra && !this->IsDisposed)
 			{
 				FrmSprite::quiereRejuego = false;
-				FrmSprite^ partida = gcnew FrmSprite(continuar);
+				FrmSprite^ partida = gcnew FrmSprite(continuar, capitulo);
 				partida->ShowDialog(this);
 				otra = FrmSprite::quiereRejuego;
 				delete partida;
 				continuar = false;
 				if (otra)
 				{
+					prueba = false;
+					capitulo = 0;
 					String^ guardar = Path::Combine(Application::StartupPath, "datos", "progreso.txt");
 					if (File::Exists(guardar)) File::Delete(guardar);
 					FrmCinematica^ intro = gcnew FrmCinematica(L"nivel1_nuevas\\intro_n1.gif", L"intro_n1_voz.wav", false);
@@ -185,6 +262,8 @@ namespace RebelionGranja
 					delete intro;
 				}
 			}
+			if (prueba) restaurarProgreso();
+			else if (File::Exists(rutaRespaldo())) File::Delete(rutaRespaldo());
 			if (!this->IsDisposed)
 			{
 				this->Show();

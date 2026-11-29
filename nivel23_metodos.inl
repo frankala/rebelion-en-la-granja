@@ -49,7 +49,7 @@
 	void limpiarCombate()
 	{
 		nAct = 0;
-		for (int i = 0; i < 8; i++) { act[i].activo = false; act[i].anim.soltar(); }
+		for (int i = 0; i < 16; i++) { act[i].activo = false; act[i].anim.soltar(); }
 		for (int i = 0; i < 6; i++) { tiro[i].vivo = false; tiro[i].anim.soltar(); }
 		accionBoxer.soltar();
 		balaViva = 0;
@@ -57,7 +57,7 @@
 
 	void sumarActor(int clase, int x, int y, int vida, int mira)
 	{
-		if (nAct >= 8) return;
+		if (nAct >= 16) return;
 		ActorN& a = act[nAct++];
 		a.clase = clase;
 		a.x = a.casaX = x;
@@ -84,6 +84,9 @@
 		if (clase == 7) return "napoleon";
 		if (clase == 8) return "boxer";
 		if (clase == 9) return "rata";
+		if (clase == 12) return "vaca";
+		if (clase == 13 || clase == 15) return "oveja";
+		if (clase == 14 || clase == 16) return "gallina";
 		return "cuervo";
 	}
 
@@ -101,6 +104,11 @@
 		ActorN& a = act[i];
 		a.modo = modo;
 		a.reloj = modo == 1 ? 28 : 0;
+		if (a.clase >= 12 && a.clase <= 16)
+		{
+			ponerAnim(a, "celebrar");
+			return;
+		}
 		const char* accion = "caminar";
 		if (a.clase == 10) accion = modo == 2 ? "distraer" : "volar";
 		else if (a.clase == 9) accion = "abrir_pestillo";
@@ -127,6 +135,7 @@
 			else accion = "caminar";
 		}
 		else if (modo == 4) accion = (a.clase == 5 || a.clase == 6) ? "recibir_golpe" : (a.clase == 8 ? "recibir_disparo" : "recibir_golpe");
+		else if (modo == 7) accion = "tomar_escopeta";
 		else if (modo == 5 || modo == 6)
 		{
 			if (a.clase == 3) accion = "huir";
@@ -180,10 +189,10 @@
 		return -1;
 	}
 
-	void crearTiro(int tipo, int x, int y, int dx, int dy, int dueno, const char* hoja, bool bucle)
+	bool crearTiro(int tipo, int x, int y, int dx, int dy, int dueno, const char* hoja, bool bucle)
 	{
 		int i = huecoTiro();
-		if (i < 0) return;
+		if (i < 0) return false;
 		tiro[i].tipo = tipo;
 		tiro[i].x = x;
 		tiro[i].y = y;
@@ -193,14 +202,47 @@
 		tiro[i].vivo = true;
 		string id = string("efectos/") + hoja;
 		tiro[i].anim.empezar(cargarAccion(string("sprites/acciones_64/efectos/") + hoja + "_8x8_64.png"), fichaAccion(id), false, true);
+		tiro[i].vivo = tiro[i].anim.enCurso();
+		if (!tiro[i].vivo) aviso = "Falta la hoja de " + id + ".";
+		return tiro[i].vivo;
+	}
+
+	bool cuerpoTocado(int ax, int ay, int alto, int ancho, int x, int y)
+	{
+		return x >= ax - ancho - 18 && x <= ax + ancho + 18 && y >= ay - alto - 12 && y <= ay - 6;
+	}
+
+	bool cuerpoActor(const ActorN& a, int x, int y)
+	{
+		int alto = 96;
+		int ancho = 34;
+		if (a.clase == 8) { alto = 130; ancho = 48; }
+		else if (a.clase == 7) { alto = faseJefe >= 2 ? 150 : 100; ancho = 42; }
+		else if (a.clase == 4) { alto = 78; ancho = 40; }
+		else if (a.clase >= 12) { alto = 80; ancho = 36; }
+		return cuerpoTocado(a.x, a.y, alto, ancho, x, y);
+	}
+
+	bool cuerpoJugador(int x, int y)
+	{
+		if (cerdo == NULL) return false;
+		int alto = protagonistaBola ? 96 : 130;
+		int ancho = protagonistaBola ? 36 : 48;
+		return cuerpoTocado(cerdo->getPieX(), cerdo->getPieY(), alto, ancho, x, y);
 	}
 
 	void soltarProyectilJugador()
 	{
-		if (cerdo == NULL) return;
+		if (cerdo == NULL || herraduras <= 0) return;
 		bool izquierda = cerdo->getDirAtlas() == 2;
-		crearTiro(1, cerdo->getPieX() + (izquierda ? -36 : 36), cerdo->getPieY() - 36, izquierda ? -16 : 16, 0, 0, "herradura_proyectil", true);
+		int dir = izquierda ? -1 : 1;
+		int x = cerdo->getPieX() + dir * 58;
+		int y = cerdo->getPieY() - 74;
+		if (puntoSolido(x, y)) y -= 28;
+		if (!crearTiro(1, x, y, dir * 16, 0, 0, "herradura_proyectil", true)) return;
+		herraduras--;
 		fxPendiente = "fx_herradura.wav";
+		aviso = "La herradura sale del casco. Quedan " + to_string(herraduras) + ".";
 	}
 
 	void danarJugador()
@@ -216,8 +258,9 @@
 	{
 		ActorN& a = act[i];
 		if (!a.activo || a.invul > 0 || a.modo >= 5) return;
-		if (a.clase == 10 || a.clase == 9 || a.clase == 11 || a.clase == 8) return;
+		if (a.clase == 10 || a.clase == 9 || a.clase == 11 || a.clase == 8 || a.clase >= 12) return;
 		a.vida -= cuanto;
+		if (a.clase == 7 && faseJefe < 3 && a.vida < 2) a.vida = 2;
 		a.invul = 18;
 		if (a.vida <= 0)
 		{
@@ -293,6 +336,56 @@
 		}
 	}
 
+	void ponerCaravana(int x, int y)
+	{
+		sumarActor(12, x, y, 1, 1);
+		sumarActor(13, x + 54, y - 8, 1, 1);
+		sumarActor(14, x + 108, y + 10, 1, 1);
+		sumarActor(15, x + 162, y - 4, 1, 1);
+		sumarActor(16, x + 216, y + 8, 1, 1);
+	}
+
+	void marcarHechosPrevios()
+	{
+		for (int i = 0; i < 5; i++) { llaves[i] = true; abiertas[i] = true; }
+	}
+
+	void prepararSelector(int capitulo)
+	{
+		finNivel = false;
+		fase = 2;
+		marcarHechosPrevios();
+		if (capitulo == 2)
+		{
+			herraduras = 6;
+			vidaJugador = 5;
+			protagonistaBola = false;
+			entrarMapa("n2_camino_alba");
+			cineVisto[0] = false;
+			pedirCine("n2_01", "");
+			aviso = "Prueba del nivel 2. Los corrales ya estan abiertos y el grupo sigue a Boxer.";
+			return;
+		}
+		jonesVencido = true;
+		granjaPedida = true;
+		n2completo = true;
+		tieneLlavero = true;
+		llaveroEntregado = true;
+		almacenAbierto = true;
+		pildoraHallada = true;
+		muralVisto = true;
+		panelRegla = 10;
+		vidaJugador = 3;
+		vidaJefe = 5;
+		faseJefe = 1;
+		protagonistaBola = true;
+		entrarMapa("n3_pueblo_exilio");
+		cineVisto[4] = false;
+		cineVisto[5] = false;
+		pedirCine("n3_00", "");
+		aviso = "Prueba del nivel 3. Jones ya salio, el mural existe y faltan las dos pruebas del exilio.";
+	}
+
 	void entrarMapa(const string& id)
 	{
 		limpiarCombate();
@@ -305,9 +398,10 @@
 			cargarMapa("n2_camino_alba.png");
 			protagonistaBola = false;
 			vidaJugador = 5;
-			sumarActor(10, 1500, 430, 1, 1);
+			sumarActor(10, 1500, 390, 1, 1);
 			sumarActor(9, 1780, 590, 1, -1);
-			aviso = "Jones cargo el grano y se refugio en la cabana. Recupera las llaves y el alimento.";
+			ponerCaravana(420, 560);
+			aviso = "El grupo liberado sigue a Boxer. Mira las huellas y los sacos; la puerta esta al fondo.";
 		}
 		else if (id == "n2_cabana_piso1")
 		{
@@ -326,8 +420,12 @@
 			cargarMapa("n2_cabana_piso2.png");
 			protagonistaBola = false;
 			vidaJugador = 5;
-			if (!jonesVencido) sumarActor(3, 1760, 520, 4, -1);
-			aviso = "Jones apunta, dispara una vez y necesita recargar. Cubrete y contraataca.";
+			if (!jonesVencido)
+			{
+				sumarActor(3, 1760, 520, 4, -1);
+				act[nAct - 1].modo = 7;
+			}
+			aviso = "Jones toma la escopeta del ropero. Despues apunta, dispara y recarga.";
 		}
 		else if (id == "n2_granja_animal")
 		{
@@ -337,6 +435,7 @@
 			sumarActor(7, 1180, 560, 9, -1);
 			sumarActor(11, 980, 590, 1, 1);
 			sumarActor(11, 1060, 600, 1, -1);
+			ponerCaravana(620, 590);
 			n2completo = true;
 			aviso = "Bola de Nieve escribe lo que acordo la asamblea. Nadie volvera a ser vendido.";
 		}
@@ -420,8 +519,10 @@
 		}
 		if (escenaId == "n2_camino_alba")
 		{
+			marcarHechosPrevios();
 			vioHuellas = true;
 			vioSacos = true;
+			pestilloAbierto = true;
 			cineVisto[1] = false;
 			pedirCine("n2_02", "n2_cabana_piso1");
 			aviso = "P salta a la planta baja.";
@@ -440,6 +541,7 @@
 		if (escenaId == "n2_cabana_piso2")
 		{
 			jonesVencido = true;
+			pildoraHallada = true;
 			granjaPedida = true;
 			cineVisto[3] = false;
 			pedirCine("n2_03", "n2_granja_animal");
@@ -448,6 +550,8 @@
 		}
 		if (escenaId == "n2_granja_animal")
 		{
+			pildoraHallada = true;
+			muralVisto = true;
 			panelRegla = 10;
 			cineVisto[4] = false;
 			pedirCine("n3_00", "");
@@ -484,6 +588,7 @@
 			{
 				vioMuerteBoxer = true;
 				herraduraSuelo = false;
+				pildoraHallada = true;
 				tieneCarga = true;
 				dueloPedido = true;
 				pedirCine("n3_duelo", "");
@@ -519,20 +624,57 @@
 		ActorN& a = act[i];
 		if (!a.activo) return;
 		if (a.invul > 0) a.invul--;
+		if (a.clase >= 12 && a.clase <= 16)
+		{
+			if (cerdo == NULL) return;
+			int slot = a.clase - 12;
+			int metaX = cerdo->getPieX() - 78 - slot * 48;
+			int metaY = cerdo->getPieY() + (slot % 2 == 0 ? 12 : -10);
+			int antes = a.mira;
+			if (a.x < metaX - 6) { a.x += 3; a.mira = 1; }
+			else if (a.x > metaX + 6) { a.x -= 3; a.mira = -1; }
+			if (a.y < metaY) a.y++;
+			else if (a.y > metaY) a.y--;
+			if (puntoSolido(a.x, a.y)) a.x = metaX > a.x ? a.x + 8 : a.x - 8;
+			if (a.mira != antes) ponerAnim(a, "celebrar");
+			return;
+		}
 		if (a.clase == 10)
 		{
-			a.y = a.casaY + (a.reloj % 40 < 20 ? -8 : 8);
+			int meta = 1860;
+			if (a.x < meta) a.x += 3;
+			a.y = 360 + (a.reloj % 40 < 20 ? -16 : 10);
 			a.reloj++;
+			if (a.modo == 0 && cerdo != NULL && cerdo->getPieX() > 1450)
+			{
+				empezarModo(i, 2);
+				aviso = "El cuervo se mete por la ventana y distrae desde el aire.";
+			}
 			return;
 		}
 		if (a.clase == 9)
 		{
-			if (a.modo == 0 && cerdo != NULL && cerdo->getPieX() > 1650)
+			if (!pestilloAbierto && a.modo == 0 && cerdo != NULL && (cerdo->getPieX() > 1650 || (cerdo->getPieX() - a.x) * (cerdo->getPieX() - a.x) < 140 * 140))
 				empezarModo(i, 2);
-			if (a.modo == 2 && a.anim.terminadaYa()) a.modo = 6;
+			if (a.modo == 2 && a.anim.terminadaYa())
+			{
+				a.modo = 6;
+				pestilloAbierto = true;
+				aviso = "La rata abre el pestillo lateral. La puerta ya puede ceder.";
+			}
 			return;
 		}
 		if (a.clase == 11) return;
+		if (a.modo == 7)
+		{
+			if (a.anim.terminadaYa())
+			{
+				empezarModo(i, 0);
+				if (a.clase == 3) aviso = "Jones ya tiene la escopeta. Busca cubierta antes del disparo.";
+				if (a.clase == 7) aviso = "Napoleon queda en dos patas, con abrigo y escopeta. El tiro se anuncia.";
+			}
+			return;
+		}
 		if (a.modo == 6) return;
 		if (a.modo == 5)
 		{
@@ -619,6 +761,35 @@
 			tiro[i].x += tiro[i].dx;
 			tiro[i].y += tiro[i].dy;
 			if (tiro[i].tipo == 2) tiro[i].dy += 1;
+			bool impacto = false;
+			if (tiro[i].dueno == 1 && cuerpoJugador(tiro[i].x, tiro[i].y))
+			{
+				danarJugador();
+				impacto = true;
+			}
+			if (tiro[i].dueno == 0)
+			{
+				for (int k = 0; k < nAct; k++)
+				{
+					if (!act[k].activo || act[k].vida <= 0) continue;
+					if (!cuerpoActor(act[k], tiro[i].x, tiro[i].y)) continue;
+					danarActor(k, guardiaRota && act[k].clase == 7 ? 2 : 1);
+					impacto = true;
+					aviso = "La herradura alcanza el cuerpo.";
+					break;
+				}
+			}
+			if (impacto)
+			{
+				if (tiro[i].tipo == 2)
+				{
+					tiro[i].tipo = 3;
+					tiro[i].dx = tiro[i].dy = 0;
+					tiro[i].anim.empezar(cargarAccion("sprites/acciones_64/efectos/botella_rotura_8x8_64.png"), fichaAccion("efectos/botella_rotura"), false, true);
+				}
+				else tiro[i].vivo = false;
+				continue;
+			}
 			bool muro = puntoSolido(tiro[i].x, tiro[i].y) || tiro[i].x < 10 || tiro[i].x > anchoMundo - 10 || tiro[i].y > 700;
 			if (muro)
 			{
@@ -630,22 +801,6 @@
 				}
 				else tiro[i].vivo = false;
 				continue;
-			}
-			if (tiro[i].dueno == 1 && cerdo != NULL)
-			{
-				int dx = cerdo->getPieX() - tiro[i].x;
-				int dy = cerdo->getPieY() - tiro[i].y;
-				if (dx * dx + dy * dy < 36 * 36) { danarJugador(); tiro[i].vivo = false; }
-			}
-			if (tiro[i].dueno == 0)
-			{
-				for (int k = 0; k < nAct; k++)
-				{
-					if (!act[k].activo || act[k].vida <= 0) continue;
-					int dx = act[k].x - tiro[i].x;
-					int dy = act[k].y - tiro[i].y;
-					if (dx * dx + dy * dy < 42 * 42) { danarActor(k, guardiaRota && act[k].clase == 7 ? 2 : 1); tiro[i].vivo = false; break; }
-				}
 			}
 		}
 	}
@@ -699,21 +854,40 @@
 		}
 		for (int i = 0; i < nAct; i++) pensarActor(i);
 		moverTiros();
-		if (accionBoxer.enCurso() && golpeEmbestida == 0 && accionBoxer.cuadroActual() >= 28 && accionBoxer.cuadroActual() <= 44)
+		if (accionBoxer.enCurso() && accionBoxer.cuadroActual() >= 28 && accionBoxer.cuadroActual() <= 44)
 		{
+			int dir = cerdo->getDirAtlas() == 2 ? -1 : 1;
+			int hx = cerdo->getPieX() + dir * 70;
+			int hy = cerdo->getPieY() - 62;
 			for (int i = 0; i < nAct; i++)
 			{
 				if (!act[i].activo || act[i].vida <= 0) continue;
-				int dx = act[i].x - cerdo->getPieX();
-				int dy = act[i].y - cerdo->getPieY();
-				if (dx * dx + dy * dy < 80 * 80)
+				if (!cuerpoActor(act[i], hx, hy)) continue;
+				if (cargaGolpe == 1)
+				{
+					danarActor(i, 2);
+					if (act[i].clase == 7) guardiaRota = true;
+					cargaGolpe = 2;
+					aviso = "La pildora conecta. La guardia de Napoleon se abre.";
+				}
+				else if (golpeEmbestida == 0)
 				{
 					danarActor(i, guardiaRota && act[i].clase == 7 ? 2 : 1);
 					golpeEmbestida = 1;
 				}
 			}
 		}
-		if (!accionBoxer.enCurso()) golpeEmbestida = 0;
+		if (!accionBoxer.enCurso())
+		{
+			if (cargaGolpe == 1)
+			{
+				cargaUsada = true;
+				aviso = "La carga paso de largo. Napoleon sigue en guardia.";
+			}
+			else if (cargaGolpe == 2) cargaUsada = true;
+			cargaGolpe = 0;
+			golpeEmbestida = 0;
+		}
 		if (escenaId == "n2_camino_alba" && cineVisto[0] && vioHuellas && !ambienteBoxer && !RebelionGranja::Sonido::vozActiva())
 		{
 			ambienteBoxer = true;
@@ -728,25 +902,44 @@
 		{
 			bool quieto = true;
 			for (int i = 0; i < nAct; i++) if (act[i].clase == 3 && act[i].modo < 6) quieto = false;
-			if (quieto) { granjaPedida = true; pedirCine("n2_03", "n2_granja_animal"); }
+			if (quieto)
+			{
+				if (!pildoraHallada)
+				{
+					pildoraHallada = true;
+					aviso = "Boxer guarda la pildora de la caja veterinaria. No la usa todavia.";
+				}
+				granjaPedida = true;
+				pedirCine("n2_03", "n2_granja_animal");
+			}
 		}
 		if (escenaId == "n3_arena_final" && !finNivel)
 		{
 			for (int i = 0; i < nAct; i++) if (act[i].clase == 7) vidaJefe = act[i].vida;
-			if (faseJefe == 1 && vidaJefe <= 3)
+			if (faseJefe == 1 && vidaJefe <= 2 && vidaJefe > 0)
 			{
 				faseJefe = 2;
-				aviso = "Napoleon toma la escopeta escondida. Boxer aparta a los escoltas.";
-				for (int i = 0; i < nAct; i++)
-				{
-					if (act[i].clase == 7) empezarModo(i, 2);
-					if (act[i].clase == 8) empezarModo(i, 2);
-				}
+				aviso = "Con dos vidas, Napoleon se alza, se pone el abrigo y toma la escopeta.";
+				for (int i = 0; i < nAct; i++) if (act[i].clase == 7) empezarModo(i, 7);
 			}
 			bool escoltasFuera = true;
+			bool napoleonListo = true;
 			for (int i = 0; i < nAct; i++)
+			{
 				if ((act[i].clase == 5 || act[i].clase == 6) && act[i].vida > 0) escoltasFuera = false;
-			if (faseJefe == 2 && escoltasFuera && vidaJefe <= 2 && !vioMuerteBoxer)
+				if (act[i].clase == 7 && act[i].modo == 7) napoleonListo = false;
+			}
+			if (faseJefe >= 2 && napoleonListo && !vioMuerteBoxer)
+			{
+				for (int i = 0; i < nAct; i++)
+					if (act[i].clase == 8 && act[i].marca == 0)
+					{
+						act[i].marca = 1;
+						empezarModo(i, 2);
+						aviso = "Boxer entra y derriba a los escoltas. Sigue con su tamano.";
+					}
+			}
+			if (faseJefe == 2 && escoltasFuera && napoleonListo && !vioMuerteBoxer)
 				pedirCine("n3_boxer", "");
 			if (faseJefe >= 3 && vidaJefe <= 0 && !votoPedido)
 			{
@@ -777,7 +970,8 @@
 	void avanzarNivel23(int milis)
 	{
 		if (!esMapaNuevo()) return;
-		for (int i = 0; i < nAct; i++) if (act[i].activo) act[i].anim.avanzar(milis);
+		for (int i = 0; i < nAct; i++)
+			if (act[i].activo && !(act[i].clase == 9 && act[i].modo == 0)) act[i].anim.avanzar(milis);
 		for (int i = 0; i < 6; i++) if (tiro[i].vivo) tiro[i].anim.avanzar(milis);
 	}
 
@@ -789,9 +983,8 @@
 			accionBoxer.empezar(cargarAccion("sprites/acciones_64/bola_de_nieve/embestida_8x8_64.png"), fichaAccion("bola_de_nieve/embestida"), cerdo->getDirAtlas() == 2, false);
 			return;
 		}
-		if (herraduras <= 0) { aviso = "No quedan herraduras."; return; }
+		if (herraduras <= 0) { aviso = "No quedan herraduras. Cubrete y usa la embestida."; return; }
 		if (huecoTiro() < 0) return;
-		herraduras--;
 		bool izquierda = cerdo->getDirAtlas() == 2;
 		accionBoxer.empezar(cargarAccion("sprites/acciones_64/boxer/lanzar_herradura_8x8_64.png"), fichaAccion("boxer/lanzar_herradura"), izquierda, false);
 	}
@@ -800,15 +993,11 @@
 	{
 		if (!esMapaNuevo() || esperaCine || finNivel || accionBoxer.enCurso() || cerdo == NULL) return;
 		bool izquierda = cerdo->getDirAtlas() == 2;
-		if (protagonistaBola && tieneCarga && !cargaUsada)
+		if (protagonistaBola && tieneCarga && !cargaUsada && cargaGolpe == 0)
 		{
-			cargaUsada = true;
-			guardiaRota = true;
+			cargaGolpe = 1;
 			accionBoxer.empezar(cargarAccion("sprites/acciones_64/bola_de_nieve/carga_herradura_8x8_64.png"), fichaAccion("bola_de_nieve/carga_herradura"), izquierda, false);
-			vidaJefe -= 2;
-			if (vidaJefe < 0) vidaJefe = 0;
-			for (int i = 0; i < nAct; i++) if (act[i].clase == 7) act[i].vida = vidaJefe;
-			aviso = "La herradura de Boxer rompe la guardia de Napoleon. Solo esta carga.";
+			aviso = "Bola de Nieve carga la pildora. El dano llega solo si el cuerpo conecta.";
 			return;
 		}
 		if (protagonistaBola) return;
@@ -853,16 +1042,34 @@
 				panelRegla++;
 				if (panelRegla > 10) panelRegla = 10;
 				if (panelRegla == 1) aviso = "1. Todos tienen voz y voto. 2. Nadie sera vendido.";
-				else if (panelRegla == 2) aviso = "3. El alimento es de todos. 4. Ningun animal usara armas contra otro.";
+				else if (panelRegla == 2) aviso = "3. El alimento es de todos. 4. Ningun animal matara ni alzara armas contra otro.";
 				else if (panelRegla == 3) aviso = "5. La casa de Jones queda cerrada salvo acuerdo. 6. Nadie gobierna por miedo.";
 				else if (panelRegla == 4) aviso = "7. Los perros protegen a todos. 8. Nadie oculta grano ni documentos.";
-				else aviso = "9. Las reglas cambian con el voto de todos. 10. Nadie vale mas por su fuerza. Napoleon se lleva a los cachorros. La escopeta queda sellada.";
+				else
+				{
+					muralVisto = true;
+					aviso = "9. Las reglas cambian con el voto de todos. 10. Nadie vale mas por su fuerza. Napoleon se lleva a los cachorros negros. La escopeta queda sellada.";
+				}
 				return;
 			}
 			if (pieEn(1870, 500, 200, 140))
 			{
-				if (panelRegla < 4) aviso = "Lee el muro antes de seguir.";
+				if (panelRegla < 5) aviso = "Lee el mural completo. E lo avanza de dos acuerdos en dos.";
 				else pedirCine("n3_00", "");
+				return;
+			}
+		}
+		else if (escenaId == "n2_cabana_piso2")
+		{
+			if (pieEn(340, 400, 240, 140))
+			{
+				if (!pildoraHallada)
+				{
+					pildoraHallada = true;
+					aviso = "Caja veterinaria de Jones: pildora para toros de lidia. Boxer la guarda.";
+					guardarV2();
+				}
+				else aviso = "La caja ya esta vacia. La pildora sigue con Boxer.";
 				return;
 			}
 		}
@@ -886,11 +1093,12 @@
 				return;
 			}
 		}
-		else if (escenaId == "n3_arena_final" && herraduraSuelo && pieEn(1000, 500, 180, 140))
+		else if (escenaId == "n3_arena_final" && herraduraSuelo && pieEn(900, 500, 280, 160))
 		{
 			herraduraSuelo = false;
 			tieneCarga = true;
-			aviso = "La fuerza de Boxer abrio esta granja. Una unica carga puede romper la guardia.";
+			cargaUsada = false;
+			aviso = "Bola de Nieve recoge la pildora. Q la carga una vez; no crece y no gana solo.";
 			if (!dueloPedido) { dueloPedido = true; pedirCine("n3_duelo", ""); }
 			guardarV2();
 		}
@@ -901,37 +1109,57 @@
 		for (int i = 0; i < nAct; i++)
 		{
 			if (!act[i].activo) continue;
-			int w = 78, h = 96;
-			if (act[i].clase == 8) { w = 120; h = 112; }
-			else if (act[i].clase == 4) { w = 90; h = 70; }
-			else if (act[i].clase == 11) { w = 44; h = 34; }
-			else if (act[i].clase == 10) { w = 74; h = 52; }
-			else if (act[i].clase == 9) { w = 46; h = 32; }
-			else if (act[i].clase == 7) { w = 72; h = 80; }
+			int w = 132, h = 164;
+			if (act[i].clase == 8) { w = 176; h = 164; }
+			else if (act[i].clase == 7) { w = faseJefe >= 2 ? 150 : 132; h = faseJefe >= 2 ? 188 : 150; }
+			else if (act[i].clase == 4) { w = 128; h = 104; }
+			else if (act[i].clase == 11) { w = 62; h = 48; }
+			else if (act[i].clase == 10) { w = 110; h = 78; }
+			else if (act[i].clase == 9) { w = 64; h = 46; }
+			else if (act[i].clase >= 12) { w = 116; h = 96; }
 			act[i].anim.dibujar(g, act[i].x, act[i].y, w, h);
-			if (debug && act[i].clase == 4 && escenaId == "n3_perimetro_sigilo")
+			if (act[i].clase == 4 && escenaId == "n3_perimetro_sigilo" && act[i].vida > 0)
 			{
-				Pen^ amarillo = gcnew Pen(Color::FromArgb(160, 220, 180, 40), 2);
+				Pen^ vista = gcnew Pen(Color::FromArgb(110, 210, 40, 40), 10);
 				int x2 = act[i].x + act[i].mira * 260;
-				g->DrawLine(amarillo, act[i].x, act[i].y, x2, act[i].y);
-				delete amarillo;
+				g->DrawLine(vista, act[i].x, act[i].y - 36, x2, act[i].y - 36);
+				delete vista;
 			}
 		}
 		for (int i = 0; i < 6; i++)
-			if (tiro[i].vivo) tiro[i].anim.dibujar(g, tiro[i].x, tiro[i].y, 64, 64);
+			if (tiro[i].vivo) tiro[i].anim.dibujar(g, tiro[i].x, tiro[i].y, 96, 96);
+		Font^ marca = gcnew Font(L"Georgia", 13, FontStyle::Bold);
+		SolidBrush^ oroB = gcnew SolidBrush(Color::FromArgb(240, 232, 190, 96));
 		if (herraduraSuelo)
 		{
-			SolidBrush^ metal = gcnew SolidBrush(Color::FromArgb(230, 190, 190));
-			g->FillEllipse(metal, 1088, 530, 28, 16);
-			delete metal;
+			SolidBrush^ pildora = gcnew SolidBrush(Color::FromArgb(230, 236, 236, 210));
+			g->FillEllipse(pildora, 1040, 548, 34, 16);
+			g->DrawString(L"E  pildora", marca, oroB, 1008.0f, 520.0f);
+			delete pildora;
 		}
-		if (escenaId == "n3_pueblo_exilio")
+		if (escenaId == "n2_camino_alba")
 		{
-			Pen^ oro = gcnew Pen(Color::FromArgb(220, 214, 168, 72), 2);
-			if (!pruebaPlano) g->DrawEllipse(oro, 660, 540, 36, 36);
-			if (!pruebaLibro) g->DrawEllipse(oro, 1320, 540, 36, 36);
-			delete oro;
+			if (!vioHuellas) g->DrawString(L"E  huellas", marca, oroB, 520.0f, 470.0f);
+			if (!vioSacos) g->DrawString(L"E  sacos", marca, oroB, 1088.0f, 470.0f);
+			if (vioHuellas && vioSacos) g->DrawString(L"E  puerta", marca, oroB, 1880.0f, 470.0f);
 		}
+		else if (escenaId == "n2_cabana_piso1")
+		{
+			if (!almacenAbierto) g->DrawString(L"E  almacen", marca, oroB, 1120.0f, 470.0f);
+			else g->DrawString(L"E  escalera", marca, oroB, 1880.0f, 470.0f);
+		}
+		else if (escenaId == "n2_cabana_piso2" && !pildoraHallada)
+			g->DrawString(L"E  caja", marca, oroB, 360.0f, 390.0f);
+		else if (escenaId == "n2_granja_animal")
+			g->DrawString(L"E  mural", marca, oroB, 1120.0f, 450.0f);
+		else if (escenaId == "n3_pueblo_exilio")
+		{
+			if (!pruebaPlano) g->DrawString(L"E  plano", marca, oroB, 620.0f, 500.0f);
+			if (!pruebaLibro) g->DrawString(L"E  libro", marca, oroB, 1280.0f, 500.0f);
+			if (pruebaPlano && pruebaLibro) g->DrawString(L"E  salir", marca, oroB, 1860.0f, 470.0f);
+		}
+		delete marca;
+		delete oroB;
 	}
 
 	string consumirCorte()
@@ -953,8 +1181,10 @@
 		{
 			vioMuerteBoxer = true;
 			herraduraSuelo = true;
+			tieneCarga = false;
+			cargaUsada = false;
 			for (int i = 0; i < nAct; i++) if (act[i].clase == 8) empezarModo(i, 6);
-			aviso = "Una herradura queda en el suelo. Recogela cuando la arena vuelva a estar activa.";
+			aviso = "Boxer queda tendido y deja la pildora. Recogela con E. No cambia de tamano.";
 			guardarV2();
 			return;
 		}
@@ -996,6 +1226,7 @@
 			<< (n2completo ? 1 : 0) << " " << (n3completo ? 1 : 0) << " " << eleccionFinal << " "
 			<< (ambienteBoxer ? 1 : 0) << " " << (ambienteNapoleon ? 1 : 0) << " " << panelRegla;
 		for (int i = 0; i < 12; i++) out << " " << (cineVisto[i] ? 1 : 0);
+		out << " " << (pildoraHallada ? 1 : 0) << " " << (pestilloAbierto ? 1 : 0) << " " << (muralVisto ? 1 : 0);
 		out << "\n";
 		out.close();
 		remove(fin.c_str());
@@ -1014,6 +1245,10 @@
 		jonesVencido = f5; granjaPedida = f5; pruebaPlano = f6; pruebaLibro = f7; vioMuerteBoxer = f8;
 		herraduraSuelo = f9; tieneCarga = f10; cargaUsada = f11; guardiaRota = f12; n2completo = f13; n3completo = f14;
 		ambienteBoxer = f15; ambienteNapoleon = f16; panelRegla = regla; eleccionFinal = elec;
+		int extra1 = 0, extra2 = 0, extra3 = 0;
+		if (in >> extra1) pildoraHallada = extra1 != 0;
+		if (in >> extra2) pestilloAbierto = extra2 != 0;
+		if (in >> extra3) muralVisto = extra3 != 0;
 		faseJefe = fj; vidaJefe = jefe; herraduras = her;
 		int px = ckX;
 		int py = ckY;
@@ -1057,3 +1292,48 @@
 	int getVidaJugador() { return vidaJugador; }
 	int getVidaJefe() { return vidaJefe; }
 	bool jefeVisible() { return escenaId == "n3_arena_final" && !finNivel; }
+
+	string getContextoNuevo()
+	{
+		if (escenaId == "n2_camino_alba")
+		{
+			if (!vioHuellas) return "E en las huellas del carro.";
+			if (!vioSacos) return "E en los sacos: animales marcados para la venta.";
+			return "E en la puerta de la cabana, al fondo a la derecha.";
+		}
+		if (escenaId == "n2_cabana_piso1")
+		{
+			if (!tieneLlavero) return "Tres hombres distintos. El del llavero lo entrega al caer.";
+			if (!almacenAbierto) return "E abre el almacen. La escalera sigue cerrada.";
+			return "E en la escalera de la derecha para subir.";
+		}
+		if (escenaId == "n2_cabana_piso2")
+		{
+			if (!jonesVencido) return "Jones carga el arma, dispara y recarga. Cubrete.";
+			if (!pildoraHallada) return "E en la caja veterinaria. Boxer guarda la pildora.";
+			return "Jones huye. La granja espera al amanecer.";
+		}
+		if (escenaId == "n2_granja_animal")
+		{
+			if (panelRegla < 5) return "E en el mural: diez acuerdos, de dos en dos.";
+			return "E al fondo. Despues vienen los meses y el exilio.";
+		}
+		if (escenaId == "n3_pueblo_exilio")
+		{
+			if (!pruebaPlano && !pruebaLibro) return "E: plano del molino y libro del grano.";
+			if (!pruebaPlano) return "Falta el plano con la letra de Bola de Nieve.";
+			if (!pruebaLibro) return "Falta el libro del grano firmado por Napoleon.";
+			return "E en la salida. Ya estan las dos pruebas.";
+		}
+		if (escenaId == "n3_perimetro_sigilo")
+			return "Perros negros. Carro, seto y pacas cortan su vista.";
+		if (escenaId == "n3_arena_final")
+		{
+			if (herraduraSuelo) return "E recoge la pildora junto a Boxer.";
+			if (faseJefe < 2) return "Napoleon embiste en cuatro patas. A dos vidas cambia.";
+			if (!vioMuerteBoxer) return "Napoleon va en dos patas y con escopeta.";
+			if (tieneCarga && !cargaUsada) return "Q carga la pildora. Solo dana si conecta.";
+			return "Derrota a Napoleon jugando. El voto espera la victoria.";
+		}
+		return "E interactua. Espacio ataca. Q embiste.";
+	}

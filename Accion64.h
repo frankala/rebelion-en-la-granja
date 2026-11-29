@@ -29,6 +29,8 @@ inline FichaAccion fichaAccion(const std::string& id)
 		|| id == "humano_llaves/caminar" || id == "perro_guardian/alerta" || id == "perro_guardian/perseguir"
 		|| id == "escolta_rojo/caminar" || id == "escolta_azul/caminar" || id == "cuervo/volar"
 		|| id == "vaca/celebrar" || id == "oveja/celebrar" || id == "gallina/celebrar"
+		|| id == "boxer/caminar" || id == "vaca/salir_corral" || id == "oveja/salir_corral"
+		|| id == "gallina/salir_corral"
 		|| id == "efectos/herradura_proyectil" || id == "efectos/botella_vuelo"
 		|| id == "efectos/perdigones" || id == "efectos/polvo_embestida")
 		f.bucle = true;

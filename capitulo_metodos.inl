@@ -42,6 +42,10 @@
 		pruebaLibro = false;
 		vioMuerteBoxer = false;
 		herraduraSuelo = false;
+		pildoraHallada = false;
+		pestilloAbierto = false;
+		muralVisto = false;
+		cargaGolpe = 0;
 		tieneCarga = false;
 		cargaUsada = false;
 		guardiaRota = false;
@@ -54,7 +58,7 @@
 		cortePedido = "";
 		escenaTrasCorte = "";
 		for (int i = 0; i < 12; i++) cineVisto[i] = false;
-		for (int i = 0; i < 8; i++) act[i].activo = false;
+		for (int i = 0; i < 16; i++) act[i].activo = false;
 		for (int i = 0; i < 6; i++) tiro[i].vivo = false;
 		mapaDirecto = nullptr;
 		accionBoxer.soltar();

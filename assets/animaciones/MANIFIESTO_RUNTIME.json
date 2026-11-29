@@ -228,7 +228,7 @@
         1024,
         1024
       ],
-      "formato_real": "4x4 de 256px, a pesar del nombre",
+      "formato_real": "8x8 de 128px; siluetas legacy",
       "uso": "compatibilidad con carga del prototipo antiguo; NO es sprite de acciones de Jones en N2"
     },
     {
@@ -237,7 +237,7 @@
         1024,
         1024
       ],
-      "formato_real": "4x4 de 256px, a pesar del nombre",
+      "formato_real": "8x8 de 128px; siluetas legacy",
       "uso": "compatibilidad con carga del prototipo antiguo; NO es sprite de acciones de Jones en N2"
     }
   ],

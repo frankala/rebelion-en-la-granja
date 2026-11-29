@@ -182,7 +182,7 @@ private:
 	bool ambienteBoxer;
 	bool ambienteNapoleon;
 	bool llaveroEntregado;
-	ActorN act[8];
+	ActorN act[16];
 	TiroN tiro[6];
 	int nAct;
 	int vidaJugador;
@@ -203,6 +203,10 @@ private:
 	bool pruebaLibro;
 	bool vioMuerteBoxer;
 	bool herraduraSuelo;
+	bool pildoraHallada;
+	bool pestilloAbierto;
+	bool muralVisto;
+	int cargaGolpe;
 	bool tieneCarga;
 	bool cargaUsada;
 	bool guardiaRota;
@@ -1622,7 +1626,7 @@ private:
 	}
 
 public:
-	Juego(const string& carpetaDatos, bool continuar)
+	Juego(const string& carpetaDatos, bool continuar, int capitulo)
 	{
 		carpeta = carpetaDatos;
 		error = "";
@@ -1679,6 +1683,7 @@ public:
 		centroEditor = (float)cerdo->getPieX();
 		listo = true;
 		if (continuar) cargarProgreso();
+		else if (capitulo == 2 || capitulo == 3) prepararSelector(capitulo);
 	}
 
 	~Juego()
@@ -1937,6 +1942,7 @@ public:
 	string getContexto()
 	{
 		if (!listo) return error;
+		if (esMapaNuevo()) return getContextoNuevo();
 		if (editor) return "F2 jugar | Arrastrar pieza | Shift grupo | Ctrl+S guardar";
 		if (fase == 4) return "E: volver al menu. P: pausa.";
 		if (fase == 1) return textoBoxer();

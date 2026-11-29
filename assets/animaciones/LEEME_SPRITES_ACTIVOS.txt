@@ -15,6 +15,6 @@ OTROS ARCHIVOS ACTIVOS
 - La muerte del Viejo Mayor se ve en codigo/assets/cinematicas/nivel1_nuevas/final_n1.gif. La vieja muerte_16_4x4.png es solo fuente archivada.
 
 EXCEPCIÓN DE COMPATIBILIDAD, NO USAR COMO SPRITE NUEVO
-- jones_8x8.png y cazador_8x8.png miden 1024x1024. Su arte corresponde a 4x4 aunque el nombre diga 8x8. FrmSprite.h todavía los carga para el prototipo antiguo; se conservaron para no cambiar nombres antes de compilar y probar en Windows. El Jones jugable de N2 se dibuja con sprites/acciones_64/jones/*.png, no con ese atlas heredado.
+- jones_8x8.png y cazador_8x8.png miden 1024x1024. La inspección de sus 64 figuras y Sprite.h confirma 8x8 con celdas de 128 px; son siluetas planas del prototipo antiguo. FrmSprite.h todavía los carga para ese prototipo. El Jones jugable de N2 se dibuja con sprites/acciones_64/jones/*.png, no con ese atlas heredado.
 
 MANIFIESTO_RUNTIME.json registra nombre, tamaño, celda, origen revisado y SHA-256 de cada hoja. No renombrar archivos de ejecución sin cambiar también el código y verificar Debug/Release x64.

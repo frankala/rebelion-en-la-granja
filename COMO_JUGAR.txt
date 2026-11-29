@@ -3,7 +3,7 @@ REBELION EN LA GRANJA — NIVELES 1, 2 Y 3
 Flechas o WASD: caminar
 E: mirar, abrir, recoger o hablar
 Espacio: herradura en el nivel 2, embestida en el nivel 3
-Q: embestida de Boxer, o la carga unica de la herradura de Boxer
+Q: embestida de Boxer. En el duelo final, Q gasta la pildora de Boxer: el golpe solo cuenta si conecta.
 P: salta hasta la siguiente cinematica
 E, Enter o Espacio: saltar el GIF que se esta viendo
 

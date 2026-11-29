@@ -25,10 +25,11 @@ namespace RebelionGranja
 	{
 	public:
 		static bool quiereRejuego = false;
-		FrmSprite(bool continuar)
+		FrmSprite(bool continuar, int capitulo)
 		{
 			InitializeComponent();
 			continuarPartida = continuar;
+			capituloInicio = capitulo;
 			juego = nullptr;
 			teclaPresionada = Ninguno;
 			cerrado = false;
@@ -126,6 +127,7 @@ namespace RebelionGranja
 		String^ avisoTexto;
 		String^ linea;
 		bool continuarPartida;
+		int capituloInicio;
 		bool historiaHecha;
 		bool pausa;
 		bool creditosListos;
@@ -134,6 +136,16 @@ namespace RebelionGranja
 		System::Drawing::Rectangle zonaRejuego;
 		int avisoMs;
 		int acumLetra;
+
+		void cubrirPantalla()
+		{
+			System::Drawing::Rectangle zona = Screen::PrimaryScreen->Bounds;
+			this->FormBorderStyle = FormBorderStyle::None;
+			this->StartPosition = FormStartPosition::Manual;
+			this->MaximizedBounds = zona;
+			this->Bounds = zona;
+			this->WindowState = FormWindowState::Maximized;
+		}
 
 #pragma region Windows Form Designer generated code
 		void InitializeComponent(void)
@@ -156,6 +168,10 @@ namespace RebelionGranja
 
 			this->Controls->Add(this->pnlSprite);
 			this->KeyPreview = true;
+			this->FormBorderStyle = FormBorderStyle::None;
+			this->StartPosition = FormStartPosition::Manual;
+			this->MaximizedBounds = Screen::PrimaryScreen->Bounds;
+			this->Bounds = Screen::PrimaryScreen->Bounds;
 			this->WindowState = FormWindowState::Maximized;
 			this->Text = L"Rebelion en la granja";
 			this->Load += gcnew EventHandler(this, &FrmSprite::FrmSprite_Load);
@@ -201,8 +217,8 @@ namespace RebelionGranja
 			Pen^ borde = gcnew Pen(Color::FromArgb(180, 214, 168, 72), 1);
 			SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(236, 226, 206));
 			SolidBrush^ oro = gcnew SolidBrush(Color::FromArgb(232, 190, 96));
-			g->FillRectangle(panel, 16, 16, 430, cajaAlto);
-			g->DrawRectangle(borde, 16, 16, 430, cajaAlto);
+			g->FillRectangle(panel, 16, 16, 560, cajaAlto);
+			g->DrawRectangle(borde, 16, 16, 560, cajaAlto);
 
 			String^ linea1 = "Llaves: " + juego->getTotalLlaves() + "/5";
 			String^ linea2 = "Corrales: " + juego->getCorralesLiberados() + "/5";
@@ -211,7 +227,7 @@ namespace RebelionGranja
 			if (juego->getFase() == 2 && juego->esMapaNuevo())
 			{
 				linea1 = "Vida " + juego->getVidaJugador();
-				linea2 = juego->jefeVisible() ? ("Napoleon " + juego->getVidaJefe() + "/5") : ("Herraduras " + juego->getHerraduras());
+				linea2 = juego->jefeVisible() ? ("Napoleon " + juego->getVidaJefe() + "/5") : ("Herraduras " + juego->getHerraduras() + "   Vida " + juego->getVidaJugador());
 				linea3 = "E mira   Espacio ataca   Q embiste";
 			}
 			else if (juego->getFase() == 2) { linea1 = "Cabana"; linea2 = "Vida " + juego->getSalud() + "/5"; linea3 = "Herraduras " + juego->getHerraduras(); }
@@ -222,7 +238,7 @@ namespace RebelionGranja
 			g->DrawString(linea3, fuenteHud, crema, 28.0f, 50.0f);
 
 			String^ pista = ATexto(juego->getContexto());
-			RectangleF zona(28.0f, 76.0f, 400.0f, 36.0f);
+			RectangleF zona(28.0f, 76.0f, 530.0f, 36.0f);
 			g->DrawString(pista, fuenteHud, crema, zona);
 			if (avisoMs > 0 && avisoTexto != nullptr && avisoTexto->Length > 0)
 			{
@@ -376,6 +392,7 @@ namespace RebelionGranja
 				delete cine;
 			}
 			if (juego != nullptr) juego->confirmarCorte(id);
+			cubrirPantalla();
 			if (strcmp(id, "n3_boxer") != 0) Sonido::nivel(false);
 			if (seguia) timer1->Start();
 		}
@@ -701,7 +718,8 @@ namespace RebelionGranja
 
 			String^ carpeta = Path::Combine(Application::StartupPath, "datos");
 			std::string ruta = msclr::interop::marshal_as<std::string>(carpeta);
-			juego = new Juego(ruta, continuarPartida);
+			cubrirPantalla();
+			juego = new Juego(ruta, continuarPartida, capituloInicio);
 			if (!juego->getListo())
 			{
 				MessageBox::Show(ATexto(juego->getError()), L"No se pudo armar el nivel");
