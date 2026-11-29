@@ -1,0 +1,8 @@
+# grupo;nombre;imagen;x;y;ancho;alto;profundidad;colX;colY;colAncho;colAlto;puerta
+tarima;atril;tarima_atril.png;1260;125;360;180;305;1260;228;360;82;-1
+bancos_izq;banco0;banco.png;500;291;440;72;355;500;347;440;16;-1
+bancos_izq;banco1;banco.png;500;416;440;72;480;500;472;440;16;-1
+bancos_izq;banco2;banco.png;500;541;440;72;605;500;597;440;16;-1
+bancos_der;banco0;banco.png;1910;291;440;72;355;1910;347;440;16;-1
+bancos_der;banco1;banco.png;1910;416;440;72;480;1910;472;440;16;-1
+bancos_der;banco2;banco.png;1910;541;440;72;605;1910;597;440;16;-1

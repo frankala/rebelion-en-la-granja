@@ -1,0 +1,179 @@
+{
+  "nota": "Usar los cortes para la progresión; los siete GIF largos quedan como vista completa.",
+  "cortes": [
+    {
+      "id": "n2_02_piso1",
+      "origen": "n2_02_entrada_y_jones",
+      "activar_en": "entrada_cabana_antes_combate",
+      "gif": "cinematicas/n2_02_piso1.gif",
+      "preview_mp4": "cinematicas/n2_02_piso1_con_voz.mp4",
+      "duracion_s": 7.2,
+      "frames_gif": 144,
+      "planos": [
+        {
+          "plano": 1,
+          "inicio_plano_s": 0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 2.847,
+          "fin_plano_s": 3.4,
+          "personaje": "jones",
+          "texto": "¡Fuera de mi casa! Ese grano es mío.",
+          "archivo_voz": "audio/voces_elevenlabs/n2_02_entrada_y_jones_01_jones.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n2_cabana_piso1"
+        },
+        {
+          "plano": 2,
+          "inicio_plano_s": 3.4,
+          "inicio_voz_s": 3.6,
+          "duracion_voz_s": 3.239,
+          "fin_plano_s": 7.2,
+          "personaje": "snowball",
+          "texto": "Los nuestros están encerrados. Ábranles la puerta.",
+          "archivo_voz": "audio/voces_elevenlabs/n2_02_entrada_y_jones_02_snowball.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n2_cabana_piso1"
+        }
+      ]
+    },
+    {
+      "id": "n2_02_jones_piso2",
+      "origen": "n2_02_entrada_y_jones",
+      "activar_en": "llegada_piso2_antes_jefe",
+      "gif": "cinematicas/n2_02_jones_piso2.gif",
+      "preview_mp4": "cinematicas/n2_02_jones_piso2_con_voz.mp4",
+      "duracion_s": 3.5,
+      "frames_gif": 42,
+      "planos": [
+        {
+          "plano": 3,
+          "inicio_plano_s": 0.0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 2.926,
+          "fin_plano_s": 3.5,
+          "personaje": "boxer",
+          "texto": "Lleven las llaves. Yo detendré a Jones.",
+          "archivo_voz": "audio/voces_elevenlabs/n2_02_entrada_y_jones_03_boxer.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n2_cabana_piso2"
+        }
+      ]
+    },
+    {
+      "id": "n3_02_recuerdo",
+      "origen": "n3_02_prueba_y_regreso",
+      "activar_en": "tras_reunir_pruebas_antes_sigilo",
+      "gif": "cinematicas/n3_02_recuerdo.gif",
+      "preview_mp4": "cinematicas/n3_02_recuerdo_con_voz.mp4",
+      "duracion_s": 8.15,
+      "frames_gif": 148,
+      "planos": [
+        {
+          "plano": 1,
+          "inicio_plano_s": 0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 3.631,
+          "fin_plano_s": 4.2,
+          "personaje": "mayor",
+          "texto": "Ningún animal debe mandar como mandaban los hombres.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_01_mayor.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n3_pueblo_exilio"
+        },
+        {
+          "plano": 2,
+          "inicio_plano_s": 4.2,
+          "inicio_voz_s": 4.4,
+          "duracion_voz_s": 3.396,
+          "fin_plano_s": 8.15,
+          "personaje": "snowball",
+          "texto": "Si vuelvo sin pruebas, traeré otra pelea.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_02_snowball.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n3_pueblo_exilio"
+        }
+      ]
+    },
+    {
+      "id": "n3_02_reencuentro",
+      "origen": "n3_02_prueba_y_regreso",
+      "activar_en": "contactar_boxer_despues_sigilo",
+      "gif": "cinematicas/n3_02_reencuentro.gif",
+      "preview_mp4": "cinematicas/n3_02_reencuentro_con_voz.mp4",
+      "duracion_s": 4.05,
+      "frames_gif": 81,
+      "planos": [
+        {
+          "plano": 3,
+          "inicio_plano_s": 0.0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 3.474,
+          "fin_plano_s": 4.05,
+          "personaje": "boxer",
+          "texto": "Reconozco su letra. El molino era para todos.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_03_boxer.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n3_perimetro_sigilo"
+        }
+      ]
+    },
+    {
+      "id": "n3_04_duelo",
+      "origen": "n3_04_duelo_y_voto",
+      "activar_en": "antes_fase_final_jugable",
+      "gif": "cinematicas/n3_04_duelo.gif",
+      "preview_mp4": "cinematicas/n3_04_duelo_con_voz.mp4",
+      "duracion_s": 6.95,
+      "frames_gif": 85,
+      "planos": [
+        {
+          "plano": 1,
+          "inicio_plano_s": 0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 2.769,
+          "fin_plano_s": 3.35,
+          "personaje": "snowball",
+          "texto": "No ganaré esta pelea para ocupar su lugar.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_04_duelo_y_voto_01_snowball.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n3_arena_final"
+        },
+        {
+          "plano": 2,
+          "inicio_plano_s": 3.35,
+          "inicio_voz_s": 3.55,
+          "duracion_voz_s": 3.004,
+          "fin_plano_s": 6.95,
+          "personaje": "napoleon",
+          "texto": "Sin un jefe, todo lo que hicimos se perderá.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_04_duelo_y_voto_02_napoleon.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n3_arena_final"
+        }
+      ]
+    },
+    {
+      "id": "n3_04_voto",
+      "origen": "n3_04_duelo_y_voto",
+      "activar_en": "despues_derrotar_napoleon",
+      "gif": "cinematicas/n3_04_voto.gif",
+      "preview_mp4": "cinematicas/n3_04_voto_con_voz.mp4",
+      "duracion_s": 4.7,
+      "frames_gif": 44,
+      "planos": [
+        {
+          "plano": 3,
+          "inicio_plano_s": 0.0,
+          "inicio_voz_s": 0.2,
+          "duracion_voz_s": 4.127,
+          "fin_plano_s": 4.7,
+          "personaje": "snowball",
+          "texto": "Boxer murió por una granja libre. Que decidan todos.",
+          "archivo_voz": "audio/voces_elevenlabs/n3_04_duelo_y_voto_03_snowball.mp3",
+          "estado_voz": "elevenlabs",
+          "mapa": "n2_granja_animal"
+        }
+      ]
+    }
+  ]
+}

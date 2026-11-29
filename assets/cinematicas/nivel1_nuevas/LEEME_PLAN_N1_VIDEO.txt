@@ -1,0 +1,11 @@
+CINEMÁTICA DEL PLAN — VIDEO ANIMADO
+
+Archivo principal para revisar: previsualizaciones/plan_n1_con_audio.mp4. Dura 28,9 s, 1280x720, 24 fps; contiene animación de video generada, las voces españolas ya existentes, música baja y subtítulos.
+
+Archivo para el reproductor actual del juego: plan_n1.gif. Está derivado del video, a 640x360 y 10 fps; por las limitaciones del GIF no lleva audio. FrmSprite.h ya carga este archivo junto con codigo/assets/audio/plan_n1_voz.wav.
+
+Bola de Nieve es el cerdo blanco, bondadoso e ingenuo. Napoleón es el cerdo gris oscuro y propone controlar el grano. Boxer interviene; el grupo sale hacia la cabaña.
+
+Las dos tomas originales, la referencia visual y el script de ensamblado están en _fuentes_video_generado/. Los primeros intentos rechazados por cambios de personajes están en _fuentes_video_generado/_descartados/. La versión anterior del GIF está guardada en _anteriores_28nov/.
+
+La animación es fluida y continua dentro de cada toma. Las voces se añadieron después; la sincronía de boca es aproximada, no de fonemas. El segundo plano enfatiza la salida del granero y no muestra de cerca a Bola de Nieve en su última frase.

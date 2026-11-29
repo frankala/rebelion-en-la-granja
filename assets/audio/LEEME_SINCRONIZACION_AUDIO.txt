@@ -1,0 +1,59 @@
+REBELIÓN EN LA GRANJA — MÚSICA, VOZ Y GIF FINAL
+Guía de escucha y segundos para Cursor (sin instrucciones de código)
+
+ARCHIVOS LISTOS EN codigo/assets/audio
+
+juego.wav
+  Ludovico Einaudi, «Experience». Fragmento 0:00–1:40 de la pista entregada.
+  Duración exacta: 100,00 s. Repetir mientras se juega el nivel.
+  Volumen preparado: aproximadamente 1/3 del RMS de la voz de la introducción.
+  Lleva una entrada de 0,8 s y una salida de 1,5 s para que el reinicio del bucle no produzca un chasquido.
+
+juego_discurso.wav
+  El mismo fragmento 0:00–1:40, en la misma posición musical, a 1/6 del RMS de la voz.
+  Es la versión más baja para la parte del discurso. Si se cambia entre las dos versiones,
+  conservar el mismo segundo de la canción para que no salte el piano.
+  El juego actual no pasa automáticamente a esta versión: el archivo queda listo para que
+  Cursor indique cuándo comienza y acaba el discurso.
+
+final.wav
+  Mezcla final ya preparada para reproducir junto al GIF: voz del Viejo Mayor + Max Richter.
+  Duración exacta: 24,00 s. Empieza a la vez que el primer cuadro del GIF (t = 0,00).
+  La música procede del segundo 1:41,00 al 2:05,00 de la pista entregada.
+  La voz acaba en t = 15,49. Desde ahí hasta t = 24,00 queda solo el violín.
+  La última frase de la voz baja gradualmente de volumen entre t = 13,35 y 15,49
+  para sugerir un susurro; sus palabras y sus tiempos no se modificaron.
+  Al callar el chancho, el violín sube lentamente entre t = 15,50 y 17,20;
+  se desvanece en el último 1,3 s.
+
+final_voz_sola.wav y final_musica_1m41.wav
+  Componentes separados de la mezcla anterior. No son necesarios para reproducir final.wav;
+  están disponibles si se prefiere ajustar los volúmenes por separado.
+  No sumar final.wav y final_musica_1m41.wav a la vez, porque duplicaría la música.
+
+intro.wav
+  Voz inicial ya sincronizada con el GIF de inicio. Duración: 14,45 s.
+
+IMAGEN Y VOZ DEL FINAL
+
+Archivo visual: codigo/assets/cinematicas/final_viejo_mayor_hito2_v2.gif
+24,00 s a 10 cuadros por segundo. La optimización une los tres últimos cuadros
+negros: el archivo tiene 238 cuadros (237 x 100 ms + último negro de 300 ms).
+El GIF no contiene sonido.
+
+0,00–2,95   Última vista del discurso en el podio.
+2,95–5,45   El Viejo Mayor deja el salón; los animales permanecen reunidos.
+5,45–8,60   Exterior nocturno. Camina hacia la paja bajo el árbol.
+8,60–12,80  Se detiene y mira a los animales libres, quietos junto al prado abierto.
+13,50–15,49 «Yo ya no lo veré.» Comienza a ceder y a bajar la cabeza mientras susurra.
+15,50–18,40 Termina de recostarse. La voz ya acabó; queda solo el violín.
+18,40–21,40 Permanece débil sobre el suelo; los demás siguen quietos.
+21,40–23,80 La escena entera se desvanece gradualmente a negro.
+23,80–24,00 Pantalla totalmente negra mientras se extingue el violín.
+
+IMPORTANTE PARA LA SINCRONÍA
+  Poner el GIF final y final.wav en t = 0,00 simultáneamente.
+  Dejar terminar los 24 segundos completos aunque la voz calle a los 15,49.
+  No acelerar ni alargar los cuadros: el WAV y el GIF tienen exactamente la misma duración.
+  No iniciar Richter en el segundo 1:41 dentro del GIF: ese corte ya está hecho en final.wav.
+  La voz del GIF de inicio y su intro.wav también empiezan juntos en t = 0,00.

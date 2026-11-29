@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "fecha_revision": "2026-11-29",
+  "carpeta_de_ejecucion": "codigo/assets/animaciones",
+  "fuentes_no_runtime": "_ARCHIVO_NO_RUNTIME",
+  "locomocion_revisada": [
+    {
+      "archivo": "viejo_mayor_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Viejo_Mayor_64_8x8.png",
+      "sha256": "aa75d8f7467299a39fea8d12f257b457ce728786e95a3ffa1872574a4f7676df"
+    },
+    {
+      "archivo": "boxer_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Boxer_64_8x8.png",
+      "sha256": "baf1b70987e37c5f0bde8a1ce05e1633918edd2835049253beb9089c2f1123f2"
+    },
+    {
+      "archivo": "cerdo_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Cerdito_64_8x8.png",
+      "sha256": "fd11565b2576cdefc4f90af055ebdcb45263002e856af8690ec403b8145f1889"
+    },
+    {
+      "archivo": "vaca_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Vaca_64_8x8.png",
+      "sha256": "6c19a5300e95f5c8adf17080c06a43837c3a819509ecf0bf4d5b4c4c5451249c"
+    },
+    {
+      "archivo": "oveja_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Oveja_64_8x8.png",
+      "sha256": "bf504ed614edd64b0c644e960c2abe36bfa716d63d2dde8151294159dd3087b2"
+    },
+    {
+      "archivo": "gallina_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Gallina_64_8x8.png",
+      "sha256": "0ef7f0b2696ff632e62ca668bdfa83df96643c8c66450f1b899ca3f83bceafc8"
+    },
+    {
+      "archivo": "cuervo_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Cuervo_64_8x8.png",
+      "sha256": "2335780dbdda282253716f84f2bc891271f3527696e682caf53aa6a8d5257682"
+    },
+    {
+      "archivo": "bola_de_nieve_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Bola_de_Nieve_64_8x8.png",
+      "sha256": "672b7ac93d9e6e8b7242a54e50d03e0c7e983e9dda218dd6fd7d2cf932d292e2"
+    },
+    {
+      "archivo": "napoleon_8x8.png",
+      "tamano_px": [
+        2048,
+        2048
+      ],
+      "celda_px": 256,
+      "uso": "locomocion",
+      "distribucion": "16 cuadros por direccion: abajo, arriba, izquierda, derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Napoleon_64_8x8.png",
+      "sha256": "fb69fc0780e2a4a4179a119f38392f7d4c92fb7bf4b212133a7d18e0b069b251"
+    },
+    {
+      "archivo": "rata_azul_8x8.png",
+      "tamano_px": [
+        1600,
+        1600
+      ],
+      "celda_px": 200,
+      "uso": "locomocion",
+      "distribucion": "32 cuadros izquierda + 32 derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Rata_azul_64_8x8.png",
+      "sha256": "c574aadf9763a60046980cfe4e1b6edce89f676b998b4649b1cbab82997b615c"
+    },
+    {
+      "archivo": "rata_verde_8x8.png",
+      "tamano_px": [
+        1600,
+        1600
+      ],
+      "celda_px": 200,
+      "uso": "locomocion",
+      "distribucion": "32 cuadros izquierda + 32 derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Rata_verde_64_8x8.png",
+      "sha256": "330f53fc606ac7a20973fcfe545477c31b98b51c11d7f4dafc17aedc8a6ce8d4"
+    },
+    {
+      "archivo": "rata_roja_8x8.png",
+      "tamano_px": [
+        1600,
+        1600
+      ],
+      "celda_px": 200,
+      "uso": "locomocion",
+      "distribucion": "32 cuadros izquierda + 32 derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Rata_roja_64_8x8.png",
+      "sha256": "c090162a35c455baecb0ac7bb3cbccfe886faa78bf1855b1446f4a8686b45c60"
+    },
+    {
+      "archivo": "rata_dorada_8x8.png",
+      "tamano_px": [
+        1600,
+        1600
+      ],
+      "celda_px": 200,
+      "uso": "locomocion",
+      "distribucion": "32 cuadros izquierda + 32 derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Rata_dorada_64_8x8.png",
+      "sha256": "2cca44c1136167b52ed9c0cb287259022e0c389556229372bd2a650c0edb707d"
+    },
+    {
+      "archivo": "rata_plateada_8x8.png",
+      "tamano_px": [
+        1600,
+        1600
+      ],
+      "celda_px": 200,
+      "uso": "locomocion",
+      "distribucion": "32 cuadros izquierda + 32 derecha",
+      "identico_a_fuente_revisada": true,
+      "fuente_revisada": "_ARCHIVO_NO_RUNTIME/animaciones_originales/Nivel1_64frames_revisados/Rata_plateada_64_8x8.png",
+      "sha256": "9ed370d4ad0bf78904c1554df2f7809e289e5cb6e56b5dd374ec0b0134ce1e63"
+    }
+  ],
+  "emociones_podio": [
+    {
+      "archivo": "emociones_podio/cerdito_emociones_5x1.png",
+      "tamano_px": [
+        1280,
+        256
+      ],
+      "uso": "cinco poses 5x1 para conversacion del podio"
+    },
+    {
+      "archivo": "emociones_podio/gallina_emociones_5x1.png",
+      "tamano_px": [
+        1280,
+        256
+      ],
+      "uso": "cinco poses 5x1 para conversacion del podio"
+    },
+    {
+      "archivo": "emociones_podio/oveja_emociones_5x1.png",
+      "tamano_px": [
+        1280,
+        256
+      ],
+      "uso": "cinco poses 5x1 para conversacion del podio"
+    },
+    {
+      "archivo": "emociones_podio/vaca_emociones_5x1.png",
+      "tamano_px": [
+        1280,
+        256
+      ],
+      "uso": "cinco poses 5x1 para conversacion del podio"
+    }
+  ],
+  "compatibilidad_legacy": [
+    {
+      "archivo": "jones_8x8.png",
+      "tamano_px": [
+        1024,
+        1024
+      ],
+      "formato_real": "4x4 de 256px, a pesar del nombre",
+      "uso": "compatibilidad con carga del prototipo antiguo; NO es sprite de acciones de Jones en N2"
+    },
+    {
+      "archivo": "cazador_8x8.png",
+      "tamano_px": [
+        1024,
+        1024
+      ],
+      "formato_real": "4x4 de 256px, a pesar del nombre",
+      "uso": "compatibilidad con carga del prototipo antiguo; NO es sprite de acciones de Jones en N2"
+    }
+  ],
+  "acciones_nivel_2_y_3": "codigo/assets/niveles_2_3/sprites/acciones_64/MANIFIESTO_ACCIONES_64.json",
+  "muerte_viejo_mayor": "codigo/assets/cinematicas/nivel1_nuevas/final_n1.gif; no se usa muerte_16_4x4.png"
+}

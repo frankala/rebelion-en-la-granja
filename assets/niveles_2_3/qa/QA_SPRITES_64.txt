@@ -1,0 +1,13 @@
+QA DE SPRITES DE NIVELES 2 Y 3 · 64 CUADROS POR ACCIÓN
+Personajes: 15
+Acciones de personajes: 65
+Efectos/proyectiles: 5
+Cuadros totales: 4480
+Formato esperado: atlas PNG RGBA 2048x2048, 8 columnas x 8 filas, celda 256x256.
+Mínimo de cuadros distintos: 18
+Las derrotas sostienen la pose final; ese sostén es deliberado y no un cuadro vacío.
+Margen alfa mínimo: 8 px
+Errores: 0
+
+Vistas animadas: qa/reels_acciones_64/ (17 muestras, 64 cuadros cada una).
+Este QA comprueba archivos. La integración y pruebas jugables en Windows siguen pendientes.

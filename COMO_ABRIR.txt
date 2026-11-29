@@ -1,0 +1,50 @@
+AVISO 29/11/2026: los pasos de Visual Studio siguen vigentes; el recorrido descrito abajo corresponde solo a N1. Para controles N2/N3 lee COMO_JUGAR.txt.
+
+REBELION EN LA GRANJA - NIVEL 1
+Visual Studio Community 2019, C++/CLR, .NET Framework 4.7.2, x64
+
+ABRIR
+1. Abre RebelionGranja.sln (esta carpeta).
+2. Arriba elige Debug y x64.
+3. Compila con Ctrl+B, o menu Compilar > Compilar solucion.
+4. Ejecuta con Ctrl+F5 (sin depurar) o F5.
+
+Si Visual Studio pide el paquete "Compatibilidad con C++/CLI" o "Desarrollo de .NET Framework",
+instalalo desde el Instalador de Visual Studio. El proyecto no abre consola:
+el vinculador usa el subsistema Windows y el punto de entrada main.
+
+JUGAR
+- Al abrir sale la ventana de inicio. Iniciar juego entra al nivel. Salir cierra.
+- Flechas o WASD: caminar. Una direccion a la vez, como en la clase.
+- E: recoger llave, abrir o cerrar porton, subir o bajar la escalera,
+  cruzar la puerta del podio, o hablar en el atril.
+- F1: muestra choques, conexiones y rutas.
+- F2: editor de piezas. Arrastrar mueve la pieza y su choque.
+  Shift arrastra el grupo. Flechas mueven la camara. Ctrl+S guarda el CSV
+  junto al .exe (x64\Debug\datos) y deja una copia .bak.
+  Si recompilas, la compilacion vuelve a copiar los CSV originales.
+  Para conservar un cambio del editor, copia ese CSV de vuelta a datos\
+  antes de compilar otra vez.
+
+RECORRIDO
+1. Empiezas en el pasillo. El Viejo Mayor eres tu. Cada corral es de
+   una especie y todos miran hacia adelante: tres gallinas, tres ovejas,
+   dos cerditos, dos vacas y un caballo.
+2. La escalera de la derecha: E, y se ve la subida. En el altillo, E de nuevo
+   no te devuelve solo: hay que caminar hasta la boca de la escalera.
+3. Las cinco ratas caminan y se esconden. E cuando estan visibles.
+   La llave no se gasta. Se conserva al cambiar de piso.
+4. Bajas por la misma escalera. E en cada porton del color de la llave.
+   El cuervo, entre el segundo y el tercer corral, conversa con el
+   Viejo Mayor y abre de una vez los portones cuyas llaves ya tienes.
+5. El animal sale, camina al fondo y entra a la sala del podio.
+   La camara te sigue a ti. Ellos siguen avanzando aunque cambies de mapa.
+6. La puerta del fondo deja pasar cuando los cinco portones estan abiertos.
+   Si falta alguno, el aviso dice quien. Desde el podio siempre se puede volver.
+7. E frente al atril termina el nivel solo cuando todos llegaron.
+   Si falta alguno, el aviso dice quien.
+
+CARPETA
+Todo el codigo esta en la raiz, un .h por clase, como en la clase.
+Los PNG estan en assets y los CSV en datos. Al compilar se copian
+junto a RebelionGranja.exe.

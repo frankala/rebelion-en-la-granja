@@ -1,0 +1,15 @@
+REBELION EN LA GRANJA — NIVELES 1, 2 Y 3
+
+Flechas o WASD: caminar
+E: mirar, abrir, recoger o hablar
+Espacio: herradura en el nivel 2, embestida en el nivel 3
+Q: embestida de Boxer, o la carga unica de la herradura de Boxer
+P: salta hasta la siguiente cinematica
+E, Enter o Espacio: saltar el GIF que se esta viendo
+
+El nivel 1 no cambia: intro, llaves, portones, discurso, muerte y convencer a los cuatro grupos.
+Despues del plan empieza el camino. Luego la planta baja, Jones, la fundacion,
+el exilio, el sigilo, el duelo y la pregunta final.
+
+Continuar retoma la escena guardada. Una partida vieja del nivel 1 sigue siendo valida.
+No se pudo ejecutar el juego en este equipo: hay que compilar Debug x64 y Release x64 en Windows.

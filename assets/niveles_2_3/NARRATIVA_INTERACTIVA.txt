@@ -1,0 +1,60 @@
+NARRATIVA INTERACTIVA — TEXTOS PARA EL JUEGO, NIVELES 2 Y 3
+
+PROPÓSITO
+Estos textos son de interfaz e interacción; no sustituir con voz no grabada. Los diálogos hablados ya están en audio/GUION_Y_REPARTO.txt. Mostrar cada texto después del disparador indicado y permitir avanzar con E, salvo las instrucciones de combate.
+
+NIVEL 2 — CAMINO Y CABAÑA
+Inicio de camino: "Jones cargó el grano y se refugió en la cabaña con sus amigos. Los animales marcados para la venta siguen encerrados. Recupera las llaves y el alimento."
+Huellas de carro: "Las ruedas van hacia la cabaña. Entre las marcas hay granos derramados."
+Saco: "Grano de la cosecha de los animales. Jones lo guardó para venderlo."
+Registro de venta: "En la lista aparecen crías y animales de trabajo. Sus nombres están tachados como mercancía."
+Puerta de cabaña: "Las aves distraen por la ventana. Las ratas buscan el pestillo lateral. Boxer entra por la puerta principal."
+Planta baja, objetivo: "Recupera las llaves y abre el almacén. Usa la mesa y las cajas como cubierta."
+Puerta de almacén: "Dentro esperan animales encerrados y el alimento retenido."
+Escalera bloqueada: "Primero libera el almacén; Jones conserva la orden de venta arriba."
+Segundo piso, tras el GIF del ropero: "Jones apunta, dispara una vez y necesita recargar. Muévete tras la cubierta y contraataca cuando baje la escopeta."
+Jones derrotado: "Jones y sus amigos abandonan la propiedad. Nadie los persigue. Los animales recuperan el grano, las llaves y el registro."
+
+FUNDACIÓN DE GRANJA ANIMAL
+Rótulo: "GRANJA ANIMAL"
+Antes de mostrar las reglas: "Bola de Nieve escribe lo que acordó la asamblea. Nadie volverá a ser vendido."
+Diez acuerdos breves para el panel del granero (versión del juego según el PDF):
+  1. Todos los animales tienen una voz y un voto.
+  2. Ningún animal será vendido ni entregado a un humano.
+  3. El alimento de la granja pertenece a todos.
+  4. Ningún animal usará armas contra otro animal.
+  5. La casa de Jones permanecerá cerrada salvo acuerdo de la asamblea.
+  6. Ningún animal gobernará por miedo o por la fuerza.
+  7. Los perros protegerán a todos, no a un solo jefe.
+  8. Nadie ocultará grano, herramientas ni documentos comunes.
+  9. Las reglas solo cambiarán con el voto de todos.
+ 10. Ningún animal vale más por su fuerza o inteligencia.
+Puente visual: "Napoleón ofrece cuidar a los cachorros. Los demás aceptan, confiados. La escopeta de Jones queda sellada en el almacén."
+Salto temporal: "MESES DESPUÉS"
+
+NIVEL 3 — ENGAÑO Y PRUEBAS
+Después de n3_00_molino_y_trampa.gif: "Bola de Nieve reconoce que entró en la casa sin autorización. El plano del molino lo dibujó él para aliviar el trabajo de todos."
+Después de n3_01_acusacion_y_exilio.gif: "Napoleón lo llama ladrón, presenta el proyecto como suyo y ordena a los perros adultos expulsarlo. Boxer duda, pero todavía cree en la palabra de los cerdos."
+Exilio, objetivo: "Recupera pruebas del origen del molino y del grano retenido antes de volver a la granja."
+Prueba 1, plano: "La primera hoja lleva la letra y las correcciones de Bola de Nieve. Se escribió antes de la acusación."
+Prueba 2, libro de grano: "La reserva común fue desviada a la cabaña después de la expulsión. Firma: Napoleón."
+Al reunir las dos pruebas: "Puedes volver. La entrada principal está vigilada; busca el perímetro."
+Sigilo, aviso: "Los perros ven hacia donde miran. El carro, el seto y las pacas rompen su línea de visión."
+Si detectan al jugador: "Escapa de su vista y vuelve al último refugio."
+Reencuentro con Boxer: "Boxer reconoce la letra del plano. Comprende que defendió una mentira y abre una entrada lejos de los guardias."
+Antes de arena: "Napoleón guardó la escopeta confiscada a Jones. Los cerdos armados custodian su reunión."
+
+FINAL JUGABLE
+Fase 1: "Esquiva los disparos horizontales de los escoltas. Golpea a Napoleón cuando termine su embestida."
+Fase 2: "Napoleón recarga la escopeta. Los perros irrumpen por los flancos. Boxer aparta a los escoltas."
+Tras la muerte de Boxer: "Una herradura queda en el suelo. Recógela cuando la arena vuelva a estar activa."
+Herradura: "La fuerza de Boxer abrió esta granja. Una única carga puede romper la guardia de Napoleón."
+Fase final: "Rompe su defensa y decide la pelea jugando; la cinemática no debe vencer al jefe por el jugador."
+Tras n3_04_voto.gif: "La granja ha quedado en silencio. Falta Boxer, pero nadie vuelve a estar encerrado."
+Pregunta de reflexión: "¿Debemos entregar todo el poder a un solo animal?"
+Opción A: "Sí, a Bola de Nieve." Respuesta: "Bola de Nieve agradece la confianza y la rechaza: ningún líder debe estar por encima de las reglas."
+Opción B: "No, decide la asamblea." Respuesta: "La asamblea conserva el voto de cada animal. Bola de Nieve acepta ayudar sin mandar solo."
+Última pantalla: "Por Boxer. Por todos." Luego créditos y botón "Volver al menú".
+
+CONTINUIDAD
+La acusación de robo es FALSA; la entrada prohibida de Bola de Nieve es REAL. El jugador debe poder distinguirlas. Los cachorros de N2 son los perros adultos de N3. Napoleón obtuvo la escopeta de Jones tras el asalto. Boxer cae como caballo de tamaño constante, no se transforma. La herradura reemplaza la píldora del PDF para conservar la escala visual y el tema de memoria/sacrificio; el duelo sigue siendo jugable. La pregunta sobre el poder absoluto se conserva como decisión final, con el mismo desenlace democrático para no repetir el régimen.

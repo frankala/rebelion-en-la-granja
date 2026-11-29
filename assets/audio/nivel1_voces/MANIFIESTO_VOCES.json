@@ -1,0 +1,272 @@
+[
+  {
+    "name": "N1_01_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[weary, intimate narration] Trabajamos hasta caer. Jones se lleva los huevos, la leche y el grano... y cada día nos deja menos.",
+    "duration": 8.08,
+    "flow_id": "7UsNtEbG1D42nk7S79a2",
+    "wav_duration": 8.124,
+    "text": "Trabajamos hasta caer. Jones se lleva los huevos, la leche y el grano... y cada día nos deja menos."
+  },
+  {
+    "name": "N1_02_JONES",
+    "char": "JONES",
+    "prompt": "[cold, matter-of-fact order] Al amanecer se llevan a los marcados. Cerrad los corrales.",
+    "duration": 3.76,
+    "flow_id": "HZeEgDiekxh48YQ2VRYG",
+    "wav_duration": 3.788,
+    "text": "Al amanecer se llevan a los marcados. Cerrad los corrales."
+  },
+  {
+    "name": "N1_03_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[quiet urgency] Esta noche, todos al granero. Antes de que se lleven a nadie, tenemos que escucharnos.",
+    "duration": 5.6,
+    "flow_id": "IzqBe7zT1wcyKo0YdNPc",
+    "wav_duration": 5.642,
+    "text": "Esta noche, todos al granero. Antes de que se lleven a nadie, tenemos que escucharnos."
+  },
+  {
+    "name": "N1_04_RATA",
+    "char": "RATA",
+    "prompt": "[quick, cautiously trusting] Tomamos las cinco llaves del gancho. Las escondimos aquí para que Jones no vuelva a encerrarnos.",
+    "duration": 5.84,
+    "flow_id": "AQWgaSXumaxYLAv0W4wa",
+    "wav_duration": 5.878,
+    "text": "Tomamos las cinco llaves del gancho. Las escondimos aquí para que Jones no vuelva a encerrarnos."
+  },
+  {
+    "name": "N1_05_CUERVO",
+    "char": "CUERVO",
+    "prompt": "[discreet, alert] Jones está lejos, en la cabaña. Abre cada corral y llévalos al salón antes de que regrese.",
+    "duration": 5.84,
+    "flow_id": "jAGHoZHySYza6xTHp9sY",
+    "wav_duration": 5.878,
+    "text": "Jones está lejos, en la cabaña. Abre cada corral y llévalos al salón antes de que regrese."
+  },
+  {
+    "name": "N1_06_GALLINA",
+    "char": "GALLINA",
+    "prompt": "[fear held in check] Marcó a dos de nosotras. Esa carreta viene por la mañana.",
+    "duration": 4.32,
+    "flow_id": "1ZmFyQprnEVvnJPoU3Qa",
+    "wav_duration": 4.362,
+    "text": "Marcó a dos de nosotras. Esa carreta viene por la mañana."
+  },
+  {
+    "name": "N1_07_OVEJA",
+    "char": "OVEJA",
+    "prompt": "[quiet fear] Si Jones nos descubre, volverá a poner el candado.",
+    "duration": 3.76,
+    "flow_id": "Gdp4xe08kjS54sBhLhGd",
+    "wav_duration": 3.788,
+    "text": "Si Jones nos descubre, volverá a poner el candado."
+  },
+  {
+    "name": "N1_08_CERDITO",
+    "char": "CERDITO",
+    "prompt": "[small, vulnerable question] ¿Van a llevarme lejos de todos?",
+    "duration": 2.4,
+    "flow_id": "qaGcbumj5NnoecyovTf3",
+    "wav_duration": 2.429,
+    "text": "¿Van a llevarme lejos de todos?"
+  },
+  {
+    "name": "N1_09_VACA",
+    "char": "VACA",
+    "prompt": "[exhausted, restrained anger] Se llevó la leche y mis crías aún tienen hambre.",
+    "duration": 3.76,
+    "flow_id": "tEnWnADBvsAJNh4nqUx7",
+    "wav_duration": 3.788,
+    "text": "Se llevó la leche y mis crías aún tienen hambre."
+  },
+  {
+    "name": "N1_10_BOXER",
+    "char": "BOXER",
+    "prompt": "[tired, growing resolve] Cargué esos sacos hasta la cabaña. Ahora no nos deja tocarlos.",
+    "duration": 4.64,
+    "flow_id": "k91ndeRNdr7M5T06rJfj",
+    "wav_duration": 4.676,
+    "text": "Cargué esos sacos hasta la cabaña. Ahora no nos deja tocarlos."
+  },
+  {
+    "name": "N1_11_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[calm, addressing everyone] Hermanos. Hoy estamos aquí porque cada uno conoce el mismo dolor.",
+    "duration": 5.2,
+    "flow_id": "nG3TMBu7YU2F5qORo7Iw",
+    "wav_duration": 5.251,
+    "text": "Hermanos. Hoy estamos aquí porque cada uno conoce el mismo dolor."
+  },
+  {
+    "name": "N1_12_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[clear, grave] Trabajamos para llenar un almacén al que ni siquiera podemos entrar.",
+    "duration": 4.48,
+    "flow_id": "vW0lg1hNlO480zfSWob4",
+    "wav_duration": 4.519,
+    "text": "Trabajamos para llenar un almacén al que ni siquiera podemos entrar."
+  },
+  {
+    "name": "N1_13_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[measured, growing concern] Jones nos encierra, nos deja sin comida y mañana quiere separar a algunos de nosotros.",
+    "duration": 6.48,
+    "flow_id": "Knrk41YQnHDhZFbEK1x5",
+    "wav_duration": 6.531,
+    "text": "Jones nos encierra, nos deja sin comida y mañana quiere separar a algunos de nosotros."
+  },
+  {
+    "name": "N1_14_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[grave, deliberate] Esta noche abrimos los corrales. La cabaña y la granja siguen en sus manos.",
+    "duration": 5.92,
+    "flow_id": "tmODrYFCP4hUFDjCvmkY",
+    "wav_duration": 5.956,
+    "text": "Esta noche abrimos los corrales. La cabaña y la granja siguen en sus manos."
+  },
+  {
+    "name": "N1_15_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[intimate, tender] Cuando yo ya no esté, escuchad al que tenga miedo. Y no dejéis a nadie atrás.",
+    "duration": 6.32,
+    "flow_id": "q2R3OvYqoX6rPbpBaxXW",
+    "wav_duration": 6.348,
+    "text": "Cuando yo ya no esté, escuchad al que tenga miedo. Y no dejéis a nadie atrás."
+  },
+  {
+    "name": "N1_16_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[whispering, serene] Mi momento ha llegado.",
+    "duration": 2.4,
+    "flow_id": "h7sHewuzxW6HKWYKtzVm",
+    "wav_duration": 2.429,
+    "text": "Mi momento ha llegado."
+  },
+  {
+    "name": "N1_17_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[weak, wistful, with a pause] Abrí los candados... pero el amanecer les pertenece a ustedes.",
+    "duration": 4.64,
+    "flow_id": "EYwKyLUlPNpnK8Id5yuY",
+    "wav_duration": 4.676,
+    "text": "Abrí los candados... pero el amanecer les pertenece a ustedes."
+  },
+  {
+    "name": "N1_18_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[very softly, fading] Cuida de ellos, Boxer. Que ninguno quede atrás.",
+    "duration": 3.68,
+    "flow_id": "oxssiqc0X2KqF3A2zvbJ",
+    "wav_duration": 3.709,
+    "text": "Cuida de ellos, Boxer. Que ninguno quede atrás."
+  },
+  {
+    "name": "N1_19_MAYOR",
+    "char": "MAYOR",
+    "prompt": "[almost breath, final words] Ahora... puedo descansar.",
+    "duration": 2.56,
+    "flow_id": "QXlNBWsd3pyLDdVJIWg7",
+    "wav_duration": 2.586,
+    "text": "Ahora... puedo descansar."
+  },
+  {
+    "name": "N1_20_BOXER",
+    "char": "BOXER",
+    "prompt": "[grieving, respectful, steady] El Mayor ya no está. La carreta vendrá al amanecer por los marcados. Quiero saber qué os detiene.",
+    "duration": 6.96,
+    "flow_id": "OrBc5ghCmRPEzyYUA7JQ",
+    "wav_duration": 7.001,
+    "text": "El Mayor ya no está. La carreta vendrá al amanecer por los marcados. Quiero saber qué os detiene."
+  },
+  {
+    "name": "N1_21_VACA",
+    "char": "VACA",
+    "prompt": "[protective, anxious] Si vamos a la cabaña, ¿quién protegerá a nuestras crías?",
+    "duration": 3.68,
+    "flow_id": "M6dvvXXATzD86ku6rIRu",
+    "wav_duration": 3.709,
+    "text": "Si vamos a la cabaña, ¿quién protegerá a nuestras crías?"
+  },
+  {
+    "name": "N1_22_GALLINA",
+    "char": "GALLINA",
+    "prompt": "[trembling, restrained] Vi la escopeta junto a la puerta. ¿Qué harás si nos apuntan?",
+    "duration": 4.32,
+    "flow_id": "j6uoORCWrwRXcLqNpxq0",
+    "wav_duration": 4.362,
+    "text": "Vi la escopeta junto a la puerta. ¿Qué harás si nos apuntan?"
+  },
+  {
+    "name": "N1_23_OVEJA",
+    "char": "OVEJA",
+    "prompt": "[honest doubt] Siempre hemos obedecido a Jones. ¿Y si sin él todo empeora?",
+    "duration": 4.72,
+    "flow_id": "yKcejNMOtDnx4QYHZUci",
+    "wav_duration": 4.754,
+    "text": "Siempre hemos obedecido a Jones. ¿Y si sin él todo empeora?"
+  },
+  {
+    "name": "N1_24_CERDITO",
+    "char": "CERDITO",
+    "prompt": "[fragile, needing reassurance] Me marcaron para la carreta. ¿De verdad iremos juntos?",
+    "duration": 3.92,
+    "flow_id": "R3JLP2tELlzg1RwTulhh",
+    "wav_duration": 3.971,
+    "text": "Me marcaron para la carreta. ¿De verdad iremos juntos?"
+  },
+  {
+    "name": "N1_25_BOXER",
+    "char": "BOXER",
+    "prompt": "[firm, caring] Escuché vuestro miedo. Iremos juntos y protegeremos a quien no pueda correr.",
+    "duration": 4.88,
+    "flow_id": "0h3sHISSMXAcJ8ZScEFJ",
+    "wav_duration": 4.911,
+    "text": "Escuché vuestro miedo. Iremos juntos y protegeremos a quien no pueda correr."
+  },
+  {
+    "name": "N1_26_BOLA_DE_NIEVE",
+    "char": "BOLA_DE_NIEVE",
+    "prompt": "[clear, precise, hopeful] Las aves distraerán a los hombres. Las ratas abrirán el costado. Boxer nos llevará al grano. Nadie irá solo.",
+    "duration": 8.24,
+    "flow_id": "TX9J0a4IGEvQFJ1TNheb",
+    "wav_duration": 8.281,
+    "text": "Las aves distraerán a los hombres. Las ratas abrirán el costado. Boxer nos llevará al grano. Nadie irá solo."
+  },
+  {
+    "name": "N1_27_NAPOLEON",
+    "char": "NAPOLEON",
+    "prompt": "[low, controlled, calculating] Un grupo pequeño haría menos ruido. Yo entraría primero y guardaría el grano hasta que todo termine.",
+    "duration": 6,
+    "flow_id": "AVNyxSHHxV2eB27ud6rH",
+    "wav_duration": 6.034,
+    "text": "Un grupo pequeño haría menos ruido. Yo entraría primero y guardaría el grano hasta que todo termine."
+  },
+  {
+    "name": "N1_28_BOXER",
+    "char": "BOXER",
+    "prompt": "[simple, decisive] Nos reunimos para ir juntos. Yo elijo el plan de Bola de Nieve.",
+    "duration": 3.84,
+    "flow_id": "WCGancbCnzn37gnCzWVf",
+    "wav_duration": 3.866,
+    "text": "Nos reunimos para ir juntos. Yo elijo el plan de Bola de Nieve."
+  },
+  {
+    "name": "N1_29_NAPOLEON",
+    "char": "NAPOLEON",
+    "prompt": "[restrained, with a pause before the last word] Entonces iremos... juntos.",
+    "duration": 2.88,
+    "flow_id": "WL91XRBvvKTajK1gZlMb",
+    "wav_duration": 2.926,
+    "text": "Entonces iremos... juntos."
+  },
+  {
+    "name": "N1_30_BOLA_DE_NIEVE",
+    "char": "BOLA_DE_NIEVE",
+    "prompt": "[brief, purposeful] Al amanecer, hacia la cabaña.",
+    "duration": 2.08,
+    "flow_id": "9nQJaSoE8rXk5WxWCBfN",
+    "wav_duration": 2.116,
+    "text": "Al amanecer, hacia la cabaña."
+  }
+]

@@ -1,0 +1,779 @@
+{
+  "columnas": 8,
+  "filas": 8,
+  "celda": [
+    256,
+    256
+  ],
+  "frames": [
+    {
+      "fila": 0,
+      "columna": 0,
+      "fuente_fila": 0,
+      "fuente_columna": 0,
+      "bbox_destino": [
+        69,
+        25,
+        118,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 1,
+      "fuente_fila": 0,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        327,
+        25,
+        114,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 2,
+      "fuente_fila": 0,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        580,
+        25,
+        119,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 3,
+      "fuente_fila": 0,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        836,
+        25,
+        120,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 4,
+      "fuente_fila": 0,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1090,
+        25,
+        123,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 5,
+      "fuente_fila": 0,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1347,
+        25,
+        122,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 6,
+      "fuente_fila": 0,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1601,
+        25,
+        126,
+        205
+      ]
+    },
+    {
+      "fila": 0,
+      "columna": 7,
+      "fuente_fila": 0,
+      "fuente_columna": 7,
+      "bbox_destino": [
+        1857,
+        25,
+        126,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 0,
+      "fuente_fila": 0,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        66,
+        281,
+        123,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 1,
+      "fuente_fila": 0,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        323,
+        281,
+        122,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 2,
+      "fuente_fila": 0,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        577,
+        281,
+        126,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 3,
+      "fuente_fila": 0,
+      "fuente_columna": 7,
+      "bbox_destino": [
+        833,
+        281,
+        126,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 4,
+      "fuente_fila": 0,
+      "fuente_columna": 0,
+      "bbox_destino": [
+        1093,
+        281,
+        118,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 5,
+      "fuente_fila": 0,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        1351,
+        281,
+        114,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 6,
+      "fuente_fila": 0,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        1604,
+        281,
+        119,
+        205
+      ]
+    },
+    {
+      "fila": 1,
+      "columna": 7,
+      "fuente_fila": 0,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        1860,
+        281,
+        120,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 0,
+      "fuente_fila": 2,
+      "fuente_columna": 0,
+      "bbox_destino": [
+        78,
+        537,
+        99,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 1,
+      "fuente_fila": 2,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        334,
+        537,
+        100,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 2,
+      "fuente_fila": 2,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        589,
+        537,
+        101,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 3,
+      "fuente_fila": 2,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        844,
+        537,
+        103,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 4,
+      "fuente_fila": 2,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1099,
+        537,
+        105,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 5,
+      "fuente_fila": 2,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1357,
+        537,
+        102,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 6,
+      "fuente_fila": 2,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1612,
+        537,
+        104,
+        205
+      ]
+    },
+    {
+      "fila": 2,
+      "columna": 7,
+      "fuente_fila": 2,
+      "fuente_columna": 7,
+      "bbox_destino": [
+        1870,
+        537,
+        100,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 0,
+      "fuente_fila": 2,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        75,
+        793,
+        105,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 1,
+      "fuente_fila": 2,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        333,
+        793,
+        102,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 2,
+      "fuente_fila": 2,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        588,
+        793,
+        104,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 3,
+      "fuente_fila": 2,
+      "fuente_columna": 7,
+      "bbox_destino": [
+        846,
+        793,
+        100,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 4,
+      "fuente_fila": 2,
+      "fuente_columna": 0,
+      "bbox_destino": [
+        1102,
+        793,
+        99,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 5,
+      "fuente_fila": 2,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        1358,
+        793,
+        100,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 6,
+      "fuente_fila": 2,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        1613,
+        793,
+        101,
+        205
+      ]
+    },
+    {
+      "fila": 3,
+      "columna": 7,
+      "fuente_fila": 2,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        1868,
+        793,
+        103,
+        205
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 0,
+      "fuente_fila": 4,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        26,
+        1117,
+        204,
+        137
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 1,
+      "fuente_fila": 4,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        282,
+        1117,
+        204,
+        137
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 2,
+      "fuente_fila": 4,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        538,
+        1118,
+        204,
+        136
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 3,
+      "fuente_fila": 4,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        794,
+        1123,
+        204,
+        131
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 4,
+      "fuente_fila": 4,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1050,
+        1127,
+        204,
+        127
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 5,
+      "fuente_fila": 4,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1306,
+        1140,
+        204,
+        114
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 6,
+      "fuente_fila": 4,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1562,
+        1126,
+        204,
+        128
+      ]
+    },
+    {
+      "fila": 4,
+      "columna": 7,
+      "fuente_fila": 4,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1818,
+        1126,
+        204,
+        128
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 0,
+      "fuente_fila": 5,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        26,
+        1385,
+        204,
+        125
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 1,
+      "fuente_fila": 5,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        282,
+        1385,
+        204,
+        125
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 2,
+      "fuente_fila": 5,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        538,
+        1394,
+        204,
+        116
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 3,
+      "fuente_fila": 5,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        794,
+        1396,
+        204,
+        114
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 4,
+      "fuente_fila": 5,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1050,
+        1392,
+        204,
+        118
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 5,
+      "fuente_fila": 5,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1306,
+        1384,
+        204,
+        126
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 6,
+      "fuente_fila": 5,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1562,
+        1383,
+        204,
+        127
+      ]
+    },
+    {
+      "fila": 5,
+      "columna": 7,
+      "fuente_fila": 5,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1818,
+        1383,
+        204,
+        127
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 0,
+      "fuente_fila": 6,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        26,
+        1626,
+        204,
+        140
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 1,
+      "fuente_fila": 6,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        282,
+        1626,
+        204,
+        140
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 2,
+      "fuente_fila": 6,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        538,
+        1630,
+        204,
+        136
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 3,
+      "fuente_fila": 6,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        794,
+        1639,
+        204,
+        127
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 4,
+      "fuente_fila": 6,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1050,
+        1636,
+        204,
+        130
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 5,
+      "fuente_fila": 6,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1306,
+        1647,
+        204,
+        119
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 6,
+      "fuente_fila": 6,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1562,
+        1640,
+        204,
+        126
+      ]
+    },
+    {
+      "fila": 6,
+      "columna": 7,
+      "fuente_fila": 6,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1818,
+        1640,
+        204,
+        126
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 0,
+      "fuente_fila": 7,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        26,
+        1900,
+        204,
+        122
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 1,
+      "fuente_fila": 7,
+      "fuente_columna": 1,
+      "bbox_destino": [
+        282,
+        1900,
+        204,
+        122
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 2,
+      "fuente_fila": 7,
+      "fuente_columna": 2,
+      "bbox_destino": [
+        538,
+        1900,
+        204,
+        122
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 3,
+      "fuente_fila": 7,
+      "fuente_columna": 3,
+      "bbox_destino": [
+        794,
+        1900,
+        204,
+        122
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 4,
+      "fuente_fila": 7,
+      "fuente_columna": 4,
+      "bbox_destino": [
+        1050,
+        1904,
+        204,
+        118
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 5,
+      "fuente_fila": 7,
+      "fuente_columna": 5,
+      "bbox_destino": [
+        1306,
+        1904,
+        204,
+        118
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 6,
+      "fuente_fila": 7,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1562,
+        1896,
+        204,
+        126
+      ]
+    },
+    {
+      "fila": 7,
+      "columna": 7,
+      "fuente_fila": 7,
+      "fuente_columna": 6,
+      "bbox_destino": [
+        1818,
+        1896,
+        204,
+        126
+      ]
+    }
+  ],
+  "nota": "64 celdas, 4 direcciones x 16; columnas extremas laterales corregidas."
+}

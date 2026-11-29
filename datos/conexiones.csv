@@ -1,0 +1,5 @@
+# desde;id;x;y;ancho;alto;destino;spawnX;spawnY;etiqueta
+corrales;subir;2540;368;180;80;altillo;2440;290;Subir al altillo
+altillo;bajar;2360;250;140;80;corrales;2620;420;Bajar a los corrales
+corrales;ir_podio;880;250;220;190;podio;260;390;Entrar a la sala del podio
+podio;volver;150;240;220;190;corrales;985;430;Volver a los corrales

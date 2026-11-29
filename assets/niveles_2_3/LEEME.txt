@@ -1,0 +1,21 @@
+AVISO 29/11/2026: este paquete ya fue conectado en codigo/nivel23_metodos.inl. Todavía no se ha compilado ni probado en Windows. Las líneas históricas sobre "sin integración" deben interpretarse con este estado nuevo.
+
+PAQUETE VISUAL Y SONORO · NIVELES 2 Y 3
+
+Orden de integración: ../../../INSTRUCCIONES_CURSOR_NIVELES_2_Y_3.txt
+Sincronía precisa: SINCRONIA_CINEMATICAS.json (siete vistas completas) y CORTES_PARA_CODIGO.json (seis cortes para la progresión)
+Guion y voces: audio/GUION_Y_REPARTO.txt
+Orden de reproducción: TIMELINE_PARA_CURSOR.txt
+Textos jugables y reglas: NARRATIVA_INTERACTIVA.txt
+QA de archivos: qa/QA_ENTREGA.txt
+
+7 mapas de 2172x720; obstáculos/triggers en mapas/colisiones_y_eventos.json.
+8 GIF completos + 6 cortes jugables, renderizados a 20 fps. La escena de Boxer usa cuatro ilustraciones narrativas y tres líneas originales.
+14 MP4 de vista previa con voz ElevenLabs; 25 MP3 ElevenLabs disponibles (23 de cinemáticas + 2 diálogos durante el camino). Cero voces pendientes.
+El nuevo n3_00_molino_y_trampa explica la idea del molino y por qué Napoleón pudo incriminar a Bola de Nieve.
+Jones toma la escopeta del ropero en un plano nuevo; el duelo muestra desafío, choque y consecuencia. Boxer no cambia de tamaño, el cuervo vuela y los personajes mantienen separación espacial.
+1 atlas de locomoción de perro adulto 8x8, más sprites/acciones_64/: 65 hojas de acciones de 15 personajes y 5 de efectos/proyectiles, cada hoja UNA imagen 8x8 de 64 cuadros cronológicos. Las tres hojas antiguas 4x4 están archivadas en _ARCHIVO_NO_RUNTIME/acciones_4x4_fuente/; no se cargan en runtime. Consultar sprites/acciones_64/GUIA_CURSOR_SPRITES_64.txt, el manifiesto JSON y qa/QA_SPRITES_64.txt. También hay 2 poses ilustradas de caída, 6 props transparentes y rótulo.
+Los mapas anotados en qa/*_colisiones.jpg son para revisión; no mostrar al jugador.
+
+Las voces Edge anteriores están archivadas en audio/obsoletos_edge/ y sus MP4 en cinematicas/obsoletos_edge/; no usarlos para el juego.
+El código C++/CLI contiene ahora escenas N2/N3 en nivel23_metodos.inl, pero no se ha compilado ni recorrido en Windows. Hay que validar y corregir la ejecución real antes de llamarlo terminado.

@@ -1,0 +1,222 @@
+{
+  "modelo": "eleven_v4",
+  "saldo_reportado": null,
+  "costo_pendiente_estimado": 0,
+  "completadas": [
+    {
+      "id": "n2_01_rastro_y_plan_01_boxer",
+      "personaje": "boxer",
+      "texto": "Jones se llevó el grano y marcó animales para venderlos.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n2_01_rastro_y_plan_01_boxer.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n2_01_rastro_y_plan_02_snowball",
+      "personaje": "snowball",
+      "texto": "Las aves distraerán. Las ratas abrirán el costado.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n2_01_rastro_y_plan_02_snowball.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n2_03_granja_animal_02_napoleon",
+      "personaje": "napoleon",
+      "texto": "Necesitaremos orden. Yo cuidaré a los cachorros.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n2_03_granja_animal_02_napoleon.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n2_03_granja_animal_03_boxer",
+      "personaje": "boxer",
+      "texto": "Que ninguna cría vuelva a temer al hambre.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n2_03_granja_animal_03_boxer.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n3_01_acusacion_y_exilio_01_napoleon",
+      "personaje": "napoleon",
+      "texto": "Bola de Nieve robó los planos. Perros, síganlo.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n3_01_acusacion_y_exilio_01_napoleon.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n3_03_boxer_se_interpone_01_boxer",
+      "personaje": "boxer",
+      "texto": "Abrí la puerta para salvarnos, no para encerrarnos.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n3_03_boxer_se_interpone_01_boxer.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n3_03_boxer_se_interpone_02_napoleon",
+      "personaje": "napoleon",
+      "texto": "Aparta, Boxer. Esta granja necesita obediencia.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n3_03_boxer_se_interpone_02_napoleon.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n3_03_boxer_se_interpone_03_boxer",
+      "personaje": "boxer",
+      "texto": "No la mía. Cuida de ellos, Bola de Nieve.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n3_03_boxer_se_interpone_03_boxer.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n3_04_duelo_y_voto_03_snowball",
+      "personaje": "snowball",
+      "texto": "Boxer murió por una granja libre. Que decidan todos.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n3_04_duelo_y_voto_03_snowball.mp3",
+      "costo_estimado_creditos": null
+    },
+    {
+      "id": "n2_01_rastro_y_plan_03_boxer",
+      "personaje": "boxer",
+      "texto": "Yo sacaré el grano. Nadie se quedará atrás.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n2_01_rastro_y_plan_03_boxer.mp3",
+      "costo_estimado_creditos": 53,
+      "duracion_s": 3.16
+    },
+    {
+      "id": "n2_02_entrada_y_jones_01_jones",
+      "personaje": "jones",
+      "texto": "¡Fuera de mi casa! Ese grano es mío.",
+      "voice_id": "HIkzxzvsigFIynXHHKhU",
+      "archivo": "audio/voces_elevenlabs/n2_02_entrada_y_jones_01_jones.mp3",
+      "costo_estimado_creditos": 44,
+      "duracion_s": 2.85
+    },
+    {
+      "id": "n2_02_entrada_y_jones_02_snowball",
+      "personaje": "snowball",
+      "texto": "Los nuestros están encerrados. Ábranles la puerta.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n2_02_entrada_y_jones_02_snowball.mp3",
+      "costo_estimado_creditos": 60,
+      "duracion_s": 3.24
+    },
+    {
+      "id": "n2_02_entrada_y_jones_03_boxer",
+      "personaje": "boxer",
+      "texto": "Lleven las llaves. Yo detendré a Jones.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n2_02_entrada_y_jones_03_boxer.mp3",
+      "costo_estimado_creditos": 49,
+      "duracion_s": 2.93
+    },
+    {
+      "id": "n2_03_granja_animal_01_snowball",
+      "personaje": "snowball",
+      "texto": "Esta granja ya no pertenece a un hombre.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n2_03_granja_animal_01_snowball.mp3",
+      "costo_estimado_creditos": 50,
+      "duracion_s": 2.59
+    },
+    {
+      "id": "n3_01_acusacion_y_exilio_02_snowball",
+      "personaje": "snowball",
+      "texto": "Ese molino alimentaría a todos. Los planos son míos.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n3_01_acusacion_y_exilio_02_snowball.mp3",
+      "costo_estimado_creditos": 62,
+      "duracion_s": 4.21
+    },
+    {
+      "id": "n3_01_acusacion_y_exilio_03_boxer",
+      "personaje": "boxer",
+      "texto": "No vi ningún robo. Pero ya van tras él.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n3_01_acusacion_y_exilio_03_boxer.mp3",
+      "costo_estimado_creditos": 49,
+      "duracion_s": 3.47
+    },
+    {
+      "id": "n3_02_prueba_y_regreso_01_mayor",
+      "personaje": "mayor",
+      "texto": "Ningún animal debe mandar como mandaban los hombres.",
+      "voice_id": "2lj4aExF052KSi14NJCI",
+      "archivo": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_01_mayor.mp3",
+      "costo_estimado_creditos": 73,
+      "duracion_s": 3.63
+    },
+    {
+      "id": "n3_02_prueba_y_regreso_02_snowball",
+      "personaje": "snowball",
+      "texto": "Si vuelvo sin pruebas, traeré otra pelea.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_02_snowball.mp3",
+      "costo_estimado_creditos": 51,
+      "duracion_s": 3.4
+    },
+    {
+      "id": "n3_02_prueba_y_regreso_03_boxer",
+      "personaje": "boxer",
+      "texto": "Reconozco su letra. El molino era para todos.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n3_02_prueba_y_regreso_03_boxer.mp3",
+      "costo_estimado_creditos": 55,
+      "duracion_s": 3.47
+    },
+    {
+      "id": "n3_04_duelo_y_voto_01_snowball",
+      "personaje": "snowball",
+      "texto": "No ganaré esta pelea para ocupar su lugar.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n3_04_duelo_y_voto_01_snowball.mp3",
+      "costo_estimado_creditos": 52,
+      "duracion_s": 2.77
+    },
+    {
+      "id": "n3_04_duelo_y_voto_02_napoleon",
+      "personaje": "napoleon",
+      "texto": "Sin un jefe, todo lo que hicimos se perderá.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n3_04_duelo_y_voto_02_napoleon.mp3",
+      "costo_estimado_creditos": 57,
+      "duracion_s": 3.0
+    },
+    {
+      "id": "n3_00_molino_y_trampa_01_snowball",
+      "personaje": "snowball",
+      "texto": "Trabajamos hasta caer. Este molino podría aliviar a todos.",
+      "voice_id": "qfah5KpveeTpf3hM0sSp",
+      "archivo": "audio/voces_elevenlabs/n3_00_molino_y_trampa_01_snowball.mp3",
+      "duracion_s": 4.519
+    },
+    {
+      "id": "n3_00_molino_y_trampa_02_napoleon",
+      "personaje": "napoleon",
+      "texto": "Entraste en la cabaña prohibida. Las reglas también valen para ti.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n3_00_molino_y_trampa_02_napoleon.mp3",
+      "duracion_s": 4.754
+    }
+  ],
+  "pendientes": [],
+  "ambientales": [
+    {
+      "id": "n2_camino_ambiente_boxer",
+      "personaje": "boxer",
+      "texto": "No entiendo cada detalle del plan, pero haré todo lo que pueda por ustedes.",
+      "voice_id": "MY8TS35U6LtDduDuWErc",
+      "archivo": "audio/voces_elevenlabs/n2_camino_ambiente_boxer.mp3",
+      "duracion_s": 5.251
+    },
+    {
+      "id": "n2_camino_ambiente_napoleon",
+      "personaje": "napoleon",
+      "texto": "Habría elegido otro camino. Aun así, iré con ustedes.",
+      "voice_id": "kv8mm0O10LmmJ1KUHP4L",
+      "archivo": "audio/voces_elevenlabs/n2_camino_ambiente_napoleon.mp3",
+      "duracion_s": 3.709
+    }
+  ]
+}

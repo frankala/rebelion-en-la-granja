@@ -1,0 +1,95 @@
+TIMELINE PARA CURSOR — REPRODUCCIÓN EN JUEGO
+
+Tiempo 0 = primer cuadro de cada archivo. La voz comienza 0,20 s tras el inicio de SU plano.
+El GIF es mudo; usar los MP3 enumerados aquí. El MP4 *_con_voz.mp4 sirve para revisar la sincronía.
+No reproducir los tres GIF largos que se cortaron para la progresión (n2_02_entrada_y_jones, n3_02_prueba_y_regreso y n3_04_duelo_y_voto).
+
+01. n2_01_rastro_y_plan — 13.10 s
+    DISPARADOR: Al iniciar N2, antes de caminar
+    GIF: cinematicas/n2_01_rastro_y_plan.gif
+    PREVIA CON VOZ: cinematicas/n2_01_rastro_y_plan_con_voz.mp4
+    0.20s  BOXER  audio/voces_elevenlabs/n2_01_rastro_y_plan_01_boxer.mp3  (4.21s)
+    5.00s  SNOWBALL  audio/voces_elevenlabs/n2_01_rastro_y_plan_02_snowball.mp3  (3.97s)
+    9.55s  BOXER  audio/voces_elevenlabs/n2_01_rastro_y_plan_03_boxer.mp3  (3.16s)
+
+02. n2_02_piso1 — 7.20 s
+    DISPARADOR: Al abrir la puerta de la cabaña, antes del piso 1
+    GIF: cinematicas/n2_02_piso1.gif
+    PREVIA CON VOZ: cinematicas/n2_02_piso1_con_voz.mp4
+    0.20s  JONES  audio/voces_elevenlabs/n2_02_entrada_y_jones_01_jones.mp3  (2.85s)
+    3.60s  SNOWBALL  audio/voces_elevenlabs/n2_02_entrada_y_jones_02_snowball.mp3  (3.24s)
+
+03. n2_02_jones_piso2 — 3.50 s
+    DISPARADOR: Después de liberar el almacén, al subir al piso 2
+    GIF: cinematicas/n2_02_jones_piso2.gif
+    PREVIA CON VOZ: cinematicas/n2_02_jones_piso2_con_voz.mp4
+    0.20s  BOXER  audio/voces_elevenlabs/n2_02_entrada_y_jones_03_boxer.mp3  (2.93s)
+
+04. n2_03_granja_animal — 11.05 s
+    DISPARADOR: Tras derrotar a Jones y expulsar a los humanos
+    GIF: cinematicas/n2_03_granja_animal.gif
+    PREVIA CON VOZ: cinematicas/n2_03_granja_animal_con_voz.mp4
+    0.20s  SNOWBALL  audio/voces_elevenlabs/n2_03_granja_animal_01_snowball.mp3  (2.59s)
+    3.45s  NAPOLEON  audio/voces_elevenlabs/n2_03_granja_animal_02_napoleon.mp3  (3.63s)
+    7.65s  BOXER  audio/voces_elevenlabs/n2_03_granja_animal_03_boxer.mp3  (3.00s)
+
+05. n3_00_molino_y_trampa — 10.45 s
+    DISPARADOR: Después del salto de meses, antes de la acusación
+    GIF: cinematicas/n3_00_molino_y_trampa.gif
+    PREVIA CON VOZ: cinematicas/n3_00_molino_y_trampa_con_voz.mp4
+    0.20s  SNOWBALL  audio/voces_elevenlabs/n3_00_molino_y_trampa_01_snowball.mp3  (4.52s)
+    5.30s  NAPOLEON  audio/voces_elevenlabs/n3_00_molino_y_trampa_02_napoleon.mp3  (4.75s)
+
+06. n3_01_acusacion_y_exilio — 12.90 s
+    DISPARADOR: Inmediatamente después del plano del molino
+    GIF: cinematicas/n3_01_acusacion_y_exilio.gif
+    PREVIA CON VOZ: cinematicas/n3_01_acusacion_y_exilio_con_voz.mp4
+    0.20s  NAPOLEON  audio/voces_elevenlabs/n3_01_acusacion_y_exilio_01_napoleon.mp3  (3.47s)
+    4.25s  SNOWBALL  audio/voces_elevenlabs/n3_01_acusacion_y_exilio_02_snowball.mp3  (4.21s)
+    9.05s  BOXER  audio/voces_elevenlabs/n3_01_acusacion_y_exilio_03_boxer.mp3  (3.47s)
+
+07. n3_02_recuerdo — 8.15 s
+    DISPARADOR: Al conseguir las dos pruebas en el exilio
+    GIF: cinematicas/n3_02_recuerdo.gif
+    PREVIA CON VOZ: cinematicas/n3_02_recuerdo_con_voz.mp4
+    0.20s  MAYOR  audio/voces_elevenlabs/n3_02_prueba_y_regreso_01_mayor.mp3  (3.63s)
+    4.40s  SNOWBALL  audio/voces_elevenlabs/n3_02_prueba_y_regreso_02_snowball.mp3  (3.40s)
+
+08. n3_02_reencuentro — 4.05 s
+    DISPARADOR: Después de superar sigilo y hablar con Boxer
+    GIF: cinematicas/n3_02_reencuentro.gif
+    PREVIA CON VOZ: cinematicas/n3_02_reencuentro_con_voz.mp4
+    0.20s  BOXER  audio/voces_elevenlabs/n3_02_prueba_y_regreso_03_boxer.mp3  (3.47s)
+
+09. n3_03_boxer_se_interpone — 15.15 s
+    DISPARADOR: Al llegar al umbral de vida del jefe y después de derribar escoltas
+    GIF: cinematicas/n3_03_boxer_se_interpone.gif
+    PREVIA CON VOZ: cinematicas/n3_03_boxer_se_interpone_con_voz.mp4
+    0.20s  BOXER  audio/voces_elevenlabs/n3_03_boxer_se_interpone_01_boxer.mp3  (3.40s)
+    4.15s  NAPOLEON  audio/voces_elevenlabs/n3_03_boxer_se_interpone_02_napoleon.mp3  (3.71s)
+    8.45s  BOXER  audio/voces_elevenlabs/n3_03_boxer_se_interpone_03_boxer.mp3  (3.40s)
+
+10. n3_04_duelo — 6.95 s
+    DISPARADOR: Después del silencio por Boxer, antes de la fase final jugable
+    GIF: cinematicas/n3_04_duelo.gif
+    PREVIA CON VOZ: cinematicas/n3_04_duelo_con_voz.mp4
+    0.20s  SNOWBALL  audio/voces_elevenlabs/n3_04_duelo_y_voto_01_snowball.mp3  (2.77s)
+    3.55s  NAPOLEON  audio/voces_elevenlabs/n3_04_duelo_y_voto_02_napoleon.mp3  (3.00s)
+
+11. n3_04_voto — 4.70 s
+    DISPARADOR: Solo después de que el jugador derrote a Napoleón
+    GIF: cinematicas/n3_04_voto.gif
+    PREVIA CON VOZ: cinematicas/n3_04_voto_con_voz.mp4
+    0.20s  SNOWBALL  audio/voces_elevenlabs/n3_04_duelo_y_voto_03_snowball.mp3  (4.13s)
+
+VOZ AMBIENTAL EN N2, DURANTE LA MARCHA (FUERA DE GIF)
+Al examinar huellas_carro (x=535..650), una vez y después del clip 01:
+    audio/voces_elevenlabs/n2_camino_ambiente_boxer.mp3
+Al cruzar x≈1550 hacia la cabaña, una vez y después de que acabe la línea de Boxer:
+    audio/voces_elevenlabs/n2_camino_ambiente_napoleon.mp3
+
+MÚSICA Y EFECTOS
+Música de exploración por debajo de la voz. Atenuar la música mientras habla un personaje.
+En n3_03_boxer_se_interpone: fx_disparo.wav a 7,85 s, volumen 0,35 relativo a la voz; no ponerlo en el MP3 de diálogo.
+Después de la frase final de Boxer (termina aprox. a 11,85 s) dejar el plano y el silencio hasta 15,15 s. No iniciar n3_04_duelo antes de ese punto.
+Pausar GIF, voces y efectos juntos. Al saltar, detener todos y aplicar el resultado narrativo solo una vez.

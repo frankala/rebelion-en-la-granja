@@ -1,0 +1,20 @@
+SPRITES DE LOCOMOCIÓN QUE CARGA EL JUEGO
+
+Esta carpeta es de EJECUCIÓN. FrmSprite.h::cargarAtlas() busca aquí los nombres exactos. No sustituir un PNG de esta carpeta por uno de _ARCHIVO_NO_RUNTIME sin comprobar dimensiones, orientación y resultado dentro del juego.
+
+LOCOMOCIÓN REVISADA
+Las 14 hojas siguientes son idénticas, por SHA-256, a las versiones de Nivel1_64frames_revisados archivadas fuera de codigo. No falta copiarlas: ya son las mejores versiones revisadas disponibles.
+
+- 2048x2048, 8x8, celdas 256: viejo_mayor, boxer, cerdo (cerdito del corral), vaca, oveja, gallina, cuervo, bola_de_nieve y napoleon; todos con sufijo _8x8.png.
+- 1600x1600, 8x8, celdas 200: rata_azul, rata_verde, rata_roja, rata_dorada y rata_plateada; todos con sufijo _8x8.png.
+- Sprite.h::dibujarAtlas() usa en animales 16 cuadros por dirección, no 64 cuadros como un solo movimiento. Las filas 0–1 miran abajo, 2–3 arriba, 4–5 izquierda y 6–7 derecha. Las ratas son la excepción: 32 cuadros izquierda en filas 0–3 y 32 derecha en filas 4–7.
+
+OTROS ARCHIVOS ACTIVOS
+- emociones_podio/*_emociones_5x1.png: cuatro tiras de 1280x256 para vaca, gallina, oveja y cerdito al conversar. No son ciclos de caminata. Sus dibujos individuales están archivados en _ARCHIVO_NO_RUNTIME/fuentes_emociones_podio/.
+- Las acciones de N2/N3 NO están en esta carpeta: codigo/assets/niveles_2_3/sprites/acciones_64/ contiene 65 hojas de personaje y cinco de efectos, 8x8 cronológicas de 64 cuadros, con manifiesto propio.
+- La muerte del Viejo Mayor se ve en codigo/assets/cinematicas/nivel1_nuevas/final_n1.gif. La vieja muerte_16_4x4.png es solo fuente archivada.
+
+EXCEPCIÓN DE COMPATIBILIDAD, NO USAR COMO SPRITE NUEVO
+- jones_8x8.png y cazador_8x8.png miden 1024x1024. Su arte corresponde a 4x4 aunque el nombre diga 8x8. FrmSprite.h todavía los carga para el prototipo antiguo; se conservaron para no cambiar nombres antes de compilar y probar en Windows. El Jones jugable de N2 se dibuja con sprites/acciones_64/jones/*.png, no con ese atlas heredado.
+
+MANIFIESTO_RUNTIME.json registra nombre, tamaño, celda, origen revisado y SHA-256 de cada hoja. No renombrar archivos de ejecución sin cambiar también el código y verificar Debug/Release x64.

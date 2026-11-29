@@ -1,0 +1,4 @@
+# id;nombre;fondo;minX;minY;maxX;maxY;spawnX;spawnY
+corrales;Granero de los cinco corrales;fondo_corrales.png;100;228;2780;704;1440;460
+altillo;Altillo de las ratas y las llaves;fondo_altillo.png;100;228;2780;704;2400;280
+podio;Sala de reunion y podio;fondo_podio.png;100;228;2780;704;260;390

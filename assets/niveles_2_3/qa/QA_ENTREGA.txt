@@ -1,0 +1,23 @@
+QA DE ENTREGA — 28/11/2026
+
+8 cinemáticas largas, 6 cortes jugables, 25 voces ElevenLabs.
+Cada GIF se abrió y se cotejó su duración; cada MP4 se decodificó íntegro con ffmpeg; cada MP3 se leyó y se comprobó dentro de su plano.
+
+n2_01_rastro_y_plan: 262 cuadros GIF, 13.10 s; 3 voz(es)
+n2_02_entrada_y_jones: 186 cuadros GIF, 10.70 s; 3 voz(es)
+n2_03_granja_animal: 219 cuadros GIF, 11.05 s; 3 voz(es)
+n3_00_molino_y_trampa: 89 cuadros GIF, 10.45 s; 2 voz(es)
+n3_01_acusacion_y_exilio: 258 cuadros GIF, 12.90 s; 3 voz(es)
+n3_02_prueba_y_regreso: 229 cuadros GIF, 12.20 s; 3 voz(es)
+n3_03_boxer_se_interpone: 135 cuadros GIF, 15.15 s; 3 voz(es)
+n3_04_duelo_y_voto: 129 cuadros GIF, 11.65 s; 3 voz(es)
+n2_02_piso1: 144 cuadros GIF, 7.20 s; 2 voz(es)
+n2_02_jones_piso2: 42 cuadros GIF, 3.50 s; 1 voz(es)
+n3_02_recuerdo: 148 cuadros GIF, 8.15 s; 2 voz(es)
+n3_02_reencuentro: 81 cuadros GIF, 4.05 s; 1 voz(es)
+n3_04_duelo: 85 cuadros GIF, 6.95 s; 2 voz(es)
+n3_04_voto: 44 cuadros GIF, 4.70 s; 1 voz(es)
+
+RESULTADO: OK, sin errores de archivo o sincronía.
+
+Límite: el juego C++/CLI no fue compilado ni jugado en macOS. Cursor debe integrar y verificarlo en Windows.

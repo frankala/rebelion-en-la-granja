@@ -1,0 +1,41 @@
+SPRITES DE ACCIONES PARA NIVELES 2 Y 3 — GUÍA PARA CURSOR
+Fecha: 28/11/2026
+
+QUÉ SE ENTREGA
+MANIFIESTO_ACCIONES_64.json enumera todas las hojas y eventos. Hay 65 hojas de acciones de 15 personajes y 5 hojas de proyectiles/efectos. Cada PNG es UNA sola imagen RGBA de 2048x2048 con 64 cuadros de 256x256 dispuestos 8x8, cronológicos de izquierda a derecha y de arriba abajo. Los cuadros no son archivos individuales. Las fuentes del dibujo están en _ARCHIVO_NO_RUNTIME/fuentes_acciones_niveles_2_3/; los .png en carpetas de personaje son los archivos de runtime. Las tres hojas antiguas de 16 cuadros están en _ARCHIVO_NO_RUNTIME/acciones_4x4_fuente/, no se reproducen en N2/N3.
+
+REPRODUCCIÓN
+- Leer el manifiesto, no inferir nombres. Cuadro = fila * 8 + columna, 0 a 63. Para una acción, avanzar a 40 cuadros/s por tiempo transcurrido; 64 cuadros duran 1,6 segundos. No ligar el avance al repintado de WinForms.
+- Todas estas hojas representan orientación a la derecha. Para mirar a la izquierda, reflejar SOLO el recorte de 256x256 del cuadro actual. Las hojas de locomoción preexistentes en codigo/assets/animaciones/ conservan su distribución direccional propia: no aplicarles esta regla indiscriminadamente.
+- Anclar el punto de pie local (128,235) al collider de pies del personaje. No cambiar escala durante una acción; Boxer sigue más grande que los cerdos y el cachorro usa el perro adulto escalado según su escena. La caída puede cambiar la altura del cuerpo, pero el pie/suelo no salta.
+- Acciones no cíclicas: mantener cuadro 63 o pasar a idle/derrota cuando termine. Solo hacer bucle en las acciones marcadas bucle:true en el JSON. Un disparo no se debe repetir solo porque el jugador mantenga pulsada una tecla.
+- Los efectos también son hojas 8x8. El motor mueve la instancia del proyectil por el mapa; sus 64 cuadros animan giro, fragmentación o partículas alrededor del centro. No dibujar el atlas entero en pantalla. Herradura, botella y perdigones requieren colisión propia. Al chocar la botella, sustituir vuelo por botella_rotura, sin repetir ese efecto.
+- En lanzar_herradura, lanzar_botella, apuntar_disparar y disparar_escopeta, crear el proyectil/efecto y sonido UNA vez al entrar en el cuadro 37 (cruzando el 37, aunque el tick salte cuadros). No crear otro por cada repintado. La escopeta usa perdigones y destello visual de la hoja del actor. La recarga queda lista en cuadro 55. La caída final de Boxer queda tendida desde el 48 y conserva el 63.
+- El custodio entrega el llavero una sola vez al cruzar el cuadro 50 de entregar_llaves. La llave pasa al inventario/objetivo, no se duplica al reanudar guardado.
+- Para acciones de ataque, señal/anticipación, ventana de daño y recuperación se determinan por estado de juego; el sprite no decide daño por color de píxel. Congelar física y audio conforme al reloj de cinemática durante los GIF narrativos.
+
+MAPA DE ACCIONES POR ESCENA
+N2, camino y cabaña:
+  boxer/abrir_porton: puerta o paso bloqueado; lanzar_herradura + efectos/herradura_proyectil: combate; embestida + efectos/polvo_embestida: ruptura o carga; recibir_disparo: impacto; caida_final NO se usa aún.
+  bola_de_nieve/sigilo y embestida: acompañamiento del grupo cuando corresponda, sin anticipar su duelo.
+  humano_botella/caminar, preparar_botella, lanzar_botella + efectos/botella_vuelo y botella_rotura, recibir_golpe, retirada: piso bajo. Advertir con preparar_botella antes de lanzar; el humano retrocede o se rinde, no muere.
+  humano_horca/caminar, advertir, estocada, recibir_golpe, retirada: piso bajo. Advertir antes de alcanzar a Boxer; la horca es herramienta agrícola, no arma de fuego.
+  humano_llaves/caminar, proteger_llaves, entregar_llaves, recibir_golpe, retirada: tercer humano del piso bajo. Custodia el llavero del almacén. Puede cederlo tras ser rodeado/derrotado; no dispara ni se mezcla con el humano de botella. Entregar llaves activa una vez la obtención del objeto.
+  jones/caminar, tomar_escopeta, apuntar_disparar + efectos/perdigones, recargar, recibir_golpe, huir: piso alto. La toma ocurre en la transición de ropero; la animación debe terminar antes de activar disparos. Apuntar da tiempo para buscar cobertura. Jones sale huyendo tras derrota.
+  rata/abrir_pestillo: salida lateral; cuervo/volar y distraer: distraer desde el aire. Nunca mostrar al cuervo caminando suspendido.
+  vaca, oveja, gallina: salir_corral al liberarse; celebrar en fundación. Son acciones ambientales, no objetivos de combate.
+  perro_guardian: cachorro de la fundación solo como presencia a menor escala, sin ataques.
+
+N3, exilio y duelo:
+  bola_de_nieve/dibujar_molino: plano propio; sigilo: regreso; embestida: fase de ataque; carga_herradura: uso único tras sacrificio de Boxer; recibir_golpe y victoria: resultado visible.
+  napoleon/caminar_n3, acusar y ordenar_perros: versión con abrigo tras el salto de meses; embestida: fase 1 del jefe; tomar_escopeta, caminar_armado, disparar_escopeta + efectos/perdigones, recargar: fase 2; recibir_golpe y derrota: fase 3 y desenlace. La escopeta fue ocultada desde N2. Usar caminar_n3 sin arma y caminar_armado después de tomarla para conservar color, escala y abrigo; no saltar desde el atlas gris anterior a la pose armada. No hay transformación gigante ni píldora.
+  perro_guardian/alerta, perseguir, embestida, recibir_golpe, retirada: perros ADULTOS tras el salto de meses. La patrulla y los conos de visión son lógica, no GIF; el ataque es evitable.
+  escolta_rojo y escolta_azul/caminar, apuntar_disparar + efectos/perdigones, recibir_golpe, caer: dos adversarios separados por insignia. No superponer sus disparos; Boxer los derriba en fase 2 y dejan libre la línea de ataque. Caer termina tendido y no se levanta por reiniciar bucle.
+  boxer/derribar_escolta: intervención; recibir_disparo: impacto de Napoleón; caida_final: después del GIF de sacrificio o como representación jugable coherente, sin encogerse. Pausar lógica durante el GIF y evitar duplicar la muerte por sprite y cinemática a la vez.
+  cuervo/volar y distraer: señal aérea y ayuda ambiental. vaca, oveja, gallina/celebrar: solo tras el voto final, no durante la muerte.
+
+CONTINUIDAD Y LIMITACIONES
+- Reutilizar hojas de locomoción actuales para caminar en direcciones donde no hay acción nueva. Las hojas nuevas se enfocan en las acciones que faltaban. No crear filas de "arriba/abajo/izquierda/derecha" ficticias dentro de estas hojas cronológicas.
+- Algunas poses intermedias se interpolaron a partir de ilustraciones fuente. Son 64 cuadros de movimiento por hoja y se han comprobado cuadros no vacíos, variedad y margen; no son 64 ilustraciones anatómicas independientes dibujas a mano.
+- Revisar qa/reels_acciones_64/ para muestras animadas, qa/QA_SPRITES_64.txt para verificación y qa/contacto_acciones_64.png para visión general. Las vistas GIF son para QA; el runtime debe usar PNG y reloj propio.
+- El paquete no altera todavía la solución C++/CLI. Integrar, compilar y probar N1→N3 en Windows como indica INSTRUCCIONES_CURSOR_NIVELES_2_Y_3.txt.

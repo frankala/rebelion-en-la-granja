@@ -1,0 +1,13 @@
+# id;nombre;corral;ancho;alto;filaAbajo;filaArriba;filaIzquierda;filaDerecha;inicioX;inicioY;lineaPie;mira
+# mira 0 = hacia adelante (fila de abajo de la hoja). Misma pose en todos.
+0;Gallina;0;46;42;0;1;2;3;380;300;340;0
+1;Gallina;0;46;42;0;1;2;3;530;300;340;0
+2;Gallina;0;46;42;0;1;2;3;700;300;340;0
+3;Oveja;1;78;72;0;1;2;3;1280;300;345;0
+4;Oveja;1;78;72;0;1;2;3;1440;300;345;0
+5;Oveja;1;78;72;0;1;2;3;1600;300;345;0
+6;Cerdito;2;72;66;0;1;2;3;2100;300;352;0
+7;Cerdito;2;72;66;0;1;2;3;2320;300;352;0
+8;Vaca;3;104;98;0;1;2;3;760;600;355;0
+9;Vaca;3;104;98;0;1;2;3;1020;600;355;0
+10;Caballo;4;112;108;1;0;2;3;1990;600;360;0

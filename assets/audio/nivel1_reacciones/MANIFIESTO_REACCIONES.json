@@ -1,0 +1,1008 @@
+{
+  "version": 1,
+  "total": 100,
+  "formato_juego": "WAV PCM 16-bit 44,1 kHz",
+  "regla": "Solo se reproduce una reacción por turno, seleccionada por personaje, emoción e intensidad. Mostrar texto del mismo registro como subtítulo.",
+  "clips": [
+    {
+      "personaje": "vaca",
+      "emocion": "duda",
+      "intensidad": 1,
+      "archivo_wav": "vaca/duda_01.wav",
+      "archivo_mp3": "vaca/duda_01.mp3",
+      "duracion_s": 5.407,
+      "texto": "No sé si puedo confiarte la seguridad de mis crías. ¿Quién se quedará con ellas?",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "duda",
+      "intensidad": 2,
+      "archivo_wav": "vaca/duda_02.wav",
+      "archivo_mp3": "vaca/duda_02.mp3",
+      "duracion_s": 5.407,
+      "texto": "Escucho lo que dices, Boxer, pero aún no veo cómo protegeremos a las pequeñas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "duda",
+      "intensidad": 3,
+      "archivo_wav": "vaca/duda_03.wav",
+      "archivo_mp3": "vaca/duda_03.mp3",
+      "duracion_s": 5.486,
+      "texto": "Si avanzamos todos, necesito saber quién vigilará a las crías cuando haya peligro.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "duda",
+      "intensidad": 4,
+      "archivo_wav": "vaca/duda_04.wav",
+      "archivo_mp3": "vaca/duda_04.mp3",
+      "duracion_s": 5.146,
+      "texto": "Tu idea podría servir, pero dime qué haremos si los hombres salen de la cabaña.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "duda",
+      "intensidad": 5,
+      "archivo_wav": "vaca/duda_05.wav",
+      "archivo_mp3": "vaca/duda_05.mp3",
+      "duracion_s": 6.531,
+      "texto": "Quiero creer en ti. Antes de moverme, necesito un plan para que mis crías no queden solas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "enojo",
+      "intensidad": 1,
+      "archivo_wav": "vaca/enojo_01.wav",
+      "archivo_mp3": "vaca/enojo_01.mp3",
+      "duracion_s": 3.082,
+      "texto": "No hables de mis crías como si fueran una carga.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "enojo",
+      "intensidad": 2,
+      "archivo_wav": "vaca/enojo_02.wav",
+      "archivo_mp3": "vaca/enojo_02.mp3",
+      "duracion_s": 4.362,
+      "texto": "¿Me pides que las deje atrás? Entonces no has escuchado nada.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "enojo",
+      "intensidad": 3,
+      "archivo_wav": "vaca/enojo_03.wav",
+      "archivo_mp3": "vaca/enojo_03.mp3",
+      "duracion_s": 4.206,
+      "texto": "No aceptaré una orden vacía mientras mis pequeñas sigan expuestas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "enojo",
+      "intensidad": 4,
+      "archivo_wav": "vaca/enojo_04.wav",
+      "archivo_mp3": "vaca/enojo_04.mp3",
+      "duracion_s": 5.329,
+      "texto": "Basta, Boxer. Cada vez que ignoras a mis crías, me cuesta más confiar en ti.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "enojo",
+      "intensidad": 5,
+      "archivo_wav": "vaca/enojo_05.wav",
+      "archivo_mp3": "vaca/enojo_05.mp3",
+      "duracion_s": 4.441,
+      "texto": "Si vuelves a despreciar su seguridad, no seguiré hablando de ese plan.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "miedo",
+      "intensidad": 1,
+      "archivo_wav": "vaca/miedo_01.wav",
+      "archivo_mp3": "vaca/miedo_01.mp3",
+      "duracion_s": 3.709,
+      "texto": "Tengo miedo de que Jones las encuentre mientras estamos lejos.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "miedo",
+      "intensidad": 2,
+      "archivo_wav": "vaca/miedo_02.wav",
+      "archivo_mp3": "vaca/miedo_02.mp3",
+      "duracion_s": 4.519,
+      "texto": "La carreta está cerca. No puedo apartar los ojos de mis crías.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "miedo",
+      "intensidad": 3,
+      "archivo_wav": "vaca/miedo_03.wav",
+      "archivo_mp3": "vaca/miedo_03.mp3",
+      "duracion_s": 4.519,
+      "texto": "Si oigo un disparo, ¿cómo sabré que ellas siguen a salvo?",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "miedo",
+      "intensidad": 4,
+      "archivo_wav": "vaca/miedo_04.wav",
+      "archivo_mp3": "vaca/miedo_04.mp3",
+      "duracion_s": 3.553,
+      "texto": "Me tiemblan las patas de pensar que puedan llevárselas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "miedo",
+      "intensidad": 5,
+      "archivo_wav": "vaca/miedo_05.wav",
+      "archivo_mp3": "vaca/miedo_05.mp3",
+      "duracion_s": 3.161,
+      "texto": "No quiero que despierten y no encuentren a su madre.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "entendimiento",
+      "intensidad": 1,
+      "archivo_wav": "vaca/entendimiento_01.wav",
+      "archivo_mp3": "vaca/entendimiento_01.mp3",
+      "duracion_s": 4.362,
+      "texto": "Entiendo que no propones dejarlas solas. Sigue explicándome.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "entendimiento",
+      "intensidad": 2,
+      "archivo_wav": "vaca/entendimiento_02.wav",
+      "archivo_mp3": "vaca/entendimiento_02.mp3",
+      "duracion_s": 4.754,
+      "texto": "Si alguien se queda cerca de ellas, ya puedo escuchar el resto del plan.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "entendimiento",
+      "intensidad": 3,
+      "archivo_wav": "vaca/entendimiento_03.wav",
+      "archivo_mp3": "vaca/entendimiento_03.mp3",
+      "duracion_s": 3.631,
+      "texto": "Veo que pensaste en las crías antes de pedirnos avanzar.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "entendimiento",
+      "intensidad": 4,
+      "archivo_wav": "vaca/entendimiento_04.wav",
+      "archivo_mp3": "vaca/entendimiento_04.mp3",
+      "duracion_s": 3.161,
+      "texto": "Me tranquiliza que hablemos de protegerlas entre todos.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "entendimiento",
+      "intensidad": 5,
+      "archivo_wav": "vaca/entendimiento_05.wav",
+      "archivo_mp3": "vaca/entendimiento_05.mp3",
+      "duracion_s": 6.426,
+      "texto": "Ahora entiendo: no se trata de correr a ciegas, sino de cuidarnos mientras avanzamos.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "aceptar",
+      "intensidad": 1,
+      "archivo_wav": "vaca/aceptar_01.wav",
+      "archivo_mp3": "vaca/aceptar_01.mp3",
+      "duracion_s": 4.911,
+      "texto": "De acuerdo, Boxer. Iré con ustedes si mis crías van protegidas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "aceptar",
+      "intensidad": 2,
+      "archivo_wav": "vaca/aceptar_02.wav",
+      "archivo_mp3": "vaca/aceptar_02.mp3",
+      "duracion_s": 4.833,
+      "texto": "Cuenten conmigo. Me quedaré cerca de las pequeñas y ayudaré a las otras vacas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "aceptar",
+      "intensidad": 3,
+      "archivo_wav": "vaca/aceptar_03.wav",
+      "archivo_mp3": "vaca/aceptar_03.mp3",
+      "duracion_s": 4.676,
+      "texto": "Confío en ese plan. Juntas podremos llegar al grano sin abandonarlas.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "aceptar",
+      "intensidad": 4,
+      "archivo_wav": "vaca/aceptar_04.wav",
+      "archivo_mp3": "vaca/aceptar_04.mp3",
+      "duracion_s": 4.833,
+      "texto": "Sí. Caminaremos con ustedes y cuidaremos de las crías en cada paso.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "vaca",
+      "emocion": "aceptar",
+      "intensidad": 5,
+      "archivo_wav": "vaca/aceptar_05.wav",
+      "archivo_mp3": "vaca/aceptar_05.mp3",
+      "duracion_s": 3.971,
+      "texto": "Iré contigo, Boxer. Ninguna cría se quedará atrás.",
+      "voz_base": "N1_21_VACA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "duda",
+      "intensidad": 1,
+      "archivo_wav": "gallina/duda_01.wav",
+      "archivo_mp3": "gallina/duda_01.mp3",
+      "duracion_s": 2.926,
+      "texto": "¿Y si Jones nos ve antes de llegar a la puerta?",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "duda",
+      "intensidad": 2,
+      "archivo_wav": "gallina/duda_02.wav",
+      "archivo_mp3": "gallina/duda_02.mp3",
+      "duracion_s": 3.866,
+      "texto": "Todavía no entiendo cómo cruzaremos sin quedar frente a su escopeta.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "duda",
+      "intensidad": 3,
+      "archivo_wav": "gallina/duda_03.wav",
+      "archivo_mp3": "gallina/duda_03.mp3",
+      "duracion_s": 4.911,
+      "texto": "Dices que iremos juntos, pero necesito saber dónde podremos escondernos.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "duda",
+      "intensidad": 4,
+      "archivo_wav": "gallina/duda_04.wav",
+      "archivo_mp3": "gallina/duda_04.mp3",
+      "duracion_s": 3.866,
+      "texto": "Si las aves distraemos, ¿quién nos cubrirá cuando bajemos?",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "duda",
+      "intensidad": 5,
+      "archivo_wav": "gallina/duda_05.wav",
+      "archivo_mp3": "gallina/duda_05.mp3",
+      "duracion_s": 4.441,
+      "texto": "Quiero ayudarte. Explícame cómo evitaremos que nos apunten.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "enojo",
+      "intensidad": 1,
+      "archivo_wav": "gallina/enojo_01.wav",
+      "archivo_mp3": "gallina/enojo_01.mp3",
+      "duracion_s": 3.396,
+      "texto": "No me digas que la escopeta no importa. Yo la vi.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "enojo",
+      "intensidad": 2,
+      "archivo_wav": "gallina/enojo_02.wav",
+      "archivo_mp3": "gallina/enojo_02.mp3",
+      "duracion_s": 3.631,
+      "texto": "¿Quieres que vuele directo hacia el cañón? Eso no es un plan.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "enojo",
+      "intensidad": 3,
+      "archivo_wav": "gallina/enojo_03.wav",
+      "archivo_mp3": "gallina/enojo_03.mp3",
+      "duracion_s": 3.474,
+      "texto": "No mandaré a mis compañeras a morir por una frase valiente.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "enojo",
+      "intensidad": 4,
+      "archivo_wav": "gallina/enojo_04.wav",
+      "archivo_mp3": "gallina/enojo_04.mp3",
+      "duracion_s": 3.396,
+      "texto": "Estoy cansada de que llamen cobardía a tener cuidado.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "enojo",
+      "intensidad": 5,
+      "archivo_wav": "gallina/enojo_05.wav",
+      "archivo_mp3": "gallina/enojo_05.mp3",
+      "duracion_s": 4.362,
+      "texto": "Si sigues burlándote de nuestro miedo, no arriesgaré a ninguna gallina.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "miedo",
+      "intensidad": 1,
+      "archivo_wav": "gallina/miedo_01.wav",
+      "archivo_mp3": "gallina/miedo_01.mp3",
+      "duracion_s": 4.127,
+      "texto": "Escuché cómo cargaba el arma. Todavía me tiembla la voz.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "miedo",
+      "intensidad": 2,
+      "archivo_wav": "gallina/miedo_02.wav",
+      "archivo_mp3": "gallina/miedo_02.mp3",
+      "duracion_s": 4.127,
+      "texto": "La carreta espera afuera, y nosotras estamos marcadas.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "miedo",
+      "intensidad": 3,
+      "archivo_wav": "gallina/miedo_03.wav",
+      "archivo_mp3": "gallina/miedo_03.mp3",
+      "duracion_s": 4.127,
+      "texto": "Cuando cierro los ojos veo esa escopeta junto a la puerta.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "miedo",
+      "intensidad": 4,
+      "archivo_wav": "gallina/miedo_04.wav",
+      "archivo_mp3": "gallina/miedo_04.mp3",
+      "duracion_s": 4.284,
+      "texto": "Tengo miedo de que una de mis hermanas no vuelva a levantar el vuelo.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "miedo",
+      "intensidad": 5,
+      "archivo_wav": "gallina/miedo_05.wav",
+      "archivo_mp3": "gallina/miedo_05.mp3",
+      "duracion_s": 3.474,
+      "texto": "Si dispara, no sé si mis alas responderán.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "entendimiento",
+      "intensidad": 1,
+      "archivo_wav": "gallina/entendimiento_01.wav",
+      "archivo_mp3": "gallina/entendimiento_01.mp3",
+      "duracion_s": 4.284,
+      "texto": "Entonces volaremos por encima y no entraremos en su línea de tiro.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "entendimiento",
+      "intensidad": 2,
+      "archivo_wav": "gallina/entendimiento_02.wav",
+      "archivo_mp3": "gallina/entendimiento_02.mp3",
+      "duracion_s": 4.911,
+      "texto": "Ya veo: distraer no significa quedarnos solas frente a los hombres.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "entendimiento",
+      "intensidad": 3,
+      "archivo_wav": "gallina/entendimiento_03.wav",
+      "archivo_mp3": "gallina/entendimiento_03.mp3",
+      "duracion_s": 3.631,
+      "texto": "Si Boxer cubre la salida, podremos volver con las demás.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "entendimiento",
+      "intensidad": 4,
+      "archivo_wav": "gallina/entendimiento_04.wav",
+      "archivo_mp3": "gallina/entendimiento_04.mp3",
+      "duracion_s": 4.049,
+      "texto": "Empiezo a creer que podemos ayudar sin entregarnos a la escopeta.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "entendimiento",
+      "intensidad": 5,
+      "archivo_wav": "gallina/entendimiento_05.wav",
+      "archivo_mp3": "gallina/entendimiento_05.mp3",
+      "duracion_s": 5.486,
+      "texto": "Ahora entiendo la ruta. Las aves iremos juntas y tendremos dónde refugiarnos.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "aceptar",
+      "intensidad": 1,
+      "archivo_wav": "gallina/aceptar_01.wav",
+      "archivo_mp3": "gallina/aceptar_01.mp3",
+      "duracion_s": 4.284,
+      "texto": "Sí, Boxer. Las gallinas daremos la señal desde arriba.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "aceptar",
+      "intensidad": 2,
+      "archivo_wav": "gallina/aceptar_02.wav",
+      "archivo_mp3": "gallina/aceptar_02.mp3",
+      "duracion_s": 4.127,
+      "texto": "Cuenta con nosotras. Volaremos juntas y volveremos juntas.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "aceptar",
+      "intensidad": 3,
+      "archivo_wav": "gallina/aceptar_03.wav",
+      "archivo_mp3": "gallina/aceptar_03.mp3",
+      "duracion_s": 3.971,
+      "texto": "Acepto. La carreta no se llevará a ninguna de mis hermanas.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "aceptar",
+      "intensidad": 4,
+      "archivo_wav": "gallina/aceptar_04.wav",
+      "archivo_mp3": "gallina/aceptar_04.mp3",
+      "duracion_s": 4.676,
+      "texto": "Iremos con el grupo. Vigilaré el cielo y avisaré cuando sea seguro avanzar.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "gallina",
+      "emocion": "aceptar",
+      "intensidad": 5,
+      "archivo_wav": "gallina/aceptar_05.wav",
+      "archivo_mp3": "gallina/aceptar_05.mp3",
+      "duracion_s": 4.519,
+      "texto": "Ya no quiero esconderme sola. Las aves ayudaremos a abrir el camino.",
+      "voz_base": "N1_22_GALLINA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "duda",
+      "intensidad": 1,
+      "archivo_wav": "oveja/duda_01.wav",
+      "archivo_mp3": "oveja/duda_01.mp3",
+      "duracion_s": 5.146,
+      "texto": "Nunca hemos decidido nada sin Jones. ¿De verdad podremos hacerlo?",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "duda",
+      "intensidad": 2,
+      "archivo_wav": "oveja/duda_02.wav",
+      "archivo_mp3": "oveja/duda_02.mp3",
+      "duracion_s": 3.788,
+      "texto": "¿Y si cambiamos un candado por otro sin darnos cuenta?",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "duda",
+      "intensidad": 3,
+      "archivo_wav": "oveja/duda_03.wav",
+      "archivo_mp3": "oveja/duda_03.mp3",
+      "duracion_s": 5.721,
+      "texto": "Entiendo por qué queremos salir, pero aún no sé quién cuidará de todos después.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "duda",
+      "intensidad": 4,
+      "archivo_wav": "oveja/duda_04.wav",
+      "archivo_mp3": "oveja/duda_04.mp3",
+      "duracion_s": 4.206,
+      "texto": "Si nos equivocamos, ¿podremos corregir el camino entre todos?",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "duda",
+      "intensidad": 5,
+      "archivo_wav": "oveja/duda_05.wav",
+      "archivo_mp3": "oveja/duda_05.mp3",
+      "duracion_s": 6.034,
+      "texto": "Quiero ir, Boxer. Necesito saber que también podremos decidir cuando termine esto.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "enojo",
+      "intensidad": 1,
+      "archivo_wav": "oveja/enojo_01.wav",
+      "archivo_mp3": "oveja/enojo_01.mp3",
+      "duracion_s": 4.206,
+      "texto": "No me pidas obediencia ciega después de todo lo que hemos vivido.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "enojo",
+      "intensidad": 2,
+      "archivo_wav": "oveja/enojo_02.wav",
+      "archivo_mp3": "oveja/enojo_02.mp3",
+      "duracion_s": 3.866,
+      "texto": "Si solo cambias quién da las órdenes, no estaré de acuerdo.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "enojo",
+      "intensidad": 3,
+      "archivo_wav": "oveja/enojo_03.wav",
+      "archivo_mp3": "oveja/enojo_03.mp3",
+      "duracion_s": 3.318,
+      "texto": "No llames tonta a una pregunta que nos puede salvar.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "enojo",
+      "intensidad": 4,
+      "archivo_wav": "oveja/enojo_04.wav",
+      "archivo_mp3": "oveja/enojo_04.mp3",
+      "duracion_s": 3.318,
+      "texto": "Me enfada que quieras decidir por mí sin escucharme.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "enojo",
+      "intensidad": 5,
+      "archivo_wav": "oveja/enojo_05.wav",
+      "archivo_mp3": "oveja/enojo_05.mp3",
+      "duracion_s": 4.284,
+      "texto": "Basta de órdenes. Si no podemos hablar, no iré tras nadie.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "miedo",
+      "intensidad": 1,
+      "archivo_wav": "oveja/miedo_01.wav",
+      "archivo_mp3": "oveja/miedo_01.mp3",
+      "duracion_s": 4.441,
+      "texto": "Sin Jones, todo parece demasiado grande para nosotros.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "miedo",
+      "intensidad": 2,
+      "archivo_wav": "oveja/miedo_02.wav",
+      "archivo_mp3": "oveja/miedo_02.mp3",
+      "duracion_s": 3.709,
+      "texto": "Me asusta salir del corral y no saber adónde ir.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "miedo",
+      "intensidad": 3,
+      "archivo_wav": "oveja/miedo_03.wav",
+      "archivo_mp3": "oveja/miedo_03.mp3",
+      "duracion_s": 3.161,
+      "texto": "¿Y si los hombres nos persiguen al amanecer?",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "miedo",
+      "intensidad": 4,
+      "archivo_wav": "oveja/miedo_04.wav",
+      "archivo_mp3": "oveja/miedo_04.mp3",
+      "duracion_s": 3.318,
+      "texto": "Tengo miedo de perder al rebaño en el camino.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "miedo",
+      "intensidad": 5,
+      "archivo_wav": "oveja/miedo_05.wav",
+      "archivo_mp3": "oveja/miedo_05.mp3",
+      "duracion_s": 3.474,
+      "texto": "No quiero que la noche termine y sigamos solos.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "entendimiento",
+      "intensidad": 1,
+      "archivo_wav": "oveja/entendimiento_01.wav",
+      "archivo_mp3": "oveja/entendimiento_01.mp3",
+      "duracion_s": 4.911,
+      "texto": "Entonces podremos preguntar y decidir juntos, incluso después.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "entendimiento",
+      "intensidad": 2,
+      "archivo_wav": "oveja/entendimiento_02.wav",
+      "archivo_mp3": "oveja/entendimiento_02.mp3",
+      "duracion_s": 4.754,
+      "texto": "Si nadie manda por encima de todos, quizá sí podamos aprender.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "entendimiento",
+      "intensidad": 3,
+      "archivo_wav": "oveja/entendimiento_03.wav",
+      "archivo_mp3": "oveja/entendimiento_03.mp3",
+      "duracion_s": 5.251,
+      "texto": "Entiendo que no prometes un futuro fácil, sino que no nos dejarás solos.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "entendimiento",
+      "intensidad": 4,
+      "archivo_wav": "oveja/entendimiento_04.wav",
+      "archivo_mp3": "oveja/entendimiento_04.mp3",
+      "duracion_s": 3.866,
+      "texto": "Me ayuda saber que el rebaño tendrá voz en lo que venga.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "entendimiento",
+      "intensidad": 5,
+      "archivo_wav": "oveja/entendimiento_05.wav",
+      "archivo_mp3": "oveja/entendimiento_05.mp3",
+      "duracion_s": 6.034,
+      "texto": "Ahora lo veo: la libertad también significa escucharnos cuando tengamos dudas.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "aceptar",
+      "intensidad": 1,
+      "archivo_wav": "oveja/aceptar_01.wav",
+      "archivo_mp3": "oveja/aceptar_01.mp3",
+      "duracion_s": 3.866,
+      "texto": "Sí, Boxer. El rebaño caminará contigo.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "aceptar",
+      "intensidad": 2,
+      "archivo_wav": "oveja/aceptar_02.wav",
+      "archivo_mp3": "oveja/aceptar_02.mp3",
+      "duracion_s": 4.127,
+      "texto": "Iremos juntos. Y hablaremos juntos cuando haya que decidir.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "aceptar",
+      "intensidad": 3,
+      "archivo_wav": "oveja/aceptar_03.wav",
+      "archivo_mp3": "oveja/aceptar_03.mp3",
+      "duracion_s": 3.971,
+      "texto": "Acepto. No quiero volver a vivir detrás de un candado.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "aceptar",
+      "intensidad": 4,
+      "archivo_wav": "oveja/aceptar_04.wav",
+      "archivo_mp3": "oveja/aceptar_04.mp3",
+      "duracion_s": 4.127,
+      "texto": "Cuenta con las ovejas. Nadie del rebaño se quedará solo.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "oveja",
+      "emocion": "aceptar",
+      "intensidad": 5,
+      "archivo_wav": "oveja/aceptar_05.wav",
+      "archivo_mp3": "oveja/aceptar_05.mp3",
+      "duracion_s": 4.362,
+      "texto": "Confío en que podremos aprender a cuidarnos entre todos. Vamos.",
+      "voz_base": "N1_23_OVEJA.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "duda",
+      "intensidad": 1,
+      "archivo_wav": "cerdito/duda_01.wav",
+      "archivo_mp3": "cerdito/duda_01.mp3",
+      "duracion_s": 3.971,
+      "texto": "¿De verdad podré quedarme con mi familia durante todo el camino?",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "duda",
+      "intensidad": 2,
+      "archivo_wav": "cerdito/duda_02.wav",
+      "archivo_mp3": "cerdito/duda_02.mp3",
+      "duracion_s": 4.284,
+      "texto": "Quiero creer que vendrán por mí, pero la carreta sigue afuera.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "duda",
+      "intensidad": 3,
+      "archivo_wav": "cerdito/duda_03.wav",
+      "archivo_mp3": "cerdito/duda_03.mp3",
+      "duracion_s": 3.866,
+      "texto": "Si nos separamos al correr, ¿cómo encontraré a los demás?",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "duda",
+      "intensidad": 4,
+      "archivo_wav": "cerdito/duda_04.wav",
+      "archivo_mp3": "cerdito/duda_04.mp3",
+      "duracion_s": 4.127,
+      "texto": "Dices que iremos juntos. ¿También esperarás a los más pequeños?",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "duda",
+      "intensidad": 5,
+      "archivo_wav": "cerdito/duda_05.wav",
+      "archivo_mp3": "cerdito/duda_05.mp3",
+      "duracion_s": 5.068,
+      "texto": "Antes de salir, prométeme que sabremos dónde reunirnos si algo sale mal.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "enojo",
+      "intensidad": 1,
+      "archivo_wav": "cerdito/enojo_01.wav",
+      "archivo_mp3": "cerdito/enojo_01.mp3",
+      "duracion_s": 3.318,
+      "texto": "No soy una caja que puedan mover sin preguntarme.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "enojo",
+      "intensidad": 2,
+      "archivo_wav": "cerdito/enojo_02.wav",
+      "archivo_mp3": "cerdito/enojo_02.mp3",
+      "duracion_s": 2.847,
+      "texto": "No digas que da igual si me llevan en la carreta.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "enojo",
+      "intensidad": 3,
+      "archivo_wav": "cerdito/enojo_03.wav",
+      "archivo_mp3": "cerdito/enojo_03.mp3",
+      "duracion_s": 4.049,
+      "texto": "Estoy marcado para la venta y tú haces como si fuera un juego.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "enojo",
+      "intensidad": 4,
+      "archivo_wav": "cerdito/enojo_04.wav",
+      "archivo_mp3": "cerdito/enojo_04.mp3",
+      "duracion_s": 3.631,
+      "texto": "Me duele que hables de salvarnos mientras me dejas atrás.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "enojo",
+      "intensidad": 5,
+      "archivo_wav": "cerdito/enojo_05.wav",
+      "archivo_mp3": "cerdito/enojo_05.mp3",
+      "duracion_s": 3.709,
+      "texto": "Si vuelves a decir que corra solo, no voy a confiar en ti.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "miedo",
+      "intensidad": 1,
+      "archivo_wav": "cerdito/miedo_01.wav",
+      "archivo_mp3": "cerdito/miedo_01.mp3",
+      "duracion_s": 4.284,
+      "texto": "La marca sigue en mi lomo. No puedo dejar de mirarla.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "miedo",
+      "intensidad": 2,
+      "archivo_wav": "cerdito/miedo_02.wav",
+      "archivo_mp3": "cerdito/miedo_02.mp3",
+      "duracion_s": 4.127,
+      "texto": "Oigo las ruedas de la carreta aun cuando todo está en silencio.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "miedo",
+      "intensidad": 3,
+      "archivo_wav": "cerdito/miedo_03.wav",
+      "archivo_mp3": "cerdito/miedo_03.mp3",
+      "duracion_s": 3.971,
+      "texto": "Tengo miedo de no volver a ver a mi familia.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "miedo",
+      "intensidad": 4,
+      "archivo_wav": "cerdito/miedo_04.wav",
+      "archivo_mp3": "cerdito/miedo_04.mp3",
+      "duracion_s": 5.251,
+      "texto": "Soy pequeño. Si todos corren, quizá nadie note que falté.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "miedo",
+      "intensidad": 5,
+      "archivo_wav": "cerdito/miedo_05.wav",
+      "archivo_mp3": "cerdito/miedo_05.mp3",
+      "duracion_s": 2.508,
+      "texto": "No quiero despertarme lejos de ustedes.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "entendimiento",
+      "intensidad": 1,
+      "archivo_wav": "cerdito/entendimiento_01.wav",
+      "archivo_mp3": "cerdito/entendimiento_01.mp3",
+      "duracion_s": 4.049,
+      "texto": "Entonces habrá alguien conmigo cuando salgamos del granero.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "entendimiento",
+      "intensidad": 2,
+      "archivo_wav": "cerdito/entendimiento_02.wav",
+      "archivo_mp3": "cerdito/entendimiento_02.mp3",
+      "duracion_s": 3.866,
+      "texto": "Ya entiendo: no tengo que correr solo para ser valiente.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "entendimiento",
+      "intensidad": 3,
+      "archivo_wav": "cerdito/entendimiento_03.wav",
+      "archivo_mp3": "cerdito/entendimiento_03.mp3",
+      "duracion_s": 3.709,
+      "texto": "Si esperamos a los más pequeños, podré seguirles el paso.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "entendimiento",
+      "intensidad": 4,
+      "archivo_wav": "cerdito/entendimiento_04.wav",
+      "archivo_mp3": "cerdito/entendimiento_04.mp3",
+      "duracion_s": 3.553,
+      "texto": "Me tranquiliza saber que contarán a todos antes de avanzar.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "entendimiento",
+      "intensidad": 5,
+      "archivo_wav": "cerdito/entendimiento_05.wav",
+      "archivo_mp3": "cerdito/entendimiento_05.mp3",
+      "duracion_s": 4.911,
+      "texto": "Ahora creo que sí volveremos a reunirnos, incluso si nos asustamos.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "aceptar",
+      "intensidad": 1,
+      "archivo_wav": "cerdito/aceptar_01.wav",
+      "archivo_mp3": "cerdito/aceptar_01.mp3",
+      "duracion_s": 4.127,
+      "texto": "Sí, Boxer. Iré con ustedes si permanecemos juntos.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "aceptar",
+      "intensidad": 2,
+      "archivo_wav": "cerdito/aceptar_02.wav",
+      "archivo_mp3": "cerdito/aceptar_02.mp3",
+      "duracion_s": 3.239,
+      "texto": "Cuenta conmigo. Yo también puedo avisar si alguien falta.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "aceptar",
+      "intensidad": 3,
+      "archivo_wav": "cerdito/aceptar_03.wav",
+      "archivo_mp3": "cerdito/aceptar_03.mp3",
+      "duracion_s": 4.441,
+      "texto": "Acepto. No dejaré que esa carreta decida adónde pertenezco.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "aceptar",
+      "intensidad": 4,
+      "archivo_wav": "cerdito/aceptar_04.wav",
+      "archivo_mp3": "cerdito/aceptar_04.mp3",
+      "duracion_s": 3.161,
+      "texto": "Vamos juntos. Ya sé dónde buscar a mi familia.",
+      "voz_base": "N1_24_CERDITO.wav"
+    },
+    {
+      "personaje": "cerdito",
+      "emocion": "aceptar",
+      "intensidad": 5,
+      "archivo_wav": "cerdito/aceptar_05.wav",
+      "archivo_mp3": "cerdito/aceptar_05.mp3",
+      "duracion_s": 3.631,
+      "texto": "Confío en ti, Boxer. Me quedaré cerca del grupo.",
+      "voz_base": "N1_24_CERDITO.wav"
+    }
+  ]
+}

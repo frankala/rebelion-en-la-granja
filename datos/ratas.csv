@@ -1,0 +1,6 @@
+# id;escena;llave;xA;yA;xB;yB;velocidad;esperaVisible;esperaOculta;radioCaptura
+0;altillo;0;350;372;650;372;60;1.8;2.2;68
+1;altillo;1;1080;372;1380;372;66;1.8;2.6;68
+2;altillo;2;1910;372;2250;372;70;2.0;2.2;68
+3;altillo;3;650;612;1010;612;62;2.2;2.8;68
+4;altillo;4;1530;612;1910;612;74;1.6;2.4;68

@@ -1,0 +1,7 @@
+# grupo;nombre;imagen;x;y;ancho;alto;profundidad;colX;colY;colAncho;colAlto;puerta
+escondite0;caja_saco;escondite.png;570;250;160;104;354;582;286;140;64;-1
+escondite1;caja_saco;escondite.png;1300;250;160;104;354;1312;286;140;64;-1
+escondite2;caja_saco;escondite.png;2170;250;160;104;354;2182;286;140;64;-1
+escondite3;caja_saco;escondite.png;930;490;160;104;594;942;526;140;64;-1
+escondite4;caja_saco;escondite.png;1830;490;160;104;594;1842;526;140;64;-1
+arquitectura;hueco_escalera;paja.png;2470;330;310;370;-2;2470;330;310;370;-1

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "descripcion": "Cuatro personajes x cinco emociones x cinco intensidades = 100 respuestas. Cada frase produce un WAV independiente con la voz original del personaje.",
+  "emociones": ["duda", "enojo", "miedo", "entendimiento", "aceptar"],
+  "personajes": {
+    "vaca": {
+      "voz_original": "N1_21_VACA.wav",
+      "voice_id": "tbfu7H6JPPlpF9clW89V",
+      "duda": [
+        "No sé si puedo confiarte la seguridad de mis crías. ¿Quién se quedará con ellas?",
+        "Escucho lo que dices, Boxer, pero aún no veo cómo protegeremos a las pequeñas.",
+        "Si avanzamos todos, necesito saber quién vigilará a las crías cuando haya peligro.",
+        "Tu idea podría servir, pero dime qué haremos si los hombres salen de la cabaña.",
+        "Quiero creer en ti. Antes de moverme, necesito un plan para que mis crías no queden solas."
+      ],
+      "enojo": [
+        "No hables de mis crías como si fueran una carga.",
+        "¿Me pides que las deje atrás? Entonces no has escuchado nada.",
+        "No aceptaré una orden vacía mientras mis pequeñas sigan expuestas.",
+        "Basta, Boxer. Cada vez que ignoras a mis crías, me cuesta más confiar en ti.",
+        "Si vuelves a despreciar su seguridad, no seguiré hablando de ese plan."
+      ],
+      "miedo": [
+        "Tengo miedo de que Jones las encuentre mientras estamos lejos.",
+        "La carreta está cerca. No puedo apartar los ojos de mis crías.",
+        "Si oigo un disparo, ¿cómo sabré que ellas siguen a salvo?",
+        "Me tiemblan las patas de pensar que puedan llevárselas.",
+        "No quiero que despierten y no encuentren a su madre."
+      ],
+      "entendimiento": [
+        "Entiendo que no propones dejarlas solas. Sigue explicándome.",
+        "Si alguien se queda cerca de ellas, ya puedo escuchar el resto del plan.",
+        "Veo que pensaste en las crías antes de pedirnos avanzar.",
+        "Me tranquiliza que hablemos de protegerlas entre todos.",
+        "Ahora entiendo: no se trata de correr a ciegas, sino de cuidarnos mientras avanzamos."
+      ],
+      "aceptar": [
+        "De acuerdo, Boxer. Iré con ustedes si mis crías van protegidas.",
+        "Cuenten conmigo. Me quedaré cerca de las pequeñas y ayudaré a las otras vacas.",
+        "Confío en ese plan. Juntas podremos llegar al grano sin abandonarlas.",
+        "Sí. Caminaremos con ustedes y cuidaremos de las crías en cada paso.",
+        "Iré contigo, Boxer. Ninguna cría se quedará atrás."
+      ]
+    },
+    "gallina": {
+      "voz_original": "N1_22_GALLINA.wav",
+      "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+      "duda": [
+        "¿Y si Jones nos ve antes de llegar a la puerta?",
+        "Todavía no entiendo cómo cruzaremos sin quedar frente a su escopeta.",
+        "Dices que iremos juntos, pero necesito saber dónde podremos escondernos.",
+        "Si las aves distraemos, ¿quién nos cubrirá cuando bajemos?",
+        "Quiero ayudarte. Explícame cómo evitaremos que nos apunten."
+      ],
+      "enojo": [
+        "No me digas que la escopeta no importa. Yo la vi.",
+        "¿Quieres que vuele directo hacia el cañón? Eso no es un plan.",
+        "No mandaré a mis compañeras a morir por una frase valiente.",
+        "Estoy cansada de que llamen cobardía a tener cuidado.",
+        "Si sigues burlándote de nuestro miedo, no arriesgaré a ninguna gallina."
+      ],
+      "miedo": [
+        "Escuché cómo cargaba el arma. Todavía me tiembla la voz.",
+        "La carreta espera afuera, y nosotras estamos marcadas.",
+        "Cuando cierro los ojos veo esa escopeta junto a la puerta.",
+        "Tengo miedo de que una de mis hermanas no vuelva a levantar el vuelo.",
+        "Si dispara, no sé si mis alas responderán."
+      ],
+      "entendimiento": [
+        "Entonces volaremos por encima y no entraremos en su línea de tiro.",
+        "Ya veo: distraer no significa quedarnos solas frente a los hombres.",
+        "Si Boxer cubre la salida, podremos volver con las demás.",
+        "Empiezo a creer que podemos ayudar sin entregarnos a la escopeta.",
+        "Ahora entiendo la ruta. Las aves iremos juntas y tendremos dónde refugiarnos."
+      ],
+      "aceptar": [
+        "Sí, Boxer. Las gallinas daremos la señal desde arriba.",
+        "Cuenta con nosotras. Volaremos juntas y volveremos juntas.",
+        "Acepto. La carreta no se llevará a ninguna de mis hermanas.",
+        "Iremos con el grupo. Vigilaré el cielo y avisaré cuando sea seguro avanzar.",
+        "Ya no quiero esconderme sola. Las aves ayudaremos a abrir el camino."
+      ]
+    },
+    "oveja": {
+      "voz_original": "N1_23_OVEJA.wav",
+      "voice_id": "xYrwTY3IRh6VBodoZUNN",
+      "duda": [
+        "Nunca hemos decidido nada sin Jones. ¿De verdad podremos hacerlo?",
+        "¿Y si cambiamos un candado por otro sin darnos cuenta?",
+        "Entiendo por qué queremos salir, pero aún no sé quién cuidará de todos después.",
+        "Si nos equivocamos, ¿podremos corregir el camino entre todos?",
+        "Quiero ir, Boxer. Necesito saber que también podremos decidir cuando termine esto."
+      ],
+      "enojo": [
+        "No me pidas obediencia ciega después de todo lo que hemos vivido.",
+        "Si solo cambias quién da las órdenes, no estaré de acuerdo.",
+        "No llames tonta a una pregunta que nos puede salvar.",
+        "Me enfada que quieras decidir por mí sin escucharme.",
+        "Basta de órdenes. Si no podemos hablar, no iré tras nadie."
+      ],
+      "miedo": [
+        "Sin Jones, todo parece demasiado grande para nosotros.",
+        "Me asusta salir del corral y no saber adónde ir.",
+        "¿Y si los hombres nos persiguen al amanecer?",
+        "Tengo miedo de perder al rebaño en el camino.",
+        "No quiero que la noche termine y sigamos solos."
+      ],
+      "entendimiento": [
+        "Entonces podremos preguntar y decidir juntos, incluso después.",
+        "Si nadie manda por encima de todos, quizá sí podamos aprender.",
+        "Entiendo que no prometes un futuro fácil, sino que no nos dejarás solos.",
+        "Me ayuda saber que el rebaño tendrá voz en lo que venga.",
+        "Ahora lo veo: la libertad también significa escucharnos cuando tengamos dudas."
+      ],
+      "aceptar": [
+        "Sí, Boxer. El rebaño caminará contigo.",
+        "Iremos juntos. Y hablaremos juntos cuando haya que decidir.",
+        "Acepto. No quiero volver a vivir detrás de un candado.",
+        "Cuenta con las ovejas. Nadie del rebaño se quedará solo.",
+        "Confío en que podremos aprender a cuidarnos entre todos. Vamos."
+      ]
+    },
+    "cerdito": {
+      "voz_original": "N1_24_CERDITO.wav",
+      "voice_id": "YM9MbhkdpZ8JR7EP49hA",
+      "duda": [
+        "¿De verdad podré quedarme con mi familia durante todo el camino?",
+        "Quiero creer que vendrán por mí, pero la carreta sigue afuera.",
+        "Si nos separamos al correr, ¿cómo encontraré a los demás?",
+        "Dices que iremos juntos. ¿También esperarás a los más pequeños?",
+        "Antes de salir, prométeme que sabremos dónde reunirnos si algo sale mal."
+      ],
+      "enojo": [
+        "No soy una caja que puedan mover sin preguntarme.",
+        "No digas que da igual si me llevan en la carreta.",
+        "Estoy marcado para la venta y tú haces como si fuera un juego.",
+        "Me duele que hables de salvarnos mientras me dejas atrás.",
+        "Si vuelves a decir que corra solo, no voy a confiar en ti."
+      ],
+      "miedo": [
+        "La marca sigue en mi lomo. No puedo dejar de mirarla.",
+        "Oigo las ruedas de la carreta aun cuando todo está en silencio.",
+        "Tengo miedo de no volver a ver a mi familia.",
+        "Soy pequeño. Si todos corren, quizá nadie note que falté.",
+        "No quiero despertarme lejos de ustedes."
+      ],
+      "entendimiento": [
+        "Entonces habrá alguien conmigo cuando salgamos del granero.",
+        "Ya entiendo: no tengo que correr solo para ser valiente.",
+        "Si esperamos a los más pequeños, podré seguirles el paso.",
+        "Me tranquiliza saber que contarán a todos antes de avanzar.",
+        "Ahora creo que sí volveremos a reunirnos, incluso si nos asustamos."
+      ],
+      "aceptar": [
+        "Sí, Boxer. Iré con ustedes si permanecemos juntos.",
+        "Cuenta conmigo. Yo también puedo avisar si alguien falta.",
+        "Acepto. No dejaré que esa carreta decida adónde pertenezco.",
+        "Vamos juntos. Ya sé dónde buscar a mi familia.",
+        "Confío en ti, Boxer. Me quedaré cerca del grupo."
+      ]
+    }
+  }
+}

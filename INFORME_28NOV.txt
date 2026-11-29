@@ -1,0 +1,23 @@
+AVISO 29/11/2026: INFORME HISTÓRICO DE N1. El código N2/N3 cambió después. Lee 00_TRASPASO_CHATGPT_EQUIPO.txt para el estado actual.
+
+INFORME — nivel 1, 28 de noviembre de 2026
+
+No compile ni ejecute el juego. Esta maquina es macOS y el proyecto es
+Visual Studio para Windows. Falta la prueba en Debug x64 y Release x64.
+
+Hecho en el codigo
+- Despues del GIF del plan aparece «Fin del nivel 1 — La promesa», con menu y rejugar.
+- La cabaña, el cazador, Jones como jefe y el duelo no se abren al jugar.
+- Un guardado viejo de fase 2 o 3 no entra a esos escenarios: vuelve al podio.
+- El cuervo reproduce N1_05 una vez y no abre la caja de cuatro frases.
+- Cada respuesta elige un WAV de nivel1_reacciones y muestra el texto de ese clip.
+- La intensidad sube si se insiste, y un grupo que acepta se queda quieto.
+- Sin REBELION_IA_URL decide un clasificador del juego. Con esa variable pide
+  solo una etiqueta y, si falla, usa el mismo clasificador.
+- Los no convencidos caminan un tramo corto. Al hablar o aceptar usan la pose.
+
+Limites
+- No vi los GIF, el volumen ni si Boxer camina hacia atras.
+- Las poses emocionales no se probaron sobre el fondo del podio.
+- El clasificador local entiende temas y frases, no cualquier redaccion.
+- Jones y el cazador siguen como archivos, pero esta partida no los usa.

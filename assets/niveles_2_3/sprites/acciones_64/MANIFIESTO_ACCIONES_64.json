@@ -1,0 +1,767 @@
+{
+  "version": 1,
+  "distribucion": "8x8, 64 cuadros cronológicos, fila por fila",
+  "celda_px": 256,
+  "fps_sugeridos": 40,
+  "orientacion": "derecha; reflejar la celda individual para izquierda",
+  "ancla_pie_celda_px": [
+    128,
+    235
+  ],
+  "nota": "No reflejar toda la hoja. Los fotogramas intermedios se construyen de poses fuente con movimiento continuo; no son 64 dibujos a mano independientes.",
+  "personajes": {
+    "boxer": {
+      "abrir_porton": {
+        "archivo": "sprites/acciones_64/boxer/abrir_porton_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 13,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "lanzar_herradura": {
+        "archivo": "sprites/acciones_64/boxer/lanzar_herradura_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 13,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "embestida": {
+        "archivo": "sprites/acciones_64/boxer/embestida_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 10,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "derribar_escolta": {
+        "archivo": "sprites/acciones_64/boxer/derribar_escolta_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 10,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_disparo": {
+        "archivo": "sprites/acciones_64/boxer/recibir_disparo_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 12,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "caida_final": {
+        "archivo": "sprites/acciones_64/boxer/caida_final_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_tendido": 48,
+          "mantener_ultimo": true
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "bola_de_nieve": {
+      "dibujar_molino": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/dibujar_molino_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "sigilo": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/sigilo_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 9,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "embestida": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/embestida_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 13,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "carga_herradura": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/carga_herradura_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 11,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 10,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "victoria": {
+        "archivo": "sprites/acciones_64/bola_de_nieve/victoria_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "napoleon": {
+      "caminar_n3": {
+        "archivo": "sprites/acciones_64/napoleon/caminar_n3_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 21,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "acusar": {
+        "archivo": "sprites/acciones_64/napoleon/acusar_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "ordenar_perros": {
+        "archivo": "sprites/acciones_64/napoleon/ordenar_perros_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "embestida": {
+        "archivo": "sprites/acciones_64/napoleon/embestida_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 11,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "tomar_escopeta": {
+        "archivo": "sprites/acciones_64/napoleon/tomar_escopeta_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "disparar_escopeta": {
+        "archivo": "sprites/acciones_64/napoleon/disparar_escopeta_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 12,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recargar": {
+        "archivo": "sprites/acciones_64/napoleon/recargar_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_listo": 55
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/napoleon/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "derrota": {
+        "archivo": "sprites/acciones_64/napoleon/derrota_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 18,
+        "margen_minimo_px": 12,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "caminar_armado": {
+        "archivo": "sprites/acciones_64/napoleon/caminar_armado_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "jones": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/jones/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "tomar_escopeta": {
+        "archivo": "sprites/acciones_64/jones/tomar_escopeta_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "apuntar_disparar": {
+        "archivo": "sprites/acciones_64/jones/apuntar_disparar_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recargar": {
+        "archivo": "sprites/acciones_64/jones/recargar_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_listo": 55
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/jones/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "huir": {
+        "archivo": "sprites/acciones_64/jones/huir_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 63,
+        "margen_minimo_px": 14,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "humano_botella": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/humano_botella/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "preparar_botella": {
+        "archivo": "sprites/acciones_64/humano_botella/preparar_botella_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "lanzar_botella": {
+        "archivo": "sprites/acciones_64/humano_botella/lanzar_botella_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/humano_botella/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "retirada": {
+        "archivo": "sprites/acciones_64/humano_botella/retirada_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 63,
+        "margen_minimo_px": 14,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "humano_horca": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/humano_horca/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "advertir": {
+        "archivo": "sprites/acciones_64/humano_horca/advertir_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "estocada": {
+        "archivo": "sprites/acciones_64/humano_horca/estocada_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 13,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/humano_horca/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 15,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "retirada": {
+        "archivo": "sprites/acciones_64/humano_horca/retirada_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 63,
+        "margen_minimo_px": 13,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "humano_llaves": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/humano_llaves/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 16,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "proteger_llaves": {
+        "archivo": "sprites/acciones_64/humano_llaves/proteger_llaves_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "entregar_llaves": {
+        "archivo": "sprites/acciones_64/humano_llaves/entregar_llaves_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_entrega": 50
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 20,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/humano_llaves/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "retirada": {
+        "archivo": "sprites/acciones_64/humano_llaves/retirada_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 63,
+        "margen_minimo_px": 14,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "perro_guardian": {
+      "alerta": {
+        "archivo": "sprites/acciones_64/perro_guardian/alerta_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 17,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "perseguir": {
+        "archivo": "sprites/acciones_64/perro_guardian/perseguir_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "embestida": {
+        "archivo": "sprites/acciones_64/perro_guardian/embestida_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 9,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/perro_guardian/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 9,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "retirada": {
+        "archivo": "sprites/acciones_64/perro_guardian/retirada_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 63,
+        "margen_minimo_px": 10,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "escolta_rojo": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/escolta_rojo/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 20,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "apuntar_disparar": {
+        "archivo": "sprites/acciones_64/escolta_rojo/apuntar_disparar_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 8,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/escolta_rojo/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 11,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "caer": {
+        "archivo": "sprites/acciones_64/escolta_rojo/caer_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 18,
+        "margen_minimo_px": 12,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "escolta_azul": {
+      "caminar": {
+        "archivo": "sprites/acciones_64/escolta_azul/caminar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 20,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "apuntar_disparar": {
+        "archivo": "sprites/acciones_64/escolta_azul/apuntar_disparar_8x8_64.png",
+        "bucle": false,
+        "eventos": {
+          "fotograma_proyectil": 37
+        },
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 8,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "recibir_golpe": {
+        "archivo": "sprites/acciones_64/escolta_azul/recibir_golpe_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 11,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "caer": {
+        "archivo": "sprites/acciones_64/escolta_azul/caer_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 18,
+        "margen_minimo_px": 12,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "cuervo": {
+      "volar": {
+        "archivo": "sprites/acciones_64/cuervo/volar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 28,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "distraer": {
+        "archivo": "sprites/acciones_64/cuervo/distraer_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 28,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "rata": {
+      "abrir_pestillo": {
+        "archivo": "sprites/acciones_64/rata/abrir_pestillo_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "vaca": {
+      "salir_corral": {
+        "archivo": "sprites/acciones_64/vaca/salir_corral_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "celebrar": {
+        "archivo": "sprites/acciones_64/vaca/celebrar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "oveja": {
+      "salir_corral": {
+        "archivo": "sprites/acciones_64/oveja/salir_corral_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "celebrar": {
+        "archivo": "sprites/acciones_64/oveja/celebrar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    },
+    "gallina": {
+      "salir_corral": {
+        "archivo": "sprites/acciones_64/gallina/salir_corral_8x8_64.png",
+        "bucle": false,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 19,
+        "ancho": 2048,
+        "alto": 2048
+      },
+      "celebrar": {
+        "archivo": "sprites/acciones_64/gallina/celebrar_8x8_64.png",
+        "bucle": true,
+        "eventos": {},
+        "cuadros": 64,
+        "cuadros_distintos": 64,
+        "margen_minimo_px": 18,
+        "ancho": 2048,
+        "alto": 2048
+      }
+    }
+  },
+  "efectos": {
+    "herradura_proyectil": {
+      "archivo": "sprites/acciones_64/efectos/herradura_proyectil_8x8_64.png",
+      "bucle": true,
+      "render_px": 48,
+      "cuadros": 64,
+      "cuadros_distintos": 63,
+      "margen_minimo_px": 61,
+      "ancho": 2048,
+      "alto": 2048
+    },
+    "botella_vuelo": {
+      "archivo": "sprites/acciones_64/efectos/botella_vuelo_8x8_64.png",
+      "bucle": true,
+      "render_px": 48,
+      "cuadros": 64,
+      "cuadros_distintos": 64,
+      "margen_minimo_px": 68,
+      "ancho": 2048,
+      "alto": 2048
+    },
+    "botella_rotura": {
+      "archivo": "sprites/acciones_64/efectos/botella_rotura_8x8_64.png",
+      "bucle": false,
+      "render_px": 48,
+      "cuadros": 64,
+      "cuadros_distintos": 53,
+      "margen_minimo_px": 45,
+      "ancho": 2048,
+      "alto": 2048
+    },
+    "perdigones": {
+      "archivo": "sprites/acciones_64/efectos/perdigones_8x8_64.png",
+      "bucle": true,
+      "render_px": 28,
+      "cuadros": 64,
+      "cuadros_distintos": 63,
+      "margen_minimo_px": 80,
+      "ancho": 2048,
+      "alto": 2048
+    },
+    "polvo_embestida": {
+      "archivo": "sprites/acciones_64/efectos/polvo_embestida_8x8_64.png",
+      "bucle": true,
+      "render_px": 48,
+      "cuadros": 64,
+      "cuadros_distintos": 63,
+      "margen_minimo_px": 82,
+      "ancho": 2048,
+      "alto": 2048
+    }
+  }
+}

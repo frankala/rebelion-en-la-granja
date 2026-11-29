@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "coordenadas": "mundo 2172x720; pie del actor",
+  "tamano_mundo": [
+    2172,
+    720
+  ],
+  "escenas": {
+    "n2_camino_alba": {
+      "walkable_foot_bounds": [
+        50,
+        454,
+        2120,
+        655
+      ],
+      "spawn": [
+        175,
+        545
+      ],
+      "goal": [
+        2010,
+        540
+      ],
+      "obstacles": [
+        {
+          "nombre": "carro_grano",
+          "x": 765,
+          "y": 465,
+          "w": 210,
+          "h": 105,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "sacos",
+          "x": 1090,
+          "y": 465,
+          "w": 125,
+          "h": 75,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "rocas_bajas",
+          "x": 1335,
+          "y": 603,
+          "w": 210,
+          "h": 56,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "huellas_carro",
+          "x": 535,
+          "y": 495,
+          "w": 115,
+          "h": 95,
+          "tipo": "investigar"
+        },
+        {
+          "nombre": "sacos_robados",
+          "x": 1110,
+          "y": 510,
+          "w": 105,
+          "h": 68,
+          "tipo": "rescate"
+        },
+        {
+          "nombre": "puerta_cabana",
+          "x": 1910,
+          "y": 478,
+          "w": 220,
+          "h": 130,
+          "tipo": "salida"
+        }
+      ],
+      "ruta_validada_pasos": 158
+    },
+    "n2_cabana_piso1": {
+      "walkable_foot_bounds": [
+        95,
+        475,
+        2080,
+        673
+      ],
+      "spawn": [
+        165,
+        600
+      ],
+      "goal": [
+        2010,
+        585
+      ],
+      "obstacles": [
+        {
+          "nombre": "mesa",
+          "x": 320,
+          "y": 475,
+          "w": 310,
+          "h": 95,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "cajas",
+          "x": 1310,
+          "y": 470,
+          "w": 225,
+          "h": 86,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "barril",
+          "x": 1700,
+          "y": 476,
+          "w": 75,
+          "h": 82,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "almacen_comida",
+          "x": 1150,
+          "y": 495,
+          "w": 115,
+          "h": 105,
+          "tipo": "liberar"
+        },
+        {
+          "nombre": "escalera",
+          "x": 1870,
+          "y": 485,
+          "w": 230,
+          "h": 150,
+          "tipo": "salida"
+        }
+      ],
+      "ruta_validada_pasos": 153
+    },
+    "n2_cabana_piso2": {
+      "walkable_foot_bounds": [
+        65,
+        402,
+        2100,
+        591
+      ],
+      "spawn": [
+        210,
+        535
+      ],
+      "goal": [
+        1835,
+        520
+      ],
+      "obstacles": [
+        {
+          "nombre": "aparador",
+          "x": 340,
+          "y": 405,
+          "w": 190,
+          "h": 89,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "mesa_jones",
+          "x": 1510,
+          "y": 407,
+          "w": 170,
+          "h": 82,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "jones",
+          "x": 1740,
+          "y": 435,
+          "w": 240,
+          "h": 145,
+          "tipo": "jefe"
+        },
+        {
+          "nombre": "escalera_bajada",
+          "x": 65,
+          "y": 445,
+          "w": 180,
+          "h": 140,
+          "tipo": "retorno"
+        }
+      ],
+      "ruta_validada_pasos": 134
+    },
+    "n2_granja_animal": {
+      "walkable_foot_bounds": [
+        90,
+        460,
+        2110,
+        660
+      ],
+      "spawn": [
+        340,
+        550
+      ],
+      "goal": [
+        1870,
+        540
+      ],
+      "obstacles": [
+        {
+          "nombre": "heno_izquierdo",
+          "x": 0,
+          "y": 490,
+          "w": 210,
+          "h": 100,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "heno_derecho",
+          "x": 1990,
+          "y": 480,
+          "w": 182,
+          "h": 120,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "muro_mandamientos",
+          "x": 1030,
+          "y": 460,
+          "w": 550,
+          "h": 175,
+          "tipo": "lectura"
+        }
+      ],
+      "ruta_validada_pasos": 127
+    },
+    "n3_pueblo_exilio": {
+      "walkable_foot_bounds": [
+        65,
+        446,
+        2100,
+        664
+      ],
+      "spawn": [
+        170,
+        550
+      ],
+      "goal": [
+        1980,
+        540
+      ],
+      "obstacles": [
+        {
+          "nombre": "fuente",
+          "x": 990,
+          "y": 435,
+          "w": 220,
+          "h": 80,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "piedras",
+          "x": 1430,
+          "y": 605,
+          "w": 160,
+          "h": 55,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "rastros_perros",
+          "x": 420,
+          "y": 472,
+          "w": 160,
+          "h": 110,
+          "tipo": "historia"
+        },
+        {
+          "nombre": "salida_pueblo",
+          "x": 1900,
+          "y": 460,
+          "w": 210,
+          "h": 140,
+          "tipo": "salida"
+        }
+      ],
+      "ruta_validada_pasos": 150
+    },
+    "n3_perimetro_sigilo": {
+      "walkable_foot_bounds": [
+        70,
+        440,
+        2100,
+        667
+      ],
+      "spawn": [
+        165,
+        565
+      ],
+      "goal": [
+        1990,
+        565
+      ],
+      "obstacles": [
+        {
+          "nombre": "pacas_izq",
+          "x": 355,
+          "y": 465,
+          "w": 178,
+          "h": 103,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "carro",
+          "x": 775,
+          "y": 460,
+          "w": 237,
+          "h": 95,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "barriles",
+          "x": 1110,
+          "y": 468,
+          "w": 128,
+          "h": 85,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "seto",
+          "x": 1340,
+          "y": 460,
+          "w": 232,
+          "h": 95,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "pacas_der",
+          "x": 1730,
+          "y": 462,
+          "w": 150,
+          "h": 98,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "puerta_granero",
+          "x": 1940,
+          "y": 460,
+          "w": 175,
+          "h": 155,
+          "tipo": "salida"
+        }
+      ],
+      "ruta_validada_pasos": 153
+    },
+    "n3_arena_final": {
+      "walkable_foot_bounds": [
+        65,
+        415,
+        2100,
+        670
+      ],
+      "spawn": [
+        225,
+        560
+      ],
+      "goal": [
+        1720,
+        545
+      ],
+      "obstacles": [
+        {
+          "nombre": "carreta_izq",
+          "x": 85,
+          "y": 435,
+          "w": 220,
+          "h": 84,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "caja_izq",
+          "x": 490,
+          "y": 450,
+          "w": 150,
+          "h": 75,
+          "tipo": "solid"
+        },
+        {
+          "nombre": "pacas_der",
+          "x": 1840,
+          "y": 425,
+          "w": 245,
+          "h": 92,
+          "tipo": "solid"
+        }
+      ],
+      "triggers": [
+        {
+          "nombre": "entrada_napoleon",
+          "x": 1530,
+          "y": 450,
+          "w": 300,
+          "h": 190,
+          "tipo": "jefe"
+        },
+        {
+          "nombre": "herradura_boxer",
+          "x": 1060,
+          "y": 520,
+          "w": 100,
+          "h": 100,
+          "tipo": "legado"
+        }
+      ],
+      "ruta_validada_pasos": 123
+    }
+  }
+}

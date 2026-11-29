@@ -1,0 +1,129 @@
+{
+  "intro_n1": {
+    "file": "intro_n1_voz.wav",
+    "duration": 20.5,
+    "cues": [
+      {
+        "id": "N1_01_MAYOR",
+        "start": 0.45,
+        "end": 8.574,
+        "text": "Trabajamos hasta caer. Jones se lleva los huevos, la leche y el grano... y cada día nos deja menos."
+      },
+      {
+        "id": "N1_02_JONES",
+        "start": 9.174,
+        "end": 12.962,
+        "text": "Al amanecer se llevan a los marcados. Cerrad los corrales."
+      },
+      {
+        "id": "N1_03_MAYOR",
+        "start": 13.662,
+        "end": 19.304,
+        "text": "Esta noche, todos al granero. Antes de que se lleven a nadie, tenemos que escucharnos."
+      }
+    ]
+  },
+  "discurso_n1": {
+    "file": "discurso_n1_voz.wav",
+    "duration": 33.2,
+    "cues": [
+      {
+        "id": "N1_11_MAYOR",
+        "start": 0.45,
+        "end": 5.701,
+        "text": "Hermanos. Hoy estamos aquí porque cada uno conoce el mismo dolor."
+      },
+      {
+        "id": "N1_12_MAYOR",
+        "start": 6.351,
+        "end": 10.87,
+        "text": "Trabajamos para llenar un almacén al que ni siquiera podemos entrar."
+      },
+      {
+        "id": "N1_13_MAYOR",
+        "start": 11.42,
+        "end": 17.951,
+        "text": "Jones nos encierra, nos deja sin comida y mañana quiere separar a algunos de nosotros."
+      },
+      {
+        "id": "N1_14_MAYOR",
+        "start": 18.551,
+        "end": 24.507,
+        "text": "Esta noche abrimos los corrales. La cabaña y la granja siguen en sus manos."
+      },
+      {
+        "id": "N1_15_MAYOR",
+        "start": 25.407,
+        "end": 31.755,
+        "text": "Cuando yo ya no esté, escuchad al que tenga miedo. Y no dejéis a nadie atrás."
+      }
+    ]
+  },
+  "final_n1": {
+    "file": "final_n1_voz.wav",
+    "duration": 24.0,
+    "cues": [
+      {
+        "id": "N1_16_MAYOR",
+        "start": 0.6,
+        "end": 3.029,
+        "text": "Mi momento ha llegado."
+      },
+      {
+        "id": "N1_17_MAYOR",
+        "start": 3.679,
+        "end": 8.355,
+        "text": "Abrí los candados... pero el amanecer les pertenece a ustedes."
+      },
+      {
+        "id": "N1_18_MAYOR",
+        "start": 9.005,
+        "end": 12.714,
+        "text": "Cuida de ellos, Boxer. Que ninguno quede atrás."
+      },
+      {
+        "id": "N1_19_MAYOR",
+        "start": 13.414,
+        "end": 16.0,
+        "text": "Ahora... puedo descansar."
+      }
+    ],
+    "mixed_file": "final_n1_voz_y_musica.wav"
+  },
+  "plan_n1": {
+    "file": "plan_n1_voz.wav",
+    "duration": 28.9,
+    "cues": [
+      {
+        "id": "N1_26_BOLA_DE_NIEVE",
+        "start": 0.5,
+        "end": 8.781,
+        "text": "Las aves distraerán a los hombres. Las ratas abrirán el costado. Boxer nos llevará al grano. Nadie irá solo."
+      },
+      {
+        "id": "N1_27_NAPOLEON",
+        "start": 9.431,
+        "end": 15.465,
+        "text": "Un grupo pequeño haría menos ruido. Yo entraría primero y guardaría el grano hasta que todo termine."
+      },
+      {
+        "id": "N1_28_BOXER",
+        "start": 16.165,
+        "end": 20.031,
+        "text": "Nos reunimos para ir juntos. Yo elijo el plan de Bola de Nieve."
+      },
+      {
+        "id": "N1_29_NAPOLEON",
+        "start": 20.631,
+        "end": 23.557,
+        "text": "Entonces iremos... juntos."
+      },
+      {
+        "id": "N1_30_BOLA_DE_NIEVE",
+        "start": 24.207,
+        "end": 26.323,
+        "text": "Al amanecer, hacia la cabaña."
+      }
+    ]
+  }
+}

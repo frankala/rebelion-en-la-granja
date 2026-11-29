@@ -1,0 +1,24 @@
+# id;desde;destino;fase;orden;x;y
+subir;corrales;altillo;salida;0;2620;400
+subir;corrales;altillo;salida;1;2620;340
+subir;corrales;altillo;salida;2;2610;290
+subir;corrales;altillo;salida;3;2600;255
+subir;corrales;altillo;entrada;0;2440;290
+bajar;altillo;corrales;salida;0;2480;340
+bajar;altillo;corrales;salida;1;2560;430
+bajar;altillo;corrales;salida;2;2640;530
+bajar;altillo;corrales;salida;3;2700;620
+bajar;altillo;corrales;entrada;0;2620;340
+bajar;altillo;corrales;entrada;1;2620;420
+ir_podio;corrales;podio;salida;0;985;320
+ir_podio;corrales;podio;salida;1;985;282
+ir_podio;corrales;podio;salida;2;985;250
+ir_podio;corrales;podio;entrada;0;520;450
+ir_podio;corrales;podio;entrada;1;700;450
+ir_podio;corrales;podio;entrada;2;860;450
+volver;podio;corrales;salida;0;260;390
+volver;podio;corrales;salida;1;260;340
+volver;podio;corrales;salida;2;260;260
+volver;podio;corrales;entrada;0;985;250
+volver;podio;corrales;entrada;1;985;282
+volver;podio;corrales;entrada;2;985;320

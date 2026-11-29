@@ -1,0 +1,41 @@
+ESTADO DE VOCES ELEVENLABS — 28/11/2026
+
+23/23 líneas de cinemáticas completas; 2/2 diálogos ambientales completos.
+25 MP3 eleven_v4 con las mismas voces de N1. Cero líneas pendientes.
+Ningún MP4 o MP3 activo usa Edge. Los archivos Edge permanecen en obsoletos_edge/ solo como histórico.
+
+VOCES ORIGINALES
+boxer: MY8TS35U6LtDduDuWErc
+snowball: qfah5KpveeTpf3hM0sSp
+napoleon: kv8mm0O10LmmJ1KUHP4L
+jones: HIkzxzvsigFIynXHHKhU
+mayor: 2lj4aExF052KSi14NJCI
+
+ARCHIVOS DE CINEMÁTICAS
+audio/voces_elevenlabs/n2_01_rastro_y_plan_01_boxer.mp3 — 4.206 s
+audio/voces_elevenlabs/n2_01_rastro_y_plan_02_snowball.mp3 — 3.971 s
+audio/voces_elevenlabs/n2_01_rastro_y_plan_03_boxer.mp3 — 3.161 s
+audio/voces_elevenlabs/n2_02_entrada_y_jones_01_jones.mp3 — 2.847 s
+audio/voces_elevenlabs/n2_02_entrada_y_jones_02_snowball.mp3 — 3.239 s
+audio/voces_elevenlabs/n2_02_entrada_y_jones_03_boxer.mp3 — 2.926 s
+audio/voces_elevenlabs/n2_03_granja_animal_01_snowball.mp3 — 2.586 s
+audio/voces_elevenlabs/n2_03_granja_animal_02_napoleon.mp3 — 3.631 s
+audio/voces_elevenlabs/n2_03_granja_animal_03_boxer.mp3 — 3.004 s
+audio/voces_elevenlabs/n3_00_molino_y_trampa_01_snowball.mp3 — 4.519 s
+audio/voces_elevenlabs/n3_00_molino_y_trampa_02_napoleon.mp3 — 4.754 s
+audio/voces_elevenlabs/n3_01_acusacion_y_exilio_01_napoleon.mp3 — 3.474 s
+audio/voces_elevenlabs/n3_01_acusacion_y_exilio_02_snowball.mp3 — 4.206 s
+audio/voces_elevenlabs/n3_01_acusacion_y_exilio_03_boxer.mp3 — 3.474 s
+audio/voces_elevenlabs/n3_02_prueba_y_regreso_01_mayor.mp3 — 3.631 s
+audio/voces_elevenlabs/n3_02_prueba_y_regreso_02_snowball.mp3 — 3.396 s
+audio/voces_elevenlabs/n3_02_prueba_y_regreso_03_boxer.mp3 — 3.474 s
+audio/voces_elevenlabs/n3_03_boxer_se_interpone_01_boxer.mp3 — 3.396 s
+audio/voces_elevenlabs/n3_03_boxer_se_interpone_02_napoleon.mp3 — 3.709 s
+audio/voces_elevenlabs/n3_03_boxer_se_interpone_03_boxer.mp3 — 3.396 s
+audio/voces_elevenlabs/n3_04_duelo_y_voto_01_snowball.mp3 — 2.769 s
+audio/voces_elevenlabs/n3_04_duelo_y_voto_02_napoleon.mp3 — 3.004 s
+audio/voces_elevenlabs/n3_04_duelo_y_voto_03_snowball.mp3 — 4.127 s
+
+DIÁLOGOS EN JUEGO (CAMINO N2)
+audio/voces_elevenlabs/n2_camino_ambiente_boxer.mp3 — 5.251 s — No entiendo cada detalle del plan, pero haré todo lo que pueda por ustedes.
+audio/voces_elevenlabs/n2_camino_ambiente_napoleon.mp3 — 3.709 s — Habría elegido otro camino. Aun así, iré con ustedes.

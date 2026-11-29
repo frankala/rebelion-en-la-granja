@@ -1,0 +1,99 @@
+GUION Y REPARTO — NIVELES 2 Y 3
+
+Todas las voces son ElevenLabs eleven_v4 y mantienen los voice_id del nivel 1.
+El GIF no lleva sonido; revisar versiones *_con_voz.mp4 o reproducir los MP3 con los tiempos del JSON.
+Usar CORTES_PARA_CODIGO.json para la progresión, pues separa los eventos jugables.
+
+VOZ POR PERSONAJE
+BOXER: MY8TS35U6LtDduDuWErc
+SNOWBALL: qfah5KpveeTpf3hM0sSp
+NAPOLEON: kv8mm0O10LmmJ1KUHP4L
+JONES: HIkzxzvsigFIynXHHKhU
+MAYOR: 2lj4aExF052KSi14NJCI
+
+n2_01_rastro_y_plan — 13.10 s
+GIF: cinematicas/n2_01_rastro_y_plan.gif
+PREVIA: cinematicas/n2_01_rastro_y_plan_con_voz.mp4
+  1. BOXER 0.20 s: «Jones se llevó el grano y marcó animales para venderlos.»
+     audio/voces_elevenlabs/n2_01_rastro_y_plan_01_boxer.mp3 (4.21 s)
+  2. SNOWBALL 5.00 s: «Las aves distraerán. Las ratas abrirán el costado.»
+     audio/voces_elevenlabs/n2_01_rastro_y_plan_02_snowball.mp3 (3.97 s)
+  3. BOXER 9.55 s: «Yo sacaré el grano. Nadie se quedará atrás.»
+     audio/voces_elevenlabs/n2_01_rastro_y_plan_03_boxer.mp3 (3.16 s)
+
+n2_02_entrada_y_jones — 10.70 s
+GIF: cinematicas/n2_02_entrada_y_jones.gif
+PREVIA: cinematicas/n2_02_entrada_y_jones_con_voz.mp4
+  1. JONES 0.20 s: «¡Fuera de mi casa! Ese grano es mío.»
+     audio/voces_elevenlabs/n2_02_entrada_y_jones_01_jones.mp3 (2.85 s)
+  2. SNOWBALL 3.60 s: «Los nuestros están encerrados. Ábranles la puerta.»
+     audio/voces_elevenlabs/n2_02_entrada_y_jones_02_snowball.mp3 (3.24 s)
+  3. BOXER 7.40 s: «Lleven las llaves. Yo detendré a Jones.»
+     audio/voces_elevenlabs/n2_02_entrada_y_jones_03_boxer.mp3 (2.93 s)
+
+n2_03_granja_animal — 11.05 s
+GIF: cinematicas/n2_03_granja_animal.gif
+PREVIA: cinematicas/n2_03_granja_animal_con_voz.mp4
+  1. SNOWBALL 0.20 s: «Esta granja ya no pertenece a un hombre.»
+     audio/voces_elevenlabs/n2_03_granja_animal_01_snowball.mp3 (2.59 s)
+  2. NAPOLEON 3.45 s: «Necesitaremos orden. Yo cuidaré a los cachorros.»
+     audio/voces_elevenlabs/n2_03_granja_animal_02_napoleon.mp3 (3.63 s)
+  3. BOXER 7.65 s: «Que ninguna cría vuelva a temer al hambre.»
+     audio/voces_elevenlabs/n2_03_granja_animal_03_boxer.mp3 (3.00 s)
+
+n3_00_molino_y_trampa — 10.45 s
+GIF: cinematicas/n3_00_molino_y_trampa.gif
+PREVIA: cinematicas/n3_00_molino_y_trampa_con_voz.mp4
+  1. SNOWBALL 0.20 s: «Trabajamos hasta caer. Este molino podría aliviar a todos.»
+     audio/voces_elevenlabs/n3_00_molino_y_trampa_01_snowball.mp3 (4.52 s)
+  2. NAPOLEON 5.30 s: «Entraste en la cabaña prohibida. Las reglas también valen para ti.»
+     audio/voces_elevenlabs/n3_00_molino_y_trampa_02_napoleon.mp3 (4.75 s)
+
+n3_01_acusacion_y_exilio — 12.90 s
+GIF: cinematicas/n3_01_acusacion_y_exilio.gif
+PREVIA: cinematicas/n3_01_acusacion_y_exilio_con_voz.mp4
+  1. NAPOLEON 0.20 s: «Bola de Nieve robó los planos. Perros, síganlo.»
+     audio/voces_elevenlabs/n3_01_acusacion_y_exilio_01_napoleon.mp3 (3.47 s)
+  2. SNOWBALL 4.25 s: «Ese molino alimentaría a todos. Los planos son míos.»
+     audio/voces_elevenlabs/n3_01_acusacion_y_exilio_02_snowball.mp3 (4.21 s)
+  3. BOXER 9.05 s: «No vi ningún robo. Pero ya van tras él.»
+     audio/voces_elevenlabs/n3_01_acusacion_y_exilio_03_boxer.mp3 (3.47 s)
+
+n3_02_prueba_y_regreso — 12.20 s
+GIF: cinematicas/n3_02_prueba_y_regreso.gif
+PREVIA: cinematicas/n3_02_prueba_y_regreso_con_voz.mp4
+  1. MAYOR 0.20 s: «Ningún animal debe mandar como mandaban los hombres.»
+     audio/voces_elevenlabs/n3_02_prueba_y_regreso_01_mayor.mp3 (3.63 s)
+  2. SNOWBALL 4.40 s: «Si vuelvo sin pruebas, traeré otra pelea.»
+     audio/voces_elevenlabs/n3_02_prueba_y_regreso_02_snowball.mp3 (3.40 s)
+  3. BOXER 8.35 s: «Reconozco su letra. El molino era para todos.»
+     audio/voces_elevenlabs/n3_02_prueba_y_regreso_03_boxer.mp3 (3.47 s)
+
+n3_03_boxer_se_interpone — 15.15 s
+GIF: cinematicas/n3_03_boxer_se_interpone.gif
+PREVIA: cinematicas/n3_03_boxer_se_interpone_con_voz.mp4
+  1. BOXER 0.20 s: «Abrí la puerta para salvarnos, no para encerrarnos.»
+     audio/voces_elevenlabs/n3_03_boxer_se_interpone_01_boxer.mp3 (3.40 s)
+  2. NAPOLEON 4.15 s: «Aparta, Boxer. Esta granja necesita obediencia.»
+     audio/voces_elevenlabs/n3_03_boxer_se_interpone_02_napoleon.mp3 (3.71 s)
+  3. BOXER 8.45 s: «No la mía. Cuida de ellos, Bola de Nieve.»
+     audio/voces_elevenlabs/n3_03_boxer_se_interpone_03_boxer.mp3 (3.40 s)
+
+n3_04_duelo_y_voto — 11.65 s
+GIF: cinematicas/n3_04_duelo_y_voto.gif
+PREVIA: cinematicas/n3_04_duelo_y_voto_con_voz.mp4
+  1. SNOWBALL 0.20 s: «No ganaré esta pelea para ocupar su lugar.»
+     audio/voces_elevenlabs/n3_04_duelo_y_voto_01_snowball.mp3 (2.77 s)
+  2. NAPOLEON 3.55 s: «Sin un jefe, todo lo que hicimos se perderá.»
+     audio/voces_elevenlabs/n3_04_duelo_y_voto_02_napoleon.mp3 (3.00 s)
+  3. SNOWBALL 7.15 s: «Boxer murió por una granja libre. Que decidan todos.»
+     audio/voces_elevenlabs/n3_04_duelo_y_voto_03_snowball.mp3 (4.13 s)
+
+DIÁLOGOS AMBIENTALES DURANTE CAMINATA N2 (DESPUÉS DEL GIF DE ENTRADA)
+BOXER: «No entiendo cada detalle del plan, pero haré todo lo que pueda por ustedes.»
+  audio/voces_elevenlabs/n2_camino_ambiente_boxer.mp3 (5.25 s)
+NAPOLEON: «Habría elegido otro camino. Aun así, iré con ustedes.»
+  audio/voces_elevenlabs/n2_camino_ambiente_napoleon.mp3 (3.71 s)
+
+La pausa de cada cinemática debe pausar también la voz; al saltar se detiene la voz.
+En la muerte de Boxer el golpe suena a 7.85 s y luego se deja terminar la voz y 3.3 s de oscuridad.
