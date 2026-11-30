@@ -1,15 +1,54 @@
-REBELION EN LA GRANJA — NIVELES 1, 2 Y 3
+REBELIÓN EN LA GRANJA
 
-Flechas o WASD: caminar
-E: mirar, abrir, recoger o hablar
-Espacio: herradura en el nivel 2, embestida en el nivel 3
-Q: embestida de Boxer. En el duelo final, Q gasta la pildora de Boxer: el golpe solo cuenta si conecta.
-P: salta hasta la siguiente cinematica
-E, Enter o Espacio: saltar el GIF que se esta viendo
+Abre Jugar Rebelion.cmd para ejecutar la versión Release | x64.
+Para editar el juego, abre RebelionGranja.sln en Visual Studio con C++/CLI
+y el paquete de destino de .NET Framework 4.7.2.
 
-El nivel 1 no cambia: intro, llaves, portones, discurso, muerte y convencer a los cuatro grupos.
-Despues del plan empieza el camino. Luego la planta baja, Jones, la fundacion,
-el exilio, el sigilo, el duelo y la pregunta final.
+CONTROLES
+- Flechas o WASD para moverte. E para interactuar en los niveles 1 y 2.
+- Nivel 2, Espacio para lanzar una herradura y Q para golpear.
+- Nivel 3, C para agacharte, Shift para correr, M para el micrófono local.
+- En el duelo, Espacio para embestir de frente.
+- Esc para pausar y reanudar el juego y las cinemáticas.
+- Q durante la pausa del juego vuelve al menú principal.
+- P salta a la siguiente cinemática. Enter termina la actual.
+- Tras una derrota, Enter o R vuelve al último punto. Boxer recupera sus
+  cuatro herraduras al volver a la taberna.
 
-Continuar retoma la escena guardada. Una partida vieja del nivel 1 sigue siendo valida.
-No se pudo ejecutar el juego en este equipo: hay que compilar Debug x64 y Release x64 en Windows.
+RECORRIDO
+El nivel 2 conserva el camino, la casa de Jones y la fundación de la granja.
+En la taberna, recoge con E la píldora del suelo y vence a los patrulleros
+para abrir el acceso al dormitorio. La píldora cambia de lugar al reintentar.
+Jones se queda en su sitio y anuncia el disparo antes de soltar cinco perdigones.
+Nivel 3 empieza con el exilio en el pueblo. Ve hacia la rata junto al farol.
+Tras el recuerdo, entras al nuevo mapa de sigilo, al encuentro con Boxer y
+al duelo en el campo. El duelo tiene su propia música en bucle. El desenlace
+y el epílogo te devuelven al menú.
+
+Continuar retoma el último tramo guardado de la campaña. Los botones Nivel 2
+y Nivel 3 permiten probar un capítulo por separado.
+
+CONVENCER A LOS ANIMALES
+El Nivel 1 usa dificultad fácil. Una propuesta breve de ayuda o de una
+salida segura convence al animal. Las gallinas aceptan «Yo las cubriré».
+Los insultos y las respuestas ajenas al tema provocan enojo. La palabra
+hack convence al animal con el que estás hablando.
+En el menú Configuración puedes pegar tu clave de VNAI Pro, pulsar
+Ver modelos, escoger un ID compatible con Chat Completions y guardar.
+Probar IA envía una consulta de ejemplo y muestra si el modelo contestó.
+Eliminar clave borra la clave guardada y desactiva VNAI Pro en el juego.
+Durante el diálogo se indica si la respuesta viene de VNAI Pro, de su
+caché o del modo local.
+La clave se protege para tu usuario de Windows. También se pueden usar
+VNAI_API_KEY y VNAI_MODEL en el entorno. El valor inicial es 12 consultas
+por partida. El atajo, las respuestas repetidas en caché y el modo local
+no hacen peticiones. Con 0 consultas se juega siempre en modo local.
+
+ARCHIVOS Y PUNTAJES
+FILES/PARAMETERS.txt contiene el nombre, las vidas de Boxer y Bola de Nieve,
+las herraduras, las vidas de Napoleón y el presupuesto de consultas de IA.
+Puedes editar los valores en Configuración o en el TXT antes de la partida.
+FILES/SCORES.bin guarda nombre, puntos, último nivel, resultado y fecha.
+La ventana Puntajes muestra el historial al volver al menú tras una partida.
+La campaña da hasta 100 puntos por el Nivel 1, 200 por el Nivel 2 y 300 por el
+Nivel 3. Los accesos de prueba empiezan a contar en su propio capítulo.

@@ -1,11 +1,11 @@
-AVISO 29/11/2026: los pasos de Visual Studio siguen vigentes; el recorrido descrito abajo corresponde solo a N1. Para controles N2/N3 lee COMO_JUGAR.txt.
+Para jugar la versión integrada, abre Jugar Rebelion.cmd. Para recorrer los tres niveles lee COMO_JUGAR.txt.
 
-REBELION EN LA GRANJA - NIVEL 1
-Visual Studio Community 2019, C++/CLR, .NET Framework 4.7.2, x64
+REBELIÓN EN LA GRANJA
+Visual Studio, C++/CLR, .NET Framework 4.7.2, x64
 
 ABRIR
 1. Abre RebelionGranja.sln (esta carpeta).
-2. Arriba elige Debug y x64.
+2. Arriba elige Release y x64.
 3. Compila con Ctrl+B, o menu Compilar > Compilar solucion.
 4. Ejecuta con Ctrl+F5 (sin depurar) o F5.
 

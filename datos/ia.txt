@@ -1,15 +1,2 @@
-# Conexion del clasificador. El modelo solo devuelve una etiqueta.
-# El juego elige el audio. No pegues esta clave en el codigo.
-# Si clave queda vacia, el nivel usa el criterio local y se puede terminar igual.
-#
-# Gemini (AI Studio). La clave es la de aistudio.google.com, la que empieza por AIza.
-url=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
-clave=
-modelo=gemini-2.5-flash
-#
-# Si ese modelo no aparece en tu cuenta, cambia solo la linea modelo por:
-# modelo=gemini-3.1-flash-lite
-#
-# Groq, por si mas adelante cambias de servicio:
-# url=https://api.groq.com/openai/v1/chat/completions
-# modelo=llama-3.1-8b-instant
+# La IA se configura en el menu Configuracion, seccion VNAI Pro.
+# Las claves se guardan protegidas para el usuario de Windows.

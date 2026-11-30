@@ -1,7 +1,7 @@
 #pragma once
 #include "Sprite.h"
 
-//HAMP Explica: Jones camina hacia Boxer, dispara en ocho sentidos y aguanta tres golpes.
+//HAMP Explica: Jones planta los pies y apunta antes de disparar.
 class Granjero : public Sprite
 {
 private:
@@ -11,7 +11,8 @@ private:
 	int retroceso;
 	int golpeMs;
 	int reloj;
-	int proximoCono;
+	int disparoEn;
+	float anguloEscopeta;
 	bool caminando;
 
 	void elegirFila() override
@@ -36,7 +37,8 @@ public:
 		retroceso = 0;
 		golpeMs = 9999;
 		reloj = 0;
-		proximoCono = 700;
+		disparoEn = 0;
+		anguloEscopeta = 0;
 		caminando = false;
 		altoCelda = 256;
 		lineaPie = 235;
@@ -53,6 +55,8 @@ public:
 	void setProximo(int valor) { proximoDisparo = valor; }
 	void setCaminando(bool valor) { caminando = valor; }
 	bool enRetroceso() { return retroceso > 0; }
+	int tiempoRetroceso() const { return retroceso; }
+	int filaEscopeta() { return filaRumbo(); }
 
 	void mirar(Direccion rumbo)
 	{
@@ -72,35 +76,39 @@ public:
 		else mirada = dy < 0 ? Arriba : Abajo;
 	}
 
-	bool quererDisparar(int ahora)
+	bool apuntando() const { return disparoEn > 0; }
+
+	void prepararEscopeta(int ahora, int objetivoX, int objetivoY)
 	{
-		if (vidas <= 0) return false;
-		if (ahora < proximoDisparo) return false;
-		proximoDisparo = ahora + 3100;
+		if (vidas <= 0 || apuntando() || enGolpe() || enRetroceso() || ahora < proximoDisparo) return;
+		mirarA(objetivoX, objetivoY);
+		anguloEscopeta = atan2f((float)(objetivoY - getPieY()), (float)(objetivoX - getPieX()));
+		disparoEn = ahora + 510;
+	}
+
+	bool soltarEscopeta(int ahora, float& angulo)
+	{
+		if (vidas <= 0 || !apuntando() || ahora < disparoEn) return false;
+		disparoEn = 0;
+		proximoDisparo = ahora + 2050;
 		retroceso = 260;
+		angulo = anguloEscopeta;
 		return true;
 	}
 
-	//HAMP Explica: entre las rafagas, Jones suelta un tiro hacia Boxer.
-	bool quererApuntar(int ahora)
-	{
-		if (vidas <= 0) return false;
-		if (ahora < proximoCono) return false;
-		proximoCono = ahora + 2200;
-		return true;
-	}
 
 	void recibirDano()
 	{
 		if (vidas <= 0) return;
 		vidas--;
 		golpeMs = 0;
+		disparoEn = 0;
 	}
 
 	void prepararCuadro()
 	{
 		int fila = filaRumbo();
-		if (enGolpe() || retroceso > 0) fila += 4;
+		if (apuntando() || enGolpe() || retroceso > 0) fila += 4;
 		int col = 0;
 		if (enGolpe()) col = golpeMs / 64;
 		else if (retroceso > 0) col = (260 - retroceso) / 36;

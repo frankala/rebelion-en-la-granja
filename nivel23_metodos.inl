@@ -1,8 +1,32 @@
+	int tramoSigiloIntegrado()
+	{
+		if (escenaId == "n3_sigilo_integrado") return 0;
+		if (escenaId == "n3_guardias_integrado") return 1;
+		if (escenaId == "n3_duelo_integrado") return 2;
+		if (escenaId == "n3_integrado_terminado") return 3;
+		return -1;
+	}
+
+	void guardarTramoSigilo(int tramo)
+	{
+		const char* escenas[] = {"n3_sigilo_integrado", "n3_guardias_integrado",
+			"n3_duelo_integrado", "n3_integrado_terminado"};
+		if (tramo < 0 || tramo > 3) return;
+		escenaId = escenas[tramo];
+		fase = 2;
+		protagonistaBola = true;
+		vioMuerteBoxer = tramo >= 2;
+		n2completo = true;
+		n3completo = tramo == 3;
+		if (n3completo) eleccionFinal = 2;
+		guardarV2();
+	}
+
 	bool esMapaNuevo()
 	{
 		return escenaId == "n2_camino_alba" || escenaId == "n2_cabana_piso1" || escenaId == "n2_cabana_piso2"
 			|| escenaId == "n2_granja_animal" || escenaId == "n3_pueblo_exilio" || escenaId == "n3_perimetro_sigilo"
-			|| enCorredorFinal() || enGranjaLibre();
+			|| tramoSigiloIntegrado() >= 0 || enCorredorFinal() || enGranjaLibre();
 	}
 
 	int indiceCine(const string& id)
@@ -64,7 +88,7 @@
 	{
 		nAct = 0;
 		for (int i = 0; i < 16; i++) { act[i].activo = false; act[i].anim.soltar(); }
-		for (int i = 0; i < 6; i++) { tiro[i].vivo = false; tiro[i].anim.soltar(); }
+		for (int i = 0; i < capacidadTiros; i++) { tiro[i].vivo = false; tiro[i].anim.soltar(); }
 		accionBoxer.soltar();
 		balaViva = 0;
 	}
@@ -118,6 +142,7 @@
 	{
 		ActorN& a = act[i];
 		a.modo = modo;
+		if (a.clase == 3 && modo == 2 && cerdo != NULL) a.mira = cerdo->getPieX() < a.x ? -1 : 1;
 		a.reloj = modo == 1 ? 28 : 0;
 		if (a.clase == 9) return;
 		if (a.clase >= 12 && a.clase <= 16)
@@ -197,7 +222,7 @@
 
 	int huecoTiro()
 	{
-		for (int i = 0; i < 6; i++) if (!tiro[i].vivo) return i;
+		for (int i = 0; i < capacidadTiros; i++) if (!tiro[i].vivo) return i;
 		return -1;
 	}
 
@@ -212,6 +237,7 @@
 		tiro[i].dy = dy;
 		tiro[i].dueno = dueno;
 		tiro[i].vivo = true;
+		if (tipo == 5) { tiro[i].anim.soltar(); return true; }
 		string id = string("efectos/") + hoja;
 		tiro[i].anim.empezar(cargarAccion(string("sprites/acciones_64/efectos/") + hoja + "_8x8_64.png"), fichaAccion(id), false, true);
 		tiro[i].vivo = tiro[i].anim.enCurso();
@@ -259,12 +285,12 @@
 		aviso = "La herradura sale del casco. Quedan " + to_string(herraduras) + ".";
 	}
 
-	void danarJugador()
+	void danarJugador(CausaCaida causa)
 	{
-		if (invulJugador > 0 || finNivel || esperaCine) return;
+		if (invulJugador > 0 || finNivel || esperaCine || getDerrota()) return;
 		vidaJugador--;
 		invulJugador = 36;
-		if (vidaJugador <= 0) vidaJugador = -1;
+		if (vidaJugador <= 0) causaCaida = causa;
 		else aviso = "Te alcanzo. Usa la cubierta.";
 	}
 
@@ -402,7 +428,6 @@
 
 	void entrarMapa(const string& id)
 	{
-		entradaCaminoPendiente = false;
 		teclaEmbestidaFinal(false);
 		if (cerdo != NULL)
 		{
@@ -534,6 +559,7 @@
 		{
 			if (pisoJones <= 1)
 			{
+				if (!pildoraHallada) return;
 				cineVisto[2] = false;
 				pedirCine("n2_jones", "jones_piso2");
 				aviso = "P salta al piso de Jones.";
@@ -622,7 +648,7 @@
 	void pedirRecuerdo()
 	{
 		if (cineVisto[indiceCine("n3_molino")])
-			pedirCine("n3_recuerdo", "n3_perimetro_sigilo");
+			pedirCine("n3_recuerdo", "n3_sigilo_integrado");
 		else
 			pedirCine("n3_molino", "");
 	}
@@ -766,12 +792,23 @@
 
 	void moverTiros()
 	{
-		for (int i = 0; i < 6; i++)
+		for (int i = 0; i < capacidadTiros; i++)
 		{
 			if (!tiro[i].vivo) continue;
 			if (tiro[i].tipo == 3)
 			{
 				if (tiro[i].anim.terminadaYa()) tiro[i].vivo = false;
+				continue;
+			}
+			if (tiro[i].tipo == 5)
+			{
+				for (int n = 1; n <= 4; ++n)
+				{
+					int x = tiro[i].x + tiro[i].dx*n/4, y = tiro[i].y + tiro[i].dy*n/4;
+					if (puntoSolido(x,y+36)) { tiro[i].vivo = false; break; }
+					if (cuerpoJugador(x,y)) { danarJugador(CausaCaida::Jones); tiro[i].vivo = false; break; }
+				}
+				tiro[i].x += tiro[i].dx;tiro[i].y += tiro[i].dy;
 				continue;
 			}
 			tiro[i].x += tiro[i].dx;
@@ -780,7 +817,7 @@
 			bool impacto = false;
 			if (tiro[i].dueno == 1 && cuerpoJugador(tiro[i].x, tiro[i].y))
 			{
-				danarJugador();
+				danarJugador(tiro[i].tipo == 2 ? CausaCaida::Botella : CausaCaida::Napoleon);
 				impacto = true;
 			}
 			if (tiro[i].dueno == 0)
@@ -841,28 +878,6 @@
 				if (dx * dx + dy * dy <= 115 * 115)
 					pedirCine("n3_mensaje", "");
 			}
-			return;
-		}
-		if (entradaCaminoPendiente)
-		{
-			if (!RebelionGranja::Sonido::vozActiva())
-			{
-				entradaCaminoPendiente = false;
-				pedirCine("n2_02", "jones_piso1");
-			}
-			return;
-		}
-		if (vidaJugador < 0)
-		{
-			int jefe = vidaJefe;
-			int fj = faseJefe;
-			string escena = escenaId;
-			aviso = "Caiste. Vuelves al ultimo refugio de esta escena.";
-			entrarMapa(escena);
-			vidaJefe = jefe;
-			faseJefe = fj;
-			vidaJugador = protagonistaBola ? 3 : 5;
-			if (cerdo != NULL) cerdo->ponerPies(ckX, ckY);
 			return;
 		}
 		if (pulsoE > 0) pulsoE--;
@@ -992,6 +1007,19 @@
 					crearTiro(2, act[i].x + dir * 20, act[i].y - 40, dir * 8, -8, 1, "botella_cerveza_giro", true);
 					fxPendiente = "fx_madera.wav";
 				}
+				else if (act[i].clase == 3)
+				{
+					ActorN& j = act[i];
+					float centro = atan2f((float)(cerdo->getPieY()-j.y), (float)(cerdo->getPieX()-j.x));
+					if (cosf(centro) * dir < 0) centro = dir < 0 ? 3.14159265f : 0.0f;
+					for (int k = 0; k < 5; ++k)
+					{
+						float a = anguloPerdigon(centro, k);
+						crearTiro(5,j.x+dir*20,j.y-36,(int)roundf(cosf(a)*17),(int)roundf(sinf(a)*17),1,NULL,false);
+					}
+					fxPendiente = "fx_disparo.wav";
+				}
+
 				else
 				{
 					crearTiro(4, act[i].x + dir * 24, act[i].y - 36, dir * 18, 0, 1, "perdigones", true);
@@ -1006,7 +1034,7 @@
 		if (!esMapaNuevo()) return;
 		for (int i = 0; i < nAct; i++)
 			if (act[i].activo) act[i].anim.avanzar(milis);
-		for (int i = 0; i < 6; i++) if (tiro[i].vivo) tiro[i].anim.avanzar(milis);
+		for (int i = 0; i < capacidadTiros; i++) if (tiro[i].vivo) tiro[i].anim.avanzar(milis);
 	}
 
 	void atacarPrincipal()
@@ -1067,7 +1095,6 @@
 		if (enGranjaLibre()) return;
 		if (escenaId == "n2_camino_alba")
 		{
-			if (entradaCaminoPendiente) return;
 			if (pieEn(535, 495, 115, 95))
 			{
 				vioHuellas = true;
@@ -1093,8 +1120,7 @@
 					return;
 				}
 				aviso = "Boxer abre la puerta y se prepara para entrar.";
-				RebelionGranja::Sonido::vozSobreNivel(L"n2_puerta.wav");
-				entradaCaminoPendiente = true;
+				pedirCine("n2_02", "jones_piso1");
 				return;
 			}
 		}
@@ -1198,8 +1224,11 @@
 				delete vista;
 			}
 		}
-		for (int i = 0; i < 6; i++)
-			if (tiro[i].vivo) tiro[i].anim.dibujar(g, tiro[i].x, tiro[i].y, 96, 96);
+		for (int i = 0; i < capacidadTiros; i++)
+			if (tiro[i].vivo) {
+				if (tiro[i].tipo == 5) g->FillEllipse(Brushes::Wheat, tiro[i].x-3, tiro[i].y-1, 6, 3);
+				else tiro[i].anim.dibujar(g, tiro[i].x, tiro[i].y, 96, 96);
+			}
 		Font^ marca = gcnew Font(L"Georgia", 13, FontStyle::Bold);
 		SolidBrush^ oroB = gcnew SolidBrush(Color::FromArgb(240, 232, 190, 96));
 		if (escenaId == "n2_camino_alba")
@@ -1335,30 +1364,16 @@
 		int vidaSalva = vida;
 		int jefeSalva = jefe;
 		int faseSalva = fj;
-		// La arena y el epilogo anteriores se reubican en el tramo final vigente.
-		if (escena == "n3_arena_final" || escena == "n3_corredor")
-		{
-			bool victoriaPendiente = escena == "n3_corredor" && jefe == 0;
-			tieneCarga = escena == "n3_corredor" && f10 != 0;
-			cineVisto[indiceCine("n3_festejo")] = false;
-			cineVisto[indiceCine("n3_mensaje")] = false;
-			entrarMapa("n3_corredor");
-			if (victoriaPendiente)
-			{
-				vidaJefe = 0;
-				guardarV2();
-				pedirCine("n3_festejo", "n3_granja_libre");
-			}
-			return;
-		}
+		// Los puntos de guardado antiguos siguen el recorrido integrado.
+		if (escena == "n2_cabana_piso1") { empezarNivel2(); return; }
+		if (escena == "n3_sigilo_integrado" || escena == "n3_perimetro_sigilo") { guardarTramoSigilo(0); return; }
+		if (escena == "n3_guardias_integrado") { guardarTramoSigilo(1); return; }
+		if (escena == "n3_duelo_integrado" || escena == "n3_arena_final" || escena == "n3_corredor")
+		{ guardarTramoSigilo(2); return; }
+		if (escena == "n3_integrado_terminado") { guardarTramoSigilo(3); return; }
 		if (escena == "final_granja" || escena == "n3_granja_libre")
 		{
-			bool mensajeEnviado = escena == "n3_granja_libre" && cineVisto[indiceCine("n3_mensaje")];
-			eleccionFinal = mensajeEnviado ? 2 : 0;
-			cineVisto[indiceCine("n3_mensaje")] = mensajeEnviado;
-			entrarMapa("n3_granja_libre");
-			finNivel = mensajeEnviado;
-			if (finNivel) aviso = "El cuervo lleva el mensaje de Granja Animal.";
+			guardarTramoSigilo(f14 || cineVisto[indiceCine("n3_mensaje")] ? 3 : 2);
 			return;
 		}
 		entrarMapa(escena);
@@ -1378,6 +1393,34 @@
 	}
 
 	string consumirCortePublico() { return consumirCorte(); }
+	void reintentarTrasDerrota()
+	{
+		if (!getDerrota()) return;
+		if (enJones) { reiniciarNivel2(); return; }
+		causaCaida = CausaCaida::Ninguna;
+		if (esMapaNuevo())
+		{
+			bool corredor = enCorredorFinal();
+			int jefe = vidaJefe, faseAntes = faseJefe;
+			string escena = escenaId;
+			entrarMapa(escena);
+			if (!corredor)
+			{
+				vidaJefe = jefe;
+				faseJefe = faseAntes;
+				if (cerdo != NULL) cerdo->ponerPies(ckX, ckY);
+			}
+			vidaJugador = protagonistaBola ? 3 : 5;
+		}
+		else
+		{
+			salud = 5;
+			invulnerable = 0;
+			if (cerdo != NULL) cerdo->ponerPies(checkpointX, checkpointY);
+		}
+		if (!protagonistaBola && fase < 3) herraduras = 4;
+		cortarCamara = true;
+	}
 	bool preguntaAbierta() { return finNivel && eleccionFinal == 0; }
 	bool yaEligio() { return eleccionFinal != 0; }
 	void elegirFinal(int opcion)

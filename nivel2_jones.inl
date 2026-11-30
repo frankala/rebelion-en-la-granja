@@ -79,7 +79,7 @@
 		}
 	}
 
-	void entrarPiso(int piso, int vidas)
+	void entrarPiso(int piso, int vidas, bool reponerHerraduras = false)
 	{
 		string id = piso == 2 ? "jones_piso2" : "jones_piso1";
 		Escena* e = buscarEscena(id);
@@ -92,6 +92,7 @@
 		borrarEnemigos();
 		relojCombate = 0;
 		derrota = false;
+		causaCaida = CausaCaida::Ninguna;
 		victoria = false;
 		anchoMundo = 5760;
 		altoMundo = 2880;
@@ -136,21 +137,62 @@
 			orden++;
 		}
 
-		int herradurasAntes = 4;
+		int herradurasAntes = RebelionGranja::ParametrosJuego::Valor(RebelionGranja::AjusteJuego::Herraduras);
 		if (boxer != NULL)
 		{
-			herradurasAntes = boxer->getHerraduras();
+			if (!reponerHerraduras) herradurasAntes = boxer->getHerraduras();
 			delete boxer;
 		}
 		Direccion miraBoxer = piso == 2 ? Izquierda : Derecha;
 		boxer = new Boxer(e->spawnX, e->spawnY, miraBoxer, vidas);
 		boxer->setHerraduras(herradurasAntes);
-		aviso = piso == 2 ? "Dormitorio de Jones. Espacio lanza. Q golpea." : "Taberna de Jones. Espacio lanza. Q golpea.";
+		if (piso == 1) colocarPildoraJones();
+		aviso = piso == 2 ? "Dormitorio de Jones. Espacio lanza. Q golpea." : "Encuentra la pildora de la taberna antes de subir.";
 	}
 
 	bool huellaBloqueada(int px, int py)
 	{
 		return bloqueado(System::Drawing::Rectangle(px - 100, py - 36, 200, 72), false);
+	}
+
+	void colocarPildoraJones()
+	{
+		static const int posibles[][2] = {
+			{915, 1530}, {1050, 2380}, {1935, 1460}, {2820, 1890},
+			{3450, 1215}, {3500, 2540}, {4500, 1315}, {4720, 2350}
+		};
+		vector<pair<int, int>> libres;
+		for (const auto& lugar : posibles)
+			if (!huellaBloqueada(lugar[0], lugar[1])) libres.emplace_back(lugar[0], lugar[1]);
+
+		if (libres.empty())
+		{
+			pildoraJonesX = boxer->getPieX();
+			pildoraJonesY = boxer->getPieY();
+		}
+		else
+		{
+			size_t indice = rand() % libres.size();
+			if (libres.size() > 1 && libres[indice].first == pildoraJonesX && libres[indice].second == pildoraJonesY)
+				indice = (indice + 1) % libres.size();
+			pildoraJonesX = libres[indice].first;
+			pildoraJonesY = libres[indice].second;
+		}
+		pildoraHallada = false;
+	}
+
+	bool puedeRecogerPildoraJones()
+	{
+		return pisoJones == 1 && !pildoraHallada && !derrota && pildoraJonesX > 0
+			&& cercaDeBoxer((float)pildoraJonesX, (float)pildoraJonesY, 144.0f);
+	}
+
+	void recogerPildoraJones()
+	{
+		if (!puedeRecogerPildoraJones()) return;
+		pildoraHallada = true;
+		aviso = "Boxer guarda la pildora. Ya puede subir cuando venza a los patrulleros.";
+		fxPendiente = "fx_llave.wav";
 	}
 
 	void moverBoxer(Direccion tecla)
@@ -211,7 +253,7 @@
 		if (largo < 0.01f) return;
 		vx /= largo;
 		vy /= largo;
-		float rapidez = 1.44f;
+		float rapidez = 1.85f;
 		if (tipo == Proyectil::Tipo::Herradura) rapidez = 2.2f;
 		if (tipo == Proyectil::Tipo::Botella) rapidez = 1.15f;
 		Proyectil* p = new Proyectil(x, y, vx * rapidez, vy * rapidez, tipo);
@@ -252,25 +294,7 @@
 		sumarEfecto((float)boxer->getPieX() + vx * 328.0f, (float)boxer->getPieY() + vy * 116.0f - 176.0f, 0);
 	}
 
-	void rumboHacia(int x0, int y0, int x1, int y1, float& vx, float& vy)
-	{
-		float dirs[8][2] = {
-			{ 1, 0 }, { 0.7071f, 0.7071f }, { 0, 1 }, { -0.7071f, 0.7071f },
-			{ -1, 0 }, { -0.7071f, -0.7071f }, { 0, -1 }, { 0.7071f, -0.7071f }
-		};
-		float dx = (float)(x1 - x0);
-		float dy = (float)(y1 - y0);
-		if (dx == 0 && dy == 0)
-		{
-			vx = 1;
-			vy = 0;
-			return;
-		}
-		int sector = (int)floorf(atan2f(dy, dx) / (3.14159265f / 4.0f) + 0.5f);
-		sector = (sector % 8 + 8) % 8;
-		vx = dirs[sector][0];
-		vy = dirs[sector][1];
-	}
+	static float anguloPerdigon(float centro, int i) { return centro + (i - 2) * 0.14f; }
 
 	void atacarEnemigos()
 	{
@@ -282,23 +306,18 @@
 			crearProyectil((float)humanos[i]->getPieX() + vx * 188.0f, (float)humanos[i]->getPieY() + vy * 96.0f, vx, vy, Proyectil::Tipo::Botella);
 		}
 		if (granjero == NULL || !granjero->estaVivo() || boxer == NULL) return;
-		granjero->mirarA(boxer->getPieX(), boxer->getPieY());
-		if (granjero->quererApuntar(relojCombate))
+		granjero->prepararEscopeta(relojCombate, boxer->getPieX(), boxer->getPieY());
+		float centro;
+		if (!granjero->soltarEscopeta(relojCombate, centro)) return;
+		float x = (float)granjero->getPieX(), y = (float)granjero->getPieY();
+		for (int i = 0; i < 5; ++i)
 		{
-			float vx, vy;
-			rumboHacia(granjero->getPieX(), granjero->getPieY(), boxer->getPieX(), boxer->getPieY(), vx, vy);
-			crearProyectil((float)granjero->getPieX() + vx * 188.0f, (float)granjero->getPieY() + vy * 96.0f, vx, vy, Proyectil::Tipo::Bala);
-			sumarEfecto((float)granjero->getPieX(), (float)granjero->getPieY() - 260.0f, 1);
+			float a = anguloPerdigon(centro, i);
+			crearProyectil(x, y, cosf(a), sinf(a), Proyectil::Tipo::Bala);
 		}
-		if (!granjero->quererDisparar(relojCombate)) return;
-		float dirs[8][2] = {
-			{ 1, 0 }, { 0.7071f, 0.7071f }, { 0, 1 }, { -0.7071f, 0.7071f },
-			{ -1, 0 }, { -0.7071f, -0.7071f }, { 0, -1 }, { 0.7071f, -0.7071f }
-		};
-		for (int i = 0; i < 8; i++)
-			crearProyectil((float)granjero->getPieX() + dirs[i][0] * 188.0f, (float)granjero->getPieY() + dirs[i][1] * 96.0f, dirs[i][0], dirs[i][1], Proyectil::Tipo::Bala);
-		sumarEfecto((float)granjero->getPieX(), (float)granjero->getPieY() - 260.0f, 1);
+		fxPendiente = "fx_disparo.wav";
 	}
+
 
 	void dejarHerradura(Proyectil* p)
 	{
@@ -340,6 +359,34 @@
 			float xAntesPaso = p->x;
 			float yAntesPaso = p->y;
 			p->avanzar(30);
+			if (p->tipo == Proyectil::Tipo::Bala)
+			{
+				float dx = p->x - xAntesPaso, dy = p->y - yAntesPaso;
+				int tramos = System::Math::Max(1, (int)ceilf(sqrtf(dx * dx + dy * dy) / 11.0f));
+				for (int n = 1; n <= tramos; ++n)
+				{
+					float t = (float)n / tramos, x = xAntesPaso + dx * t, y = yAntesPaso + dy * t;
+					if (bloqueado(System::Drawing::Rectangle((int)x - 2, (int)y - 2, 4, 4), false))
+					{
+						p->activa = false;
+						break;
+					}
+					if (boxer != NULL && fabsf(boxer->getPieX()-x)<151 && fabsf(boxer->getPieY()-y)<88)
+					{
+						if (!boxer->esInvulnerable())
+						{
+							boxer->recibirDano();
+							if (boxer->getVidas() <= 0) causaCaida = CausaCaida::Jones;
+							sumarEfecto((float)boxer->getPieX(), (float)boxer->getPieY()-176.0f, 0);
+						}
+						p->activa = false;
+						break;
+					}
+				}
+				if (p->edad >= 1080)p->activa = false;
+				continue;
+			}
+
 			if (p->esHerradura())
 			{
 				float pasoX = p->x - xAntesPaso;
@@ -413,6 +460,7 @@
 				if (dx < 184.0f && dy < 116.0f)
 				{
 					boxer->recibirDano();
+					if (boxer->getVidas() <= 0 && causaCaida == CausaCaida::Ninguna) causaCaida = CausaCaida::Botella;
 					sumarEfecto((float)boxer->getPieX(), (float)boxer->getPieY() - 176.0f, 0);
 					p->activa = false;
 				}
@@ -449,42 +497,6 @@
 		int px = boxer->getPieX();
 		int py = boxer->getPieY();
 		return px >= accesoX && px < accesoX + accesoAncho && py >= accesoY && py < accesoY + accesoAlto;
-	}
-
-	void moverJones()
-	{
-		if (granjero == NULL || !granjero->estaVivo() || boxer == NULL) return;
-		if (granjero->enGolpe() || granjero->enRetroceso())
-		{
-			granjero->setCaminando(false);
-			return;
-		}
-		int px = granjero->getPieX();
-		int py = granjero->getPieY();
-		int mx = boxer->getPieX();
-		int my = boxer->getPieY();
-		int dx = 0;
-		int dy = 0;
-		if (mx - px > 90) dx = 1;
-		else if (px - mx > 90) dx = -1;
-		if (my - py > 60) dy = 1;
-		else if (py - my > 60) dy = -1;
-		if (dx == 0 && dy == 0)
-		{
-			granjero->setCaminando(false);
-			granjero->mirarA(mx, my);
-			return;
-		}
-		int avance = (dx != 0 && dy != 0) ? 12 : 16;
-		int nx = px;
-		int ny = py;
-		bool camino = false;
-		if (deslizar(nx, ny, dx, 0, avance)) camino = true;
-		if (deslizar(nx, ny, 0, dy, avance)) camino = true;
-		if (camino) granjero->ponerPies(nx, ny);
-		if (dx != 0) granjero->mirar(dx > 0 ? Derecha : Izquierda);
-		else if (dy != 0) granjero->mirar(dy > 0 ? Abajo : Arriba);
-		granjero->setCaminando(camino);
 	}
 
 	void moverPatrullero(Humano* humano)
@@ -524,14 +536,12 @@
 		for (int i = 0; i < (int)humanos.size(); i++)
 			moverPatrullero(humanos[i]);
 		if (granjero != NULL) granjero->mover(Ninguno, 2880, 720);
-		moverJones();
 		atacarEnemigos();
 		moverProyectiles();
 
 		if (boxer->getVidas() <= 0)
 		{
 			derrota = true;
-			aviso = "Boxer cayo. Pulsa R para volver a la taberna.";
 			return;
 		}
 		if (enemigosVivos() == 0)
@@ -544,7 +554,7 @@
 				aviso = "Boxer tomo la casa de Jones. Pulsa E para seguir.";
 				return;
 			}
-			if (enAcceso()) pedirCine("n2_jones", "jones_piso2");
+			if (pildoraHallada && enAcceso()) pedirCine("n2_jones", "jones_piso2");
 		}
 	}
 
@@ -601,8 +611,7 @@
 		float altura = 164.0f * s;
 		g->TranslateTransform(p->verX, p->verY - altura);
 		g->RotateTransform(atan2f(p->vy, p->vx) * 180.0f / 3.14159265f);
-		Bitmap^ img = cargarPng("proyectil.png");
-		if (img != nullptr) g->DrawImage(img, System::Drawing::RectangleF(-96 * s, -44 * s, 192 * s, 88 * s));
+		g->FillEllipse(Brushes::Wheat, -12.0f * s, -3.0f * s, 24.0f * s, 6.0f * s);
 		g->Restore(estado);
 	}
 
@@ -678,9 +687,64 @@
 		cubrir(g, patas, (int)pieY);
 	}
 
+	void dibujarJonesArmado(Graphics^ g)
+	{
+		const char* nombre = "jones_escopeta_1x4.png";
+		int fila = granjero->filaEscopeta();
+		float x = (float)granjero->getPieX(), y = granjero->getPieVisualY();
+		float s = 760.0f * tallaEn((int)y) / 256.0f;
+		Bitmap^ celda = celdaDe(nombre, cargarPng(nombre), fila, 0, 4, 1);
+		if (celda == nullptr) return;
+		auto estado = g->Save();
+		g->TranslateTransform(x, y);
+		g->ScaleTransform(s, s);
+		int retroceso = granjero->tiempoRetroceso();
+		float inclinacion = 8.0f * retroceso / 260.0f;
+		if (granjero->enGolpe()) inclinacion += 7.0f;
+		g->RotateTransform(fila == 2 ? inclinacion : -inclinacion);
+		g->DrawImage(celda, RectangleF(-160.0f, -235.0f, 320.0f, 256.0f));
+		if (retroceso >= 155)
+		{
+			const float bocaX[] = {41, 73, -118, 125};
+			const float bocaY[] = {-131, -184, -163, -164};
+			float boca = bocaX[fila], alto = bocaY[fila];
+			float destello = (retroceso - 155.0f) / 105.0f;
+			float punta = fila == 2 ? -1.0f : 1.0f;
+			auto llama = gcnew cli::array<PointF>{
+				PointF(boca - 8, alto), PointF(boca, alto - 11),
+				PointF(boca + 19 * punta, alto - 8), PointF(boca + (28 + 20 * destello) * punta, alto),
+				PointF(boca + 14 * punta, alto + 7), PointF(boca, alto + 13)};
+			SolidBrush^ fuego = gcnew SolidBrush(Color::FromArgb(100 + (int)(155 * destello), 255, 163, 64));
+			g->FillPolygon(fuego, llama);
+			g->FillEllipse(Brushes::LemonChiffon, boca - 7, alto - 5, 17.0f, 10.0f);
+			delete fuego;
+		}
+		g->Restore(estado);
+		cubrir(g, System::Drawing::Rectangle((int)x - 130, (int)y - 125, 260, 165), (int)y);
+	}
+
+	void dibujarPildoraJones(Graphics^ g)
+	{
+		float x = (float)pildoraJonesX, y = (float)pildoraJonesY;
+		auto estado = g->Save();
+		g->SmoothingMode = SmoothingMode::AntiAlias;
+		SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(142, 19, 10, 8));
+		g->FillEllipse(sombra, x - 54, y - 9, 108.0f, 30.0f);
+		delete sombra;
+		g->TranslateTransform(x, y);
+		g->RotateTransform(-23);
+		g->FillEllipse(Brushes::SaddleBrown, -44.0f, -18.0f, 36.0f, 36.0f);
+		g->FillEllipse(Brushes::Wheat, 7.0f, -18.0f, 36.0f, 36.0f);
+		g->FillRectangle(Brushes::SaddleBrown, -26.0f, -18.0f, 27.0f, 36.0f);
+		g->FillRectangle(Brushes::Wheat, 0.0f, -18.0f, 26.0f, 36.0f);
+		g->DrawLine(Pens::LightGoldenrodYellow, 4.0f, -11.0f, 26.0f, -11.0f);
+		g->Restore(estado);
+	}
+
 	void dibujarCombate(Graphics^ g)
 	{
 		if (boxer == NULL) return;
+		if (pisoJones == 1 && !pildoraHallada && pildoraJonesX > 0) dibujarPildoraJones(g);
 		vector<Capa> capas;
 		Capa jugador;
 		jugador.profundidad = (int)boxer->getPieVisualY();
@@ -709,6 +773,13 @@
 		{
 			if (capas[i].tipo == 1)
 			{
+				if (derrota)
+				{
+					float x = (float)boxer->getPieX(), y = (float)boxer->getPieY();
+					RebelionGranja::dibujarCaida(g, cargarPng("caida_boxer.png"), x, y, 880.0f * tallaEn((int)y), false);
+					cubrir(g, System::Drawing::Rectangle((int)x - 135, (int)y - 60, 270, 84), (int)y);
+					continue;
+				}
 				boxer->prepararCuadro(relojCombate);
 				if (!boxer->parpadea(relojCombate))
 				{
@@ -727,8 +798,13 @@
 			}
 			else
 			{
-				granjero->prepararCuadro();
-				dibujarConTalla(g, granjero, "granjero_jones_8x8.png", cargarPng("granjero_jones_8x8.png"));
+				if (granjero->estaVivo())
+					dibujarJonesArmado(g);
+				else
+				{
+					granjero->prepararCuadro();
+					dibujarConTalla(g, granjero, "granjero_jones_8x8.png", cargarPng("granjero_jones_8x8.png"));
+				}
 			}
 		}
 		for (int i = 0; i < (int)proyectiles.size(); i++)
@@ -743,7 +819,7 @@
 		if (debug)
 		{
 			g->DrawRectangle(Pens::Lime, boxer->getPieX() - 100, boxer->getPieY() - 36, 200, 72);
-			if (pisoJones == 1 && enemigosVivos() == 0)
+			if (pisoJones == 1 && enemigosVivos() == 0 && pildoraHallada)
 				g->DrawRectangle(Pens::Yellow, accesoX, accesoY, accesoAncho, accesoAlto);
 		}
 	}
@@ -759,7 +835,7 @@
 		SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(247, 224, 195));
 		g->FillRectangle(caja, 24, 18, 260, 52);
 		g->DrawString(L"Boxer", fuenteHudJones, crema, 36.0f, 30.0f);
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < RebelionGranja::ParametrosJuego::Valor(RebelionGranja::AjusteJuego::VidasBoxer); i++)
 		{
 			Bitmap^ corazon = i < boxer->getVidas() ? llena : vacia;
 			if (corazon != nullptr) g->DrawImage(corazon, System::Drawing::Rectangle(128 + i * 42, 26, 34, 34));
@@ -776,19 +852,29 @@
 				if (corazon != nullptr) g->DrawImage(corazon, System::Drawing::Rectangle(ancho - 150 + i * 42, 26, 34, 34));
 			}
 		}
-		string linea = pisoJones == 1 ? "Taberna" : "Dormitorio";
-		if (derrota) linea = "Boxer cayo. Pulsa R para volver a la taberna.";
-		else if (victoria) linea = "Boxer tomo la casa de Jones. Pulsa E para seguir.";
-		else if (pisoJones == 1 && enemigosVivos() == 0) linea = "El paso de la derecha esta abierto.";
-		else linea += ". Enemigos: " + to_string(enemigosVivos()) + ". Herraduras: " + to_string(boxer->getHerraduras()) + "/4. Espacio lanza.";
+		int rivales = enemigosVivos();
+		System::String^ linea;
+		if (victoria) linea = L"Boxer tomó la casa de Jones. Pulsa E para seguir.";
+		else if (puedeRecogerPildoraJones()) linea = L"E · Recoger la píldora del suelo";
+		else if (pisoJones == 1 && !pildoraHallada && (rivales == 0 || enAcceso()))
+			linea = L"Falta la píldora. Búscala en la taberna antes de subir.";
+		else if (pisoJones == 1 && rivales == 0)
+			linea = L"Píldora guardada. Sube por el paso de la derecha.";
+		else
+		{
+			linea = pisoJones == 1 ? (pildoraHallada ? L"Taberna · Píldora 1/1" : L"Taberna · Busca la píldora") : L"Dormitorio";
+			linea += L"   ·   Enemigos " + rivales.ToString() + L"   ·   Herraduras " + boxer->getHerraduras().ToString() + L"/"
+				+ RebelionGranja::ParametrosJuego::Valor(RebelionGranja::AjusteJuego::Herraduras).ToString() + L"   ·   Espacio lanza";
+		}
 		g->FillRectangle(caja, 24, alto - 58, ancho - 48, 40);
-		g->DrawString(gcnew System::String(linea.c_str()), fuenteHudJones, crema, 36.0f, (float)(alto - 50));
+		g->DrawString(linea, fuenteHudJones, crema, 36.0f, (float)(alto - 50));
 		delete caja;
 		delete crema;
 	}
 
 	bool enCasaJones() { return enJones; }
-	bool getDerrota() { return derrota; }
+	bool getDerrota() { return derrota || causaCaida != CausaCaida::Ninguna; }
+	CausaCaida getCausaCaida() { return causaCaida; }
 	bool getVictoria() { return victoria; }
 
 	void lanzar()
@@ -806,6 +892,7 @@
 
 	void entrarTrasCorte(const string& luego)
 	{
+		if (luego == "n3_sigilo_integrado") { guardarTramoSigilo(0); return; }
 		if (luego == "jones_piso1")
 		{
 			empezarNivel2();
@@ -813,6 +900,7 @@
 		}
 		if (luego == "jones_piso2")
 		{
+			if (enJones && pisoJones == 1 && !pildoraHallada) return;
 			int vidas = boxer != NULL ? boxer->getVidas() : 3;
 			entrarPiso(2, vidas);
 			enJones = boxer != NULL;
@@ -830,7 +918,7 @@
 			return;
 		}
 		cargarAcceso();
-		entrarPiso(1, 3);
+		entrarPiso(1, RebelionGranja::ParametrosJuego::Valor(RebelionGranja::AjusteJuego::VidasBoxer));
 		if (boxer == NULL) return;
 		enJones = true;
 		fase = 2;
@@ -843,7 +931,7 @@
 	void reiniciarNivel2()
 	{
 		if (!enJones) return;
-		entrarPiso(1, 3);
+		entrarPiso(1, RebelionGranja::ParametrosJuego::Valor(RebelionGranja::AjusteJuego::VidasBoxer), true);
 		enJones = boxer != NULL;
 	}
 
@@ -865,7 +953,6 @@
 		fondoCocidoId = "";
 		n2completo = true;
 		jonesVencido = true;
-		pildoraHallada = true;
 		granjaPedida = true;
 		fase = 2;
 		pedirCine("n2_03", "n2_granja_animal");

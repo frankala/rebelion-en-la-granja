@@ -24,6 +24,7 @@
 		pisoJones = 1;
 		relojCombate = 0;
 		derrota = false;
+		causaCaida = CausaCaida::Ninguna;
 		victoria = false;
 		boxer = NULL;
 		granjero = NULL;
@@ -69,7 +70,7 @@
 		escenaTrasCorte = "";
 		for (int i = 0; i < 12; i++) cineVisto[i] = false;
 		for (int i = 0; i < 16; i++) act[i].activo = false;
-		for (int i = 0; i < 6; i++) tiro[i].vivo = false;
+		for (int i = 0; i < capacidadTiros; i++) tiro[i].vivo = false;
 		mapaDirecto = nullptr;
 		accionBoxer.soltar();
 		efectoTiro.soltar();
@@ -86,20 +87,18 @@
 		golpesDuelo = 0;
 		finNivel = false;
 		esperaPlan = 0;
-		iaUsos = 0;
 		anclasListas = false;
-		iaCacheClave = "";
-		iaCacheTipo = "";
 		for (int i = 0; i < 4; i++)
 		{
 			enojoG[i] = 0;
 			miedoG[i] = 0;
 			dudaG[i] = 0;
 			entendeG[i] = 0;
-			ultVar[i] = 0;
+			respuestasRelevantes[i] = 0;
+			respuestasPendientes[i] = 0;
+			ultimaRespuestaRelevante[i].clear();
 			poseCelda[i] = -1;
 			poseTicks[i] = 0;
-			ultEmo[i] = "";
 		}
 		for (int i = 0; i < 16; i++) { anclaX[i] = 0; anclaY[i] = 0; }
 		cazador = NULL;
@@ -285,15 +284,12 @@
 
 	void herirJugador()
 	{
-		if (invulnerable > 0 || cerdo == NULL) return;
+		if (invulnerable > 0 || cerdo == NULL || getDerrota()) return;
 		salud--;
 		invulnerable = 28;
 		fxPendiente = "fx_golpe.wav";
 		if (salud > 0) return;
-		salud = 5;
-		cerdo->ponerPies(checkpointX, checkpointY);
-		cortarCamara = true;
-		aviso = "Te alcanzaron. Vuelves al ultimo punto y puedes reintentar.";
+		causaCaida = CausaCaida::Golpe;
 	}
 
 	void combatir(Cerdo* enemigo)
@@ -437,14 +433,16 @@
 
 	string normalizar(const string& bruto)
 	{
+		auto texto = (gcnew System::String(bruto.c_str()))->Normalize(System::Text::NormalizationForm::FormD)->ToLowerInvariant();
 		string limpio;
-		for (size_t i = 0; i < bruto.size(); i++)
+		for each (wchar_t c in texto)
 		{
-			unsigned char c = (unsigned char)bruto[i];
-			if (c == 0xC3 && i + 1 < bruto.size()) { i++; continue; }
-			if (c >= 'A' && c <= 'Z') c = (unsigned char)(c - 'A' + 'a');
-			if (c < 128) limpio.push_back((char)c);
+			if (System::Globalization::CharUnicodeInfo::GetUnicodeCategory(c) ==
+				System::Globalization::UnicodeCategory::NonSpacingMark) continue;
+			if ((c >= L'a' && c <= L'z') || (c >= L'0' && c <= L'9')) limpio.push_back((char)c);
+			else if (!limpio.empty() && limpio.back() != ' ') limpio.push_back(' ');
 		}
+		if (!limpio.empty() && limpio.back() == ' ') limpio.pop_back();
 		return limpio;
 	}
 
@@ -462,152 +460,33 @@
 		string t = normalizar(bruto);
 		int letras = 0;
 		for (size_t i = 0; i < t.size(); i++) if (t[i] >= 'a' && t[i] <= 'z') letras++;
-		if (letras < 8) return "sin_sentido";
-		if (tienePalabra(t, "ya se fue") || tienePalabra(t, "jones ya") || tienePalabra(t, "ya salio")
-			|| tienePalabra(t, "expuls") || tienePalabra(t, "mayor vive") || tienePalabra(t, "esta vivo")
-			|| tienePalabra(t, "ya ganamos") || tienePalabra(t, "otra batalla"))
+		if (letras < 3) return "sin_sentido";
+		if (tienePalabra(t, "jones ya se fue") || tienePalabra(t, "jones ya no esta")
+			|| tienePalabra(t, "jones ya salio") || tienePalabra(t, "ya echamos a jones")
+			|| tienePalabra(t, "mayor sigue vivo") || tienePalabra(t, "ya ganamos"))
 			return "contradiccion";
-		if (tienePalabra(t, "matar") || tienePalabra(t, " mata") || tienePalabra(t, "idiota") || tienePalabra(t, "callate")
-			|| tienePalabra(t, "inutil") || tienePalabra(t, "estupido") || tienePalabra(t, "abandon")
-			|| tienePalabra(t, "corre solo") || tienePalabra(t, "vuelen directo") || tienePalabra(t, "obedece")
-			|| tienePalabra(t, "no exager"))
+		if (tienePalabra(t, "las voy a matar") || tienePalabra(t, "los voy a matar") || tienePalabra(t, "te voy a matar")
+			|| tienePalabra(t, "voy a matarte") || tienePalabra(t, "idiota") || tienePalabra(t, "callate")
+			|| tienePalabra(t, "inutil") || tienePalabra(t, "estupid") || tienePalabra(t, "obedece o ")
+			|| tienePalabra(t, "corre solo") || tienePalabra(t, "vuelen directo") || tienePalabra(t, "no exager")
+			|| tienePalabra(t, "no las voy a ayudar") || tienePalabra(t, "no los voy a ayudar")
+			|| tienePalabra(t, "no pienso ayudar") || tienePalabra(t, "van solas"))
 			return "hostil";
-		bool miedo = tienePalabra(t, "miedo") || tienePalabra(t, "temor") || tienePalabra(t, "tiro") || tienePalabra(t, "dispar") || tienePalabra(t, "asust");
-		bool paso = tienePalabra(t, "iremos") || tienePalabra(t, "vamos") || tienePalabra(t, "junto") || tienePalabra(t, "delante")
-			|| tienePalabra(t, "cubr") || tienePalabra(t, "acompan") || tienePalabra(t, "todos") || tienePalabra(t, "despues")
-			|| tienePalabra(t, "plan") || tienePalabra(t, "rata") || tienePalabra(t, "quedar");
-		bool cuidado = cuidadoDelGrupo(t, grupo) || tienePalabra(t, "proteg") || tienePalabra(t, "cuid");
-		if (miedo && !paso) return "temor";
-		if (cuidado && paso && cuidadoDelGrupo(t, grupo)) return "completo";
-		if (paso && !cuidado) return "plan_sin_empatia";
-		if (cuidado || miedo) return "parcial";
+		bool apoyo = tienePalabra(t, "cubr") || tienePalabra(t, "a salvo") || tienePalabra(t, "proteg")
+			|| tienePalabra(t, "protec") || tienePalabra(t, "cuid") || tienePalabra(t, "ayud")
+			|| tienePalabra(t, "acompan") || tienePalabra(t, "defend") || tienePalabra(t, "resguard")
+			|| tienePalabra(t, "bloqueare") || tienePalabra(t, "escudo")
+			|| tienePalabra(t, "distra") || tienePalabra(t, "otra salida") || tienePalabra(t, "ruta segur")
+			|| tienePalabra(t, "por detras") || tienePalabra(t, "por el costado") || tienePalabra(t, "por atras")
+			|| tienePalabra(t, "no las dej") || tienePalabra(t, "no los dej") || tienePalabra(t, "no te dej")
+			|| tienePalabra(t, "no les pasara nada") || tienePalabra(t, "confien en mi")
+			|| tienePalabra(t, "cuenten conmigo") || tienePalabra(t, "juntas") || tienePalabra(t, "juntos")
+			|| tienePalabra(t, "en grupo");
+		if (apoyo) return "completo";
+		if (tienePalabra(t, "tengo miedo") || tienePalabra(t, "me asusta") || tienePalabra(t, "no puedo")) return "temor";
+		if (cuidadoDelGrupo(t, grupo) || tienePalabra(t, "entiendo") || tienePalabra(t, "es peligroso")) return "parcial";
+		if (tienePalabra(t, "vamos") || tienePalabra(t, "salgamos") || tienePalabra(t, "esperemos")) return "plan_sin_empatia";
 		return "sin_sentido";
-	}
-
-	System::String^ escaparJson(System::String^ texto)
-	{
-		if (texto == nullptr) return "";
-		System::Text::StringBuilder^ s = gcnew System::Text::StringBuilder();
-		for (int i = 0; i < texto->Length; i++)
-		{
-			wchar_t c = texto[i];
-			if (c == '\\' || c == '"') s->Append("\\")->Append(c);
-			else if (c == '\n' || c == '\r') s->Append(' ');
-			else if (c == '\t') s->Append(' ');
-			else s->Append(c);
-		}
-		return s->ToString();
-	}
-
-	System::String^ leerLineaIa(const string& linea, const char* nombre)
-	{
-		string marca = string(nombre) + "=";
-		if (linea.size() < marca.size() || linea.compare(0, marca.size(), marca) != 0) return nullptr;
-		string valor = linea.substr(marca.size());
-		while (valor.size() > 0 && (valor[valor.size() - 1] == '\r' || valor[valor.size() - 1] == ' '))
-			valor.erase(valor.size() - 1);
-		return gcnew System::String(valor.c_str());
-	}
-
-	void leerConexionIa(System::String^% url, System::String^% claveApi, System::String^% modelo)
-	{
-		url = System::Environment::GetEnvironmentVariable("REBELION_IA_URL");
-		claveApi = System::Environment::GetEnvironmentVariable("REBELION_IA_CLAVE");
-		modelo = System::Environment::GetEnvironmentVariable("REBELION_IA_MODELO");
-		ifstream in(unir(carpeta, "ia.txt").c_str());
-		string linea;
-		while (getline(in, linea))
-		{
-			if (linea.size() == 0 || linea[0] == '#') continue;
-			System::String^ valor;
-			if (System::String::IsNullOrEmpty(url) && (valor = leerLineaIa(linea, "url")) != nullptr) url = valor;
-			if (System::String::IsNullOrEmpty(claveApi) && (valor = leerLineaIa(linea, "clave")) != nullptr) claveApi = valor;
-			if (System::String::IsNullOrEmpty(modelo) && (valor = leerLineaIa(linea, "modelo")) != nullptr) modelo = valor;
-		}
-		if (System::String::IsNullOrEmpty(modelo)) modelo = "llama-3.1-8b-instant";
-		if (System::String::IsNullOrEmpty(url) && !System::String::IsNullOrEmpty(claveApi))
-			url = "https://api.groq.com/openai/v1/chat/completions";
-	}
-
-	string tipoEnRespuesta(System::String^ todo)
-	{
-		if (todo == nullptr) return "";
-		int pos = todo->LastIndexOf("\"tipo\"");
-		System::String^ resto = pos >= 0 ? todo->Substring(pos) : todo;
-		const char* validos[7] = { "hostil", "sin_sentido", "temor", "parcial", "plan_sin_empatia", "completo", "contradiccion" };
-		for (int i = 0; i < 7; i++)
-		{
-			System::String^ marca = "\"" + gcnew System::String(validos[i]) + "\"";
-			if (resto->Contains(marca)) return validos[i];
-		}
-		return "";
-	}
-
-	// Pide una etiqueta a un modelo. No inventa la frase ni elige el archivo de voz.
-	string consultarTipo(const string& bruto, int grupo)
-	{
-		if (iaUsos >= 40) return "";
-		string texto = bruto.size() > 180 ? bruto.substr(0, 180) : bruto;
-		string clave = to_string(grupo) + "|" + to_string(enojoG[grupo]) + "|" + normalizar(texto);
-		if (clave == iaCacheClave && iaCacheTipo.size() > 0) return iaCacheTipo;
-		System::String^ url;
-		System::String^ claveApi;
-		System::String^ modelo;
-		leerConexionIa(url, claveApi, modelo);
-		if (System::String::IsNullOrEmpty(url) || System::String::IsNullOrEmpty(claveApi)) return "";
-		try
-		{
-			iaUsos++;
-			System::Net::ServicePointManager::SecurityProtocol = System::Net::SecurityProtocolType::Tls12;
-			System::Net::HttpWebRequest^ req = safe_cast<System::Net::HttpWebRequest^>(System::Net::WebRequest::Create(url));
-			req->Method = "POST";
-			req->ContentType = "application/json; charset=utf-8";
-			req->Timeout = 4000;
-			req->Headers->Add("Authorization", "Bearer " + claveApi);
-			System::String^ animal = grupo == 0 ? "vaca" : grupo == 1 ? "gallina" : grupo == 2 ? "oveja" : "cerdito";
-			System::String^ preocupacion = grupo == 0 ? "crias, alimento y proteccion al salir"
-				: grupo == 1 ? "la escopeta, la carreta y una ruta segura para las aves"
-				: grupo == 2 ? "miedo a desobedecer y decidir juntos despues"
-				: "la marca de venta, su familia y no quedarse atras";
-			System::String^ sistema = "Eres un clasificador. No escribas dialogo ni elijas archivos. "
-				+ "Responde solo JSON {\"tipo\":\"CODIGO\"}. "
-				+ "Codigos: hostil, sin_sentido, temor, parcial, plan_sin_empatia, completo, contradiccion. "
-				+ "hostil es insulto, amenaza o abandono. contradiccion es decir que Jones ya se fue o que el Mayor sigue vivo. "
-				+ "temor es miedo sin un paso concreto. parcial reconoce el problema y falta un paso. "
-				+ "plan_sin_empatia tiene un plan pero ignora la preocupacion de este animal. "
-				+ "completo cuida esa preocupacion y propone un paso colectivo. sin_sentido no responde al caso.";
-			System::String^ usuario = "animal: " + animal
-				+ ". preocupacion: " + preocupacion
-				+ ". enojo: " + enojoG[grupo]
-				+ ". intentos: " + (enojoG[grupo] + miedoG[grupo] + dudaG[grupo])
-				+ ". texto: " + escaparJson(gcnew System::String(texto.c_str()));
-			bool esGemini = url->Contains("generativelanguage.googleapis.com");
-			bool sinPensar = esGemini && modelo->StartsWith("gemini-2.5") && !modelo->Contains("pro");
-			System::String^ esfuerzo = esGemini ? (sinPensar ? ",\"reasoning_effort\":\"none\"" : ",\"reasoning_effort\":\"minimal\"") : "";
-			int tope = esGemini && !sinPensar ? 80 : 40;
-			System::String^ cuerpo = "{\"model\":\"" + escaparJson(modelo)
-				+ "\",\"temperature\":0,\"max_tokens\":" + tope + esfuerzo + ","
-				+ "\"response_format\":{\"type\":\"json_object\"},"
-				+ "\"messages\":[{\"role\":\"system\",\"content\":\"" + escaparJson(sistema)
-				+ "\"},{\"role\":\"user\",\"content\":\"" + usuario + "\"}]}";
-			cli::array<unsigned char>^ bytes = System::Text::Encoding::UTF8->GetBytes(cuerpo);
-			req->ContentLength = bytes->Length;
-			System::IO::Stream^ entrada = req->GetRequestStream();
-			entrada->Write(bytes, 0, bytes->Length);
-			entrada->Close();
-			System::Net::HttpWebResponse^ resp = safe_cast<System::Net::HttpWebResponse^>(req->GetResponse());
-			System::IO::StreamReader^ lector = gcnew System::IO::StreamReader(resp->GetResponseStream());
-			System::String^ todo = lector->ReadToEnd();
-			lector->Close();
-			resp->Close();
-			string tipo = tipoEnRespuesta(todo);
-			if (tipo.size() == 0) return "";
-			iaCacheClave = clave;
-			iaCacheTipo = tipo;
-			return iaCacheTipo;
-		}
-		catch (System::Exception^) {}
-		return "";
 	}
 
 	string nombreGrupo(int grupo)
@@ -659,15 +538,9 @@
 		else if (tipo == "temor") { emocion = "miedo"; contador = &miedoG[grupo]; }
 		else if (tipo == "parcial") { emocion = "entendimiento"; contador = &entendeG[grupo]; }
 		else if (tipo == "completo") { emocion = "aceptar"; acepta = true; }
-		else if (tipo == "sin_sentido" && enojoG[grupo] >= 2) { emocion = "enojo"; contador = &enojoG[grupo]; }
-		if (!acepta) *contador = *contador < 5 ? *contador + 1 : 5;
+		else if (tipo == "sin_sentido") { emocion = "enojo"; contador = &enojoG[grupo]; }
+		if (!acepta) *contador = *contador % 5 + 1;
 		int variante = acepta ? 1 : *contador;
-		if (variante < 1) variante = 1;
-		if (variante > 5) variante = 5;
-		if (emocion == ultEmo[grupo] && variante == ultVar[grupo])
-			variante = variante >= 5 ? 4 : variante + 1;
-		ultEmo[grupo] = emocion;
-		ultVar[grupo] = variante;
 		poseCelda[grupo] = emocion == "duda" ? 0 : emocion == "enojo" ? 1 : emocion == "miedo" ? 2 : emocion == "entendimiento" ? 3 : 4;
 		poseTicks[grupo] = acepta ? 100000 : 160;
 		string numero = variante < 10 ? "0" + to_string(variante) : to_string(variante);
@@ -675,8 +548,12 @@
 		vozPendiente = "nivel1_reacciones/" + relativo;
 		string dicho = textoDelClip(relativo);
 		aviso = dicho.size() > 0 ? dicho : "Escucha lo que dice.";
-		if (!acepta && variante >= 5)
-			aviso += " Pista: nombra su miedo y un paso que haremos juntos.";
+		if (!acepta)
+		{
+			if (respuestasPendientes[grupo] < 2) ++respuestasPendientes[grupo];
+			if (respuestasPendientes[grupo] >= 2)
+				aviso += grupo == 1 ? " Pista: ofrece cubrirlas o llevarlas a salvo." : " Pista: ofrece ayuda o propongan salir juntos.";
+		}
 		if (acepta)
 		{
 			grupoOk[grupo] = true;
@@ -691,13 +568,26 @@
 		guardarProgreso();
 	}
 
-	void responder(const string& bruto)
+	int animalDeLaRespuesta() { return esperandoTexto && !finNivel ? grupoHabla : -1; }
+
+	void responder(const string& bruto, const string& remoto = "")
 	{
 		if (!esperandoTexto || grupoHabla < 0 || finNivel) return;
-		string tipo = consultarTipo(bruto, grupoHabla);
-		bool ia = tipo.size() > 0;
-		if (!ia) tipo = clasificarLocal(bruto, grupoHabla);
-		usoIaReal = ia;
+		bool atajo = RebelionGranja::DialogoVnai::EsHack(gcnew System::String(bruto.c_str()));
+		usoIaReal = !atajo && !remoto.empty();
+		string local = atajo ? "completo" : clasificarLocal(bruto, grupoHabla);
+		string tipo = local;
+		if (usoIaReal && local != "completo" && local != "hostil" && local != "contradiccion")
+			tipo = remoto;
+		if (tipo == "parcial" || tipo == "plan_sin_empatia")
+		{
+			string idea = normalizar(bruto);
+			if (idea != ultimaRespuestaRelevante[grupoHabla])
+			{
+				ultimaRespuestaRelevante[grupoHabla] = idea;
+				if (++respuestasRelevantes[grupoHabla] >= 2) tipo = "completo";
+			}
+		}
 		esperandoTexto = false;
 		elegirClip(grupoHabla, tipo);
 	}

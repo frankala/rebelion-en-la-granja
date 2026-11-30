@@ -1,6 +1,7 @@
 #pragma once
 #include "FrmSprite.h"
 #include "FrmCinematica.h"
+#include "FrmArchivos.h"
 // SI TE PREGUNTAN: es el menu. main abre esta ventana, no el juego directo.
 // Iniciar juego la esconde y abre FrmSprite con ShowDialog.
 // Al cerrar el nivel vuelves aqui. Salir cierra el programa.
@@ -20,8 +21,16 @@ namespace RebelionGranja
 		FrmInicio(void)
 		{
 			InitializeComponent();
-			String^ guardar = Path::Combine(Application::StartupPath, "datos", "progreso.txt");
-			if (File::Exists(guardar))
+			archivos = gcnew ArchivosJuego(CarpetaArchivos());
+			Shown += gcnew EventHandler(this, &FrmInicio::PrepararArchivos);
+			actualizarContinuar();
+		}
+
+	private:
+		void actualizarContinuar()
+		{
+			auto anterior = Controls[L"seguir"];
+			if (File::Exists(rutaProgreso()) && anterior == nullptr)
 			{
 				Button^ seguir = gcnew Button();
 				seguir->Name = L"seguir";
@@ -33,8 +42,13 @@ namespace RebelionGranja
 				seguir->Cursor = Cursors::Hand;
 				seguir->Click += gcnew EventHandler(this, &FrmInicio::btnContinuar_Click);
 				this->Controls->Add(seguir);
-				acomodar();
 			}
+			else if (!File::Exists(rutaProgreso()) && anterior != nullptr)
+			{
+				Controls->Remove(anterior);
+				delete anterior;
+			}
+			acomodar();
 		}
 
 	protected:
@@ -52,8 +66,78 @@ namespace RebelionGranja
 		Button^ btnNivel3;
 		Button^ btnCreditos;
 		Button^ btnSalir;
+		Button^ btnOpciones;
+		Button^ btnPuntajes;
+		ArchivosJuego^ archivos;
 		Bitmap^ fondoInicio;
 		Drawing::Font^ fuenteBoton;
+
+		static String^ CarpetaArchivos()
+		{
+			auto ejecutable = gcnew DirectoryInfo(Application::StartupPath);
+			auto arquitectura = ejecutable->Parent;
+			if (arquitectura != nullptr && arquitectura->Parent != nullptr &&
+				arquitectura->Name->Equals(L"x64", StringComparison::OrdinalIgnoreCase) &&
+				File::Exists(Path::Combine(arquitectura->Parent->FullName, L"RebelionGranja.vcxproj")))
+				return Path::Combine(arquitectura->Parent->FullName, L"FILES");
+			return Path::Combine(ejecutable->FullName, L"FILES");
+		}
+
+		void AvisarArchivo(String^ archivo, Exception^ ex)
+		{
+			MessageBox::Show(this, ex->Message, L"Error en " + archivo, MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+
+		void LeerParametros(bool reescribir)
+		{
+			try { ParametrosJuego::Actual = archivos->CargarParametros(reescribir); }
+			catch (Exception^ ex)
+			{
+				if (ParametrosJuego::Actual == nullptr) ParametrosJuego::Actual = gcnew ParametrosJuego();
+				AvisarArchivo(L"PARAMETERS.txt", ex);
+			}
+		}
+
+		void PrepararArchivos(Object^, EventArgs^)
+		{
+			LeerParametros(true);
+			try { archivos->Puntajes(true, nullptr); }
+			catch (Exception^ ex) { AvisarArchivo(L"SCORES.bin", ex); }
+		}
+
+		void MostrarPuntajes(RegistroPuntaje^ partida)
+		{
+			try
+			{
+				auto lista = archivos->Puntajes(false, partida);
+				auto ventana = gcnew FrmPuntajes(lista, partida);
+				try { ventana->ShowDialog(this); }
+				finally { delete ventana; }
+			}
+			catch (Exception^ ex) { AvisarArchivo(L"SCORES.bin", ex); }
+		}
+
+		void AbrirPuntajes(Object^, EventArgs^) { MostrarPuntajes(nullptr); }
+
+		void AbrirOpciones(Object^, EventArgs^)
+		{
+			LeerParametros(false);
+			auto ventana = gcnew FrmOpcionesJuego(archivos);
+			try { ventana->ShowDialog(this); }
+			finally { delete ventana; }
+		}
+
+		Button^ BotonSecundario(String^ texto, EventHandler^ accion)
+		{
+			auto boton = gcnew Button();
+			boton->Text = texto;
+			boton->FlatStyle = FlatStyle::Flat;
+			boton->BackColor = Color::FromArgb(72, 52, 40);
+			boton->ForeColor = Color::FromArgb(236, 226, 206);
+			boton->Cursor = Cursors::Hand;
+			boton->Click += accion;
+			return boton;
+		}
 
 		void InitializeComponent(void)
 		{
@@ -63,12 +147,25 @@ namespace RebelionGranja
 			this->btnNivel3 = gcnew Button();
 			this->btnCreditos = gcnew Button();
 			this->btnSalir = gcnew Button();
+			btnOpciones = BotonSecundario(L"Configuración", gcnew EventHandler(this, &FrmInicio::AbrirOpciones));
+			btnPuntajes = BotonSecundario(L"Puntajes", gcnew EventHandler(this, &FrmInicio::AbrirPuntajes));
 			String^ rutaFondo = Path::Combine(Application::StartupPath, L"assets", L"menu", L"fondo_inicio.png");
 			if (File::Exists(rutaFondo))
 			{
-				Image^ original = Image::FromFile(rutaFondo);
-				try { fondoInicio = gcnew Bitmap(original); }
-				finally { delete original; }
+				Image^ original = nullptr;
+				try
+				{
+					original = Image::FromFile(rutaFondo);
+					fondoInicio = gcnew Bitmap(original);
+				}
+				catch (Exception^)
+				{
+					fondoInicio = nullptr;
+				}
+				finally
+				{
+					if (original != nullptr) delete original;
+				}
 			}
 
 			this->btnIniciar->Name = L"n1";
@@ -123,6 +220,8 @@ namespace RebelionGranja
 			this->Controls->Add(this->btnNivel2);
 			this->Controls->Add(this->btnNivel3);
 			this->Controls->Add(this->btnCreditos);
+			this->Controls->Add(btnOpciones);
+			this->Controls->Add(btnPuntajes);
 			this->Controls->Add(this->btnSalir);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::Manual;
@@ -149,7 +248,7 @@ namespace RebelionGranja
 
 		float arribaMenu(float escala)
 		{
-			int cantidad = Controls[L"seguir"] == nullptr ? 5 : 6;
+			int cantidad = Controls[L"seguir"] == nullptr ? 7 : 8;
 			float altoContenido = (246 + cantidad * 43 + (cantidad - 1) * 10) * escala;
 			return (ClientSize.Height - altoContenido) / 2;
 		}
@@ -168,7 +267,8 @@ namespace RebelionGranja
 			int x = (int)margenMenu();
 			float y = arribaMenu(escala) + 246 * escala;
 			int orden = 0;
-			for each (Control^ boton in gcnew cli::array<Control^>{ btnIniciar, btnNivel2, btnNivel3, Controls[L"seguir"], btnCreditos, btnSalir })
+			for each (Control^ boton in gcnew cli::array<Control^>{ btnIniciar, btnNivel2, btnNivel3, Controls[L"seguir"],
+				btnPuntajes, btnOpciones, btnCreditos, btnSalir })
 			{
 				if (boton == nullptr) continue;
 				boton->Font = fuenteBoton;
@@ -294,6 +394,7 @@ namespace RebelionGranja
 
 		void abrirPartida(bool continuar, int capitulo)
 		{
+			LeerParametros(false);
 			bool prueba = capitulo >= 2;
 			if (prueba) respaldarProgreso();
 			this->Hide();
@@ -304,7 +405,9 @@ namespace RebelionGranja
 				FrmSprite^ partida = gcnew FrmSprite(continuar, capitulo);
 				partida->ShowDialog(this);
 				otra = FrmSprite::quiereRejuego;
+				RegistroPuntaje^ resultado = partida->Resultado();
 				delete partida;
+				if (resultado != nullptr) MostrarPuntajes(resultado);
 				continuar = false;
 				if (otra)
 				{
@@ -321,6 +424,7 @@ namespace RebelionGranja
 			else if (File::Exists(rutaRespaldo())) File::Delete(rutaRespaldo());
 			if (!this->IsDisposed)
 			{
+				actualizarContinuar();
 				this->Show();
 				this->Activate();
 			}

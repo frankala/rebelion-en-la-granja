@@ -1,0 +1,9 @@
+# Configuración de Rebelión en la granja. Se carga al abrir el juego y al iniciar cada partida.
+VERSION=1
+JUGADOR=Jugador
+VIDAS_BOXER=3
+HERRADURAS_BOXER=4
+VIDAS_BOLA_SIGILO=3
+VIDAS_BOLA_DUELO=3
+VIDAS_NAPOLEON=5
+CONSULTAS_IA_POR_PARTIDA=12

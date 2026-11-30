@@ -135,7 +135,8 @@
 				perro.activo = false;
 			else if (abs(perro.x - cerdo->getPieX()) <= 55 && abs(perro.y - cerdo->getPieY()) <= 30)
 			{
-				danarJugador();
+				danarJugador(CausaCaida::Perros);
+				if (getDerrota()) return;
 				perro.activo = false;
 			}
 		}
@@ -143,12 +144,6 @@
 
 	void pasoCorredorFinal()
 	{
-		if (vidaJugador < 0)
-		{
-			entrarMapa("n3_corredor");
-			aviso = "Vuelves a la entrada. Esquiva las balas y cambia de carril ante los perros.";
-			return;
-		}
 		if (tramoEmbestida != 0)
 			avanzarEmbestidaFinal();
 		else if (qFinalAbajo && cargaFinalMs > 0)
@@ -167,7 +162,7 @@
 				fxPendiente = "fx_disparo.wav";
 		}
 		avanzarPerrosFinal();
-		moverTiros();
+		if (!getDerrota()) moverTiros();
 	}
 
 	void dibujarCorredorFinal(Graphics^ g)

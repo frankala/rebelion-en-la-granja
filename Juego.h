@@ -31,10 +31,13 @@
 #include "Humano.h"
 #include "Granjero.h"
 #include "Proyectil.h"
+#include "PantallaDerrota.h"
+#include "DialogoVnai.h"
 using namespace std;
 using namespace System::Drawing::Drawing2D;
 using namespace System::Drawing::Imaging;
 
+enum class CausaCaida { Ninguna, Golpe, Botella, Jones, Perros, Napoleon };
 //HAMP Explica: una pieza del mapa. No es un personaje.
 // Profundidad -1 se pinta debajo (paja). -2 es choque invisible (escalera).
 struct Pieza
@@ -191,6 +194,9 @@ private:
 	bool planYa;
 	bool dueloYa;
 	bool usoIaReal;
+	int respuestasRelevantes[4] = {};
+	string ultimaRespuestaRelevante[4];
+	int respuestasPendientes[4] = {};
 	string vozPendiente;
 	string fxPendiente;
 	int objetivoN2;
@@ -205,6 +211,7 @@ private:
 	int pisoJones;
 	int relojCombate;
 	bool derrota;
+	CausaCaida causaCaida = CausaCaida::Ninguna;
 	bool victoria;
 	Boxer* boxer;
 	Granjero* granjero;
@@ -215,14 +222,15 @@ private:
 	vector<CeldaGuardada> celdas;
 	string carpetaAssets;
 	int accesoX, accesoY, accesoAncho, accesoAlto;
+	int pildoraJonesX = 0, pildoraJonesY = 0;
 	bool vioHuellas;
-	bool entradaCaminoPendiente = false;
 	bool vioSacos;
 	bool ambienteBoxer;
 	bool ambienteNapoleon;
 	bool llaveroEntregado;
 	ActorN act[16];
-	TiroN tiro[6];
+	static const int capacidadTiros = 16;
+	TiroN tiro[capacidadTiros];
 	int nAct;
 	int vidaJugador;
 	int vidaJefe;
@@ -289,20 +297,15 @@ private:
 	int golpesDuelo;
 	bool finNivel;
 	int esperaPlan;
-	int iaUsos;
 	int enojoG[4];
 	int miedoG[4];
 	int dudaG[4];
 	int entendeG[4];
-	int ultVar[4];
 	int poseCelda[4];
 	int poseTicks[4];
 	int anclaX[16];
 	int anclaY[16];
 	bool anclasListas;
-	string ultEmo[4];
-	string iaCacheClave;
-	string iaCacheTipo;
 	msclr::gcroot<Bitmap^> emocionHoja[4];
 	Cerdo* cazador;
 	Cerdo* jonesNpc;
@@ -1562,7 +1565,14 @@ private:
 					atlasJ = atlasBola;
 					if (static_cast<Bitmap^>(atlasBola) == nullptr) atlasJ = atlasCerdo;
 				}
-				if (accionBoxer.enCurso())
+				if (getDerrota())
+				{
+					bool bola = protagonistaBola || fase >= 3;
+					RebelionGranja::dibujarCaida(g, cargarPng(bola ? "caida_bola.png" : "caida_boxer.png"),
+						(float)cerdo->getPieX(), (float)cerdo->getPieY(),
+						cerdo->getAncho() * (bola ? 1.14f : 1.25f), bola && cerdo->getDirAtlas() == 3);
+				}
+				else if (accionBoxer.enCurso())
 					accionBoxer.dibujar(g, cerdo->getPieX(), cerdo->getPieY(), cerdo->getAncho(), cerdo->getAlto());
 				else
 					dibujarVivo(g, cerdo, hojaJ, atlasJ, false);
@@ -1733,6 +1743,36 @@ private:
 	}
 
 public:
+	int puntosHistoria()
+	{
+		if (n3completo) return 600;
+		int puntos = fase >= 2 ? 100 : 0;
+		if (fase < 2)
+		{
+			for (bool abierta : abiertas) if (abierta) puntos += 8;
+			for (bool convencido : grupoOk) if (convencido) puntos += 15;
+			return puntos;
+		}
+		if (n2completo) puntos += 200;
+		else if (enJones)
+		{
+			int total = (int)humanos.size() + (granjero != nullptr ? 1 : 0);
+			int vencidos = total - enemigosVivos();
+			puntos += pisoJones == 1 ? 50 + vencidos * 12 : 110 + vencidos * 25;
+		}
+		else puntos += (vioHuellas ? 20 : 0) + (vioSacos ? 20 : 0);
+		if (protagonistaBola)
+		{
+			int tramo = tramoSigiloIntegrado();
+			puntos += tramo == 2 ? 225 : tramo == 1 ? 150 : tramo == 0 ? 75 : 0;
+		}
+		return puntos;
+	}
+
+	int capituloDelPuntaje() { return protagonistaBola || n3completo ? 3 : fase >= 2 ? 2 : 1; }
+	bool terminoCampania() { return n3completo; }
+	bool terminoNivelDos() { return n2completo; }
+
 	Juego(const string& carpetaDatos, bool continuar, int capitulo)
 	{
 		carpeta = carpetaDatos;
@@ -2063,7 +2103,7 @@ public:
 		if (!listo) return error;
 		if (esMapaNuevo()) return getContextoNuevo();
 		if (editor) return "F2 jugar | Arrastrar pieza | Shift grupo | Ctrl+S guardar";
-		if (fase == 4) return "E: volver al menu. P: pausa.";
+		if (fase == 4) return "E: volver al menú. Esc: pausa.";
 		if (fase == 1) return textoBoxer();
 		if (fase == 2) return textoCabana();
 		if (fase == 3) return textoDuelo();
@@ -2104,6 +2144,7 @@ public:
 		if (enJones)
 		{
 			if (victoria) continuarTrasJones();
+			else recogerPildoraJones();
 			return;
 		}
 		if (!listo || editor || estadoPaso != Libre) return;
@@ -2197,6 +2238,7 @@ public:
 
 	void pasoLogico(Direccion tecla, int anchoPanel, int altoPanel)
 	{
+		if (getDerrota()) return;
 		if (enJones)
 		{
 			pasoCombate(tecla);
@@ -2205,7 +2247,7 @@ public:
 		}
 		if (fase >= 1)
 		{
-			if (esperandoTexto || finNivel || accionBoxer.enCurso() || esperaCine || !cortePedido.empty() || entradaCaminoPendiente || (enCorredorFinal() && tramoEmbestida != 0)) tecla = Ninguno;
+			if (esperandoTexto || finNivel || accionBoxer.enCurso() || esperaCine || !cortePedido.empty() || (enCorredorFinal() && tramoEmbestida != 0)) tecla = Ninguno;
 			moverJugador(tecla);
 			if (cerdo != NULL && !finNivel && !accionBoxer.enCurso() && (cerdo->getDx() != 0 || cerdo->getDy() != 0))
 			{
@@ -2243,7 +2285,7 @@ public:
 	{
 		if (milis < 0) milis = 0;
 		if (milis > 45) milis = 45;
-		if (!listo) return;
+		if (!listo || getDerrota()) return;
 		if (editor)
 		{
 			alfaDibujo = 1;
@@ -2270,13 +2312,13 @@ public:
 		if (alfaDibujo < 0) alfaDibujo = 0;
 		if (alfaDibujo > 1) alfaDibujo = 1;
 		aplicarVisualTodos();
-		avanzarDibujos(milis);
+		if (!getDerrota()) avanzarDibujos(milis);
 	}
 
 	void dibujar(Graphics^ g, int anchoPanel, int altoPanel)
 	{
 		if (!listo) return;
-		if (!vistaLista) calcularVista(anchoPanel, altoPanel);
+		if (!vistaLista || cortarCamara) calcularVista(anchoPanel, altoPanel);
 		else
 		{
 			float altoMapa = altoMundo > 0 ? (float)altoMundo : 720.0f;
@@ -2346,7 +2388,7 @@ public:
 		g->CompositingQuality = CompositingQuality::HighSpeed;
 		dibujarVivos(g);
 		g->Restore(estado);
-		if (enJones) dibujarHudJones(g, anchoPanel, altoPanel);
+		if (enJones && !getDerrota()) dibujarHudJones(g, anchoPanel, altoPanel);
 	}
 
 	int mundoX(int pantallaX)

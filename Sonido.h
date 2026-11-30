@@ -20,6 +20,7 @@ namespace RebelionGranja
 		// discurso true: baja el piano. false: lo devuelve al volumen del nivel.
 		static void nivel(bool discurso)
 		{
+			if (ambienteActivo) detener();
 			if (enBucle && suenaBajo == discurso) return;
 			if (!altoAbierto) altoAbierto = abrir(L"alto", L"juego.wav");
 			if (!bajoAbierto) bajoAbierto = abrir(L"bajo", L"juego_discurso.wav");
@@ -104,6 +105,7 @@ namespace RebelionGranja
 			detener();
 			altoAbierto = abrir(L"alto", nombre);
 			enBucle = altoAbierto;
+			ambienteActivo = altoAbierto;
 			suenaBajo = false;
 			if (!altoAbierto) return;
 			orden("play alto");
@@ -113,13 +115,17 @@ namespace RebelionGranja
 
 		static void pausar(bool activo)
 		{
-			if (activo) orden(suenaBajo ? "pause bajo" : "pause alto");
-			else orden(suenaBajo ? "resume bajo" : "resume alto");
+			pausado = activo;
+			String^ alias = suenaBajo ? L"bajo" : L"alto";
+			if (enBucle) orden((activo ? L"pause " : L"resume ") + alias);
+			pausarVoz(activo);
+			if (cineAbierto) orden(activo ? "pause cine" : "resume cine");
 		}
 
 		static void detener()
 		{
 			enBucle = false;
+			ambienteActivo = pausado = false;
 			if (reloj != nullptr) reloj->Stop();
 			cerrar(L"alto", altoAbierto);
 			cerrar(L"bajo", bajoAbierto);
@@ -174,6 +180,8 @@ namespace RebelionGranja
 		static bool fxAbierto = false;
 		static bool enBucle = false;
 		static bool suenaBajo = false;
+		static bool ambienteActivo = false;
+		static bool pausado = false;
 		static Timer^ reloj;
 
 		[DllImport("winmm.dll", CharSet = CharSet::Unicode, EntryPoint = "mciSendStringW")]
@@ -248,7 +256,7 @@ namespace RebelionGranja
 		// El WAV ya trae el fade. Al llegar al final, vuelve al principio.
 		static void alTick(Object^ sender, EventArgs^ e)
 		{
-			if (!enBucle) return;
+			if (!enBucle || pausado) return;
 			String^ alias = suenaBajo ? "bajo" : "alto";
 			StringBuilder^ retorno = gcnew StringBuilder(32);
 			mciEnviar("status " + alias + " mode", retorno, 32, IntPtr::Zero);

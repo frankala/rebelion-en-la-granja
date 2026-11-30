@@ -1,6 +1,7 @@
 #pragma once
 #include "Juego.h"
 #include "FrmCinematica.h"
+#include "SigiloIntegrado.h"
 #include <cstring>
 // SI TE PREGUNTAN: es la ventana del nivel. Load carga los PNG y hace new Juego.
 // El timer va a 8 ms, pero Juego solo avanza la logica cada 30.
@@ -25,6 +26,21 @@ namespace RebelionGranja
 	{
 	public:
 		static bool quiereRejuego = false;
+		RegistroPuntaje^ Resultado()
+		{
+			if (juego == nullptr || !juego->getListo() || finalYaGuardado) return nullptr;
+			puntosMaximos = Math::Max(puntosMaximos, juego->puntosHistoria());
+			int descuento = capituloInicio == 2 ? 100 : capituloInicio == 3 ? 300 : 0;
+			auto fila = gcnew RegistroPuntaje();
+			fila->Jugador = ParametrosJuego::Actual == nullptr ? L"Jugador" : ParametrosJuego::Actual->Jugador;
+			fila->Puntos = Math::Max(0, puntosMaximos - descuento);
+			fila->Capitulo = Math::Max(capituloMaximo, juego->capituloDelPuntaje());
+			fila->FechaUtc = DateTime::UtcNow;
+			fila->Resultado = juego->terminoCampania() ? ResultadoPartida::Completada :
+				(juego->getDerrota() || derrotaIntegrada) ? ResultadoPartida::Derrota :
+				capituloInicio == 2 && juego->terminoNivelDos() ? ResultadoPartida::Capitulo : ResultadoPartida::Salida;
+			return fila;
+		}
 		FrmSprite(bool continuar, int capitulo)
 		{
 			InitializeComponent();
@@ -132,6 +148,9 @@ namespace RebelionGranja
 		int capituloInicio;
 		bool historiaHecha;
 		bool pausa;
+		bool transicion = false;
+		bool primerCuadro = true;
+		bool escAbajo = false;
 		bool creditosListos;
 		bool espacioAbajo;
 		bool interaccionAbajo = false;
@@ -141,6 +160,60 @@ namespace RebelionGranja
 		System::Drawing::Rectangle zonaRejuego;
 		int avisoMs;
 		int acumLetra;
+		int puntosMaximos;
+		int capituloMaximo=1;
+		bool finalYaGuardado;
+		bool derrotaIntegrada;
+		DialogoVnai^ dialogoIA;
+		BackgroundWorker^ trabajadorIA;
+		String^ respuestaEnConsulta;
+		String^ clasificacionLista;
+		bool consultaTerminada;
+		String^ estadoDialogo = L"Modo local · configura VNAI Pro";
+
+		void EnviarRespuesta()
+		{
+			if (respuestaEnConsulta != nullptr || juego->animalDeLaRespuesta() < 0) return;
+			String^ texto = linea == nullptr ? String::Empty : linea->Trim();
+			if (texto->Length == 0) return;
+			int grupo = juego->animalDeLaRespuesta();
+			String^ tipo = nullptr;
+			respuestaEnConsulta = texto;
+			if (dialogoIA == nullptr || !dialogoIA->Consultar(texto, grupo, tipo))
+			{
+				AplicarRespuesta(tipo);
+				return;
+			}
+			estadoDialogo = dialogoIA->Estado;
+			consultaTerminada = false;
+			trabajadorIA->RunWorkerAsync(gcnew Tuple<String^, int>(texto, grupo));
+		}
+
+		void ConsultarRespuesta(Object^, DoWorkEventArgs^ e)
+		{
+			auto consulta = safe_cast<Tuple<String^, int>^>(e->Argument);
+			e->Result = dialogoIA->Evaluar(consulta->Item1, consulta->Item2);
+		}
+
+		void TerminoConsulta(Object^, RunWorkerCompletedEventArgs^ e)
+		{
+			if (cerrado || IsDisposed) return;
+			clasificacionLista = e->Error == nullptr && !e->Cancelled ? dynamic_cast<String^>(e->Result) : nullptr;
+			consultaTerminada = true;
+			if (!pausa) AplicarRespuesta(clasificacionLista);
+		}
+
+		void AplicarRespuesta(String^ tipo)
+		{
+			if (respuestaEnConsulta == nullptr) return;
+			String^ respuesta = respuestaEnConsulta;
+			if (dialogoIA != nullptr) estadoDialogo = dialogoIA->Estado;
+			juego->responder(msclr::interop::marshal_as<std::string>(respuesta),
+				tipo == nullptr ? std::string() : msclr::interop::marshal_as<std::string>(tipo));
+			linea = L"";
+			respuestaEnConsulta = clasificacionLista = nullptr;
+			consultaTerminada = false;
+		}
 
 		bool yaPantallaCompleta()
 		{
@@ -236,7 +309,12 @@ namespace RebelionGranja
 			String^ linea1 = "Llaves: " + juego->getTotalLlaves() + "/5";
 			String^ linea2 = "Corrales: " + juego->getCorralesLiberados() + "/5";
 			String^ linea3 = "Reunidos: " + juego->getTotalLlegaron() + "/" + juego->getTotalAnimales();
-			if (juego->getFase() == 1) { linea1 = "Convencidos: " + juego->getConvencidos() + "/4"; linea2 = "Escribe y pulsa Enter"; linea3 = juego->getUsoIa() ? "Clasificacion externa" : "Respaldo local"; }
+			if (juego->getFase() == 1)
+			{
+				linea1 = "Convencidos: " + juego->getConvencidos() + "/4   ·   Fácil";
+				linea2 = "Escribe y pulsa Enter";
+				linea3 = estadoDialogo;
+			}
 			if (juego->getFase() == 2 && juego->esMapaNuevo())
 			{
 				if (juego->enGranjaAnimal())
@@ -300,6 +378,13 @@ namespace RebelionGranja
 		void dibujarJuego()
 		{
 			if (juego == nullptr) return;
+			if (transicion || primerCuadro)
+			{
+				Graphics^ canvas = pnlSprite->CreateGraphics();
+				canvas->Clear(Color::Black);
+				delete canvas;
+				return;
+			}
 			int ancho = pnlSprite->Width;
 			int alto = pnlSprite->Height;
 			if (ancho <= 0 || alto <= 0) return;
@@ -328,10 +413,38 @@ namespace RebelionGranja
 				delete negro;
 			}
 
-			dibujarHud(g, ancho, alto);
-			if (discurso) dibujarDiscurso(g, ancho, alto);
-			if (juego->getEsperaTexto()) dibujarLinea(g, ancho, alto);
-			if (juego->enCreditos()) dibujarCreditos(g, ancho, alto);
+			if (juego->getDerrota())
+			{
+				String^ causa = L"Caíste antes de llegar a un refugio.";
+				Color tono = Color::FromArgb(34, 17, 14);
+				switch (juego->getCausaCaida())
+				{
+				case CausaCaida::Botella: causa = L"Los hombres de Jones derribaron a Boxer."; break;
+				case CausaCaida::Jones: causa = L"Jones alcanzó a Boxer con la escopeta."; break;
+				case CausaCaida::Perros: causa = L"Los perros alcanzaron a Bola de Nieve."; tono = Color::FromArgb(16, 23, 27); break;
+				case CausaCaida::Napoleon: causa = L"Napoleón disparó contra Bola de Nieve."; tono = Color::FromArgb(16, 23, 27); break;
+				}
+				dibujarDerrota(g, ancho, alto, causa, tono);
+			}
+			else
+			{
+				dibujarHud(g, ancho, alto);
+				if (discurso) dibujarDiscurso(g, ancho, alto);
+				if (juego->getEsperaTexto()) dibujarLinea(g, ancho, alto);
+				if (juego->enCreditos()) dibujarCreditos(g, ancho, alto);
+			}
+			if (pausa)
+			{
+				SolidBrush^ sombraPausa = gcnew SolidBrush(Color::FromArgb(170, 8, 7, 6));
+				g->FillRectangle(sombraPausa, 0, 0, ancho, alto);
+				delete sombraPausa;
+				System::Drawing::StringFormat^ centrado = gcnew System::Drawing::StringFormat();
+				centrado->Alignment = System::Drawing::StringAlignment::Center;
+				g->DrawString(L"PAUSA", this->Font, Brushes::White, RectangleF(0, alto * 0.43f, (float)ancho, 40), centrado);
+				g->DrawString(L"Esc para continuar   ·   Q para volver al menú", this->Font, Brushes::Gainsboro,
+					RectangleF(0, alto * 0.43f + 45, (float)ancho, 40), centrado);
+				delete centrado;
+			}
 
 			Graphics^ canvas = pnlSprite->CreateGraphics();
 			bufferPantalla->Render(canvas);
@@ -342,7 +455,7 @@ namespace RebelionGranja
 		{
 			if (historiaHecha || cerrado) return;
 			historiaHecha = true;
-			teclaPresionada = Ninguno;
+			iniciarTransicion();
 			timer1->Stop();
 			Sonido::nivel(true);
 			FrmCinematica^ voz = gcnew FrmCinematica(L"nivel1_nuevas\\discurso_n1.gif", L"discurso_n1_voz.wav", true);
@@ -356,7 +469,24 @@ namespace RebelionGranja
 			if (juego != nullptr) juego->iniciarBoxer();
 			Sonido::nivel(true);
 			Sonido::vozSobreNivel(L"nivel1_voces/N1_20_BOXER.wav");
+			terminarTransicion();
 			timer1->Start();
+		}
+
+		void iniciarTransicion()
+		{
+			if (transicion) return;
+			transicion = true;
+			teclaPresionada = Ninguno;
+			dibujarJuego();
+		}
+
+		void terminarTransicion()
+		{
+			primerCuadro = false;
+			transicion = false;
+			relojAnterior = relojFinoMs->ElapsedMilliseconds;
+			pnlSprite->Invalidate();
 		}
 
 		void mostrarCine(FrmCinematica^ cine)
@@ -366,14 +496,33 @@ namespace RebelionGranja
 			ignorarPHastaSoltar = true;
 		}
 
-		void jugarCorte(const char* id)
+		void guardarTramoSigilo(int tramo)
 		{
-			bool seguia = timer1->Enabled;
+			if (juego != nullptr)
+			{
+				juego->guardarTramoSigilo(tramo);
+				puntosMaximos = Math::Max(puntosMaximos, juego->puntosHistoria());
+				capituloMaximo = 3;
+			}
+		}
+
+		bool abrirTramoSigilo()
+		{
+			int tramo = juego->tramoSigiloIntegrado();
+			if (tramo < 0) return false;
+			iniciarTransicion();
 			timer1->Stop();
-			if (juego != nullptr) dibujarJuego();
+			teclaPresionada = Ninguno;
+			derrotaIntegrada = abrirSigiloIntegrado(this, tramo, gcnew System::Action<int>(this, &FrmSprite::guardarTramoSigilo));
+			this->Close();
+			return true;
+		}
+
+
+		void reproducirCorte(const char* id)
+		{
 			String^ gif = nullptr;
 			FrmCinematica^ cine = nullptr;
-			String^ raiz = Path::Combine(Application::StartupPath, "assets", "niveles_2_3", "audio", "voces_elevenlabs");
 			if (strcmp(id, "n2_01") == 0) gif = L"niveles_2_3/cinematicas/n2_01_rastro_y_plan.gif";
 			else if (strcmp(id, "n2_02") == 0) gif = L"niveles_2_3/cinematicas/n2_02_piso1.gif";
 			else if (strcmp(id, "n2_jones") == 0) gif = L"niveles_2_3/cinematicas/n2_02_jones_piso2.gif";
@@ -424,15 +573,38 @@ namespace RebelionGranja
 				delete cine;
 			}
 			if (juego != nullptr) juego->confirmarCorte(id);
+		}
+
+		void jugarCorte(const char* id)
+		{
+			bool seguia = timer1->Enabled;
+			bool transicionExterior = transicion;
+			iniciarTransicion();
+			timer1->Stop();
+			std::string pendiente(id);
+			while (!pendiente.empty() && !cerrado && !this->IsDisposed)
+			{
+				reproducirCorte(pendiente.c_str());
+				pendiente = juego->consumirCorte();
+			}
+			if (abrirTramoSigilo()) return;
 			if (!yaPantallaCompleta()) cubrirPantalla();
-			dibujarJuego();
 			Sonido::nivel(false);
+			if (!transicionExterior) terminarTransicion();
 			if (seguia) timer1->Start();
+		}
+
+		bool reproducirCortePendiente()
+		{
+			std::string corte = juego->consumirCorte();
+			if (corte.empty()) return false;
+			jugarCorte(corte.c_str());
+			return true;
 		}
 
 		void lanzarPlan()
 		{
-			teclaPresionada = Ninguno;
+			iniciarTransicion();
 			timer1->Stop();
 			Sonido::nivel(true);
 			FrmCinematica^ plan = gcnew FrmCinematica(L"nivel1_nuevas\\plan_n1.gif", L"plan_n1_voz.wav", true);
@@ -443,6 +615,7 @@ namespace RebelionGranja
 			jugarCorte("n2_01");
 			if (juego != nullptr) juego->iniciarCamino();
 			Sonido::nivel(false);
+			terminarTransicion();
 			timer1->Start();
 		}
 
@@ -573,7 +746,8 @@ namespace RebelionGranja
 			int y = alto - 120;
 			g->FillRectangle(caja, 40, y, ancho - 80, 78);
 			g->DrawRectangle(borde, 40, y, ancho - 80, 78);
-			String^ escrito = linea == nullptr || linea->Length == 0 ? L"Escribe aqui y pulsa Enter" : linea;
+			String^ escrito = respuestaEnConsulta != nullptr ? L"El animal está pensando…" :
+				linea == nullptr || linea->Length == 0 ? L"Escribe aquí y pulsa Enter" : linea;
 			g->DrawString(escrito, fuente, crema, RectangleF(56, (float)y + 16, (float)ancho - 120, 48));
 			delete caja;
 			delete borde;
@@ -768,6 +942,18 @@ namespace RebelionGranja
 				this->Close();
 				return;
 			}
+			finalYaGuardado = juego->terminoCampania();
+			puntosMaximos = juego->puntosHistoria();
+			capituloMaximo = juego->capituloDelPuntaje();
+			try
+			{
+				dialogoIA = gcnew DialogoVnai(CredencialesVnai::Leer(), ParametrosJuego::Valor(AjusteJuego::ConsultasIA));
+				estadoDialogo = dialogoIA->Estado;
+			}
+			catch (Exception^) { dialogoIA = nullptr; }
+			trabajadorIA = gcnew BackgroundWorker();
+			trabajadorIA->DoWork += gcnew DoWorkEventHandler(this, &FrmSprite::ConsultarRespuesta);
+			trabajadorIA->RunWorkerCompleted += gcnew RunWorkerCompletedEventHandler(this, &FrmSprite::TerminoConsulta);
 
 			juego->tomarImagenes(fondoCorrales, fondoAltillo, fondoPodio, paja, cercaH, cercaL,
 				portonCerrado, portonAbierto, escondite, banco, tarima, imgCerdo, boxer, oveja,
@@ -797,12 +983,16 @@ namespace RebelionGranja
 
 		System::Void FrmSprite_FormClosed(System::Object^ sender, FormClosedEventArgs^ e)
 		{
+			cerrado = true;
 			Sonido::detener();
 		}
 
 		System::Void timer1_Tick(System::Object^ sender, System::EventArgs^ e)
 		{
 			if (juego == nullptr || cerrado) return;
+			if (pausa || transicion || juego->getDerrota()) return;
+			if (abrirTramoSigilo()) return;
+			if (reproducirCortePendiente()) return;
 			int ancho = pnlSprite->Width;
 			int alto = pnlSprite->Height;
 			if (ancho <= 0 || alto <= 0) return;
@@ -813,7 +1003,11 @@ namespace RebelionGranja
 			if (dt < 0) dt = 0;
 			relojAnterior = marca;
 
-			if (juego->getTerminado() && !discurso && juego->getFase() == 0 && !juego->enCreditos()) empezarDiscurso();
+			if (juego->getTerminado() && !discurso && juego->getFase() == 0 && !juego->enCreditos() && !historiaHecha)
+			{
+				empezarDiscurso();
+				return;
+			}
 			else if (juego->consumirEspera() && !discurso && juego->getFase() == 0) empezarEspera();
 			if (discurso)
 			{
@@ -831,22 +1025,27 @@ namespace RebelionGranja
 				else boca++;
 			}
 
-			if (pausa) { dibujarJuego(); return; }
 			if (juego->getEsperaTexto()) teclaPresionada = Ninguno;
 
 			juego->mover(teclaPresionada, ancho, alto, dt);
-			juego->tickCierre();
-			reproducirPendientes();
-			std::string corte = juego->consumirCorte();
-			if (!corte.empty())
+			puntosMaximos = Math::Max(puntosMaximos, juego->puntosHistoria());
+			capituloMaximo = Math::Max(capituloMaximo, juego->capituloDelPuntaje());
+			if (juego->getDerrota())
 			{
-				jugarCorte(corte.c_str());
+				teclaPresionada = Ninguno;
+				reproducirPendientes();
+				dibujarJuego();
 				return;
 			}
+			if (abrirTramoSigilo()) return;
+			juego->tickCierre();
+			reproducirPendientes();
+			if (reproducirCortePendiente()) return;
 			if (!juego->enCreditos() && juego->hayPlan() && !Sonido::vozActiva())
 			{
 				juego->consumirPlan();
 				lanzarPlan();
+				return;
 			}
 			String^ ahora = ATexto(juego->getAviso());
 			if (!String::Equals(ahora, avisoTexto))
@@ -859,6 +1058,7 @@ namespace RebelionGranja
 				avisoMs -= dt;
 				if (avisoMs < 0) avisoMs = 0;
 			}
+			primerCuadro = false;
 			dibujarJuego();
 		}
 
@@ -869,7 +1069,42 @@ namespace RebelionGranja
 
 		System::Void FrmSprite_KeyDown(System::Object^ sender, KeyEventArgs^ e)
 		{
-			if (juego == nullptr) return;
+			if (juego == nullptr || transicion) return;
+			if (e->KeyCode == Keys::Escape)
+			{
+				if (!escAbajo)
+				{
+					escAbajo = true;
+					pausa = !pausa;
+					teclaPresionada = Ninguno;
+					juego->teclaEmbestidaFinal(false);
+					Sonido::pausar(pausa);
+					if (!pausa && consultaTerminada) AplicarRespuesta(clasificacionLista);
+					relojAnterior = relojFinoMs->ElapsedMilliseconds;
+					dibujarJuego();
+				}
+				e->SuppressKeyPress = true;
+				return;
+			}
+			if (pausa)
+			{
+				if (e->KeyCode == Keys::Q) this->Close();
+				e->SuppressKeyPress = true;
+				return;
+			}
+			if (juego->getDerrota())
+			{
+				if (e->KeyCode == Keys::Enter || e->KeyCode == Keys::R)
+				{
+					teclaPresionada = Ninguno;
+					juego->reintentarTrasDerrota();
+					relojAnterior = relojFinoMs->ElapsedMilliseconds;
+					dibujarJuego();
+				}
+				e->SuppressKeyPress = true;
+				return;
+			}
+
 			if (juego->enCreditos())
 			{
 				if (juego->preguntaAbierta())
@@ -884,7 +1119,7 @@ namespace RebelionGranja
 					Sonido::detener();
 					this->Close();
 				}
-				else if (e->KeyCode == Keys::E || e->KeyCode == Keys::Enter || e->KeyCode == Keys::Escape)
+				else if (e->KeyCode == Keys::E || e->KeyCode == Keys::Enter)
 				{
 					quiereRejuego = false;
 					Sonido::detener();
@@ -892,30 +1127,25 @@ namespace RebelionGranja
 				}
 				return;
 			}
-			if (e->KeyCode == Keys::P)
+			if (e->KeyCode == Keys::P && !juego->getEsperaTexto())
 			{
 				e->Handled = true;
 				if (ignorarPHastaSoltar || pAbajo) return;
 				pAbajo = true;
-				if (pausa)
-				{
-					pausa = false;
-					Sonido::pausar(false);
-				}
 				teclaPresionada = Ninguno;
 				juego->saltarHastaSiguienteCine();
+				reproducirCortePendiente();
 				return;
 			}
 			if (juego->getEsperaTexto())
 			{
 				teclaPresionada = Ninguno;
-				if (e->KeyCode == Keys::Back && linea != nullptr && linea->Length > 0)
+				if (respuestaEnConsulta == nullptr && e->KeyCode == Keys::Back && linea != nullptr && linea->Length > 0)
 					linea = linea->Substring(0, linea->Length - 1);
 				if (e->KeyCode == Keys::Enter)
 				{
-					std::string escrito = msclr::interop::marshal_as<std::string>(linea == nullptr ? L"" : linea);
-					juego->responder(escrito);
-					linea = L"";
+					EnviarRespuesta();
+					e->SuppressKeyPress = true;
 				}
 				e->Handled = true;
 				return;
@@ -940,11 +1170,6 @@ namespace RebelionGranja
 			{
 				juego->alternarEditor();
 				teclaPresionada = Ninguno;
-				return;
-			}
-			if (e->KeyCode == Keys::R && juego->enCasaJones() && juego->getDerrota())
-			{
-				juego->reiniciarNivel2();
 				return;
 			}
 			if (e->KeyCode == Keys::Q)
@@ -983,6 +1208,7 @@ namespace RebelionGranja
 					interaccionAbajo = true;
 				}
 				juego->interactuar();
+				if (reproducirCortePendiente()) return;
 				if (juego->getEsperaTexto())
 				{
 					linea = L"";
@@ -1001,7 +1227,7 @@ namespace RebelionGranja
 
 		System::Void FrmSprite_KeyPress(System::Object^ sender, KeyPressEventArgs^ e)
 		{
-			if (juego == nullptr || !juego->getEsperaTexto()) return;
+			if (pausa || juego == nullptr || !juego->getEsperaTexto() || respuestaEnConsulta != nullptr) return;
 			if (e->KeyChar < 32) return;
 			if (linea == nullptr) linea = L"";
 			if (linea->Length < 180) linea += gcnew String(e->KeyChar, 1);
@@ -1010,6 +1236,7 @@ namespace RebelionGranja
 
 		System::Void FrmSprite_KeyUp(System::Object^ sender, KeyEventArgs^ e)
 		{
+			if (e->KeyCode == Keys::Escape) escAbajo = false;
 			if (e->KeyCode == Keys::P)
 			{
 				pAbajo = false;
@@ -1042,7 +1269,7 @@ namespace RebelionGranja
 		System::Void FrmSprite_Deactivate(System::Object^ sender, System::EventArgs^ e)
 		{
 			teclaPresionada = Ninguno;
-			interaccionAbajo = false;
+			interaccionAbajo = escAbajo = false;
 			if (juego != nullptr)
 			{
 				juego->teclaEmbestidaFinal(false);
@@ -1052,7 +1279,7 @@ namespace RebelionGranja
 
 		System::Void pnlSprite_MouseDown(System::Object^ sender, MouseEventArgs^ e)
 		{
-			if (juego == nullptr) return;
+			if (pausa || juego == nullptr) return;
 			if (juego->enCreditos() && e->Button == System::Windows::Forms::MouseButtons::Left)
 			{
 				bool menu = zonaMenu.Contains(e->X, e->Y);
@@ -1081,7 +1308,7 @@ namespace RebelionGranja
 
 		System::Void pnlSprite_MouseMove(System::Object^ sender, MouseEventArgs^ e)
 		{
-			if (juego == nullptr || !juego->getEditor()) return;
+			if (pausa || juego == nullptr || !juego->getEditor()) return;
 			juego->arrastrar(juego->mundoX(e->X), juego->mundoY(e->Y));
 		}
 

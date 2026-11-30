@@ -22,14 +22,14 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <CLRSupport>true</CLRSupport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <CLRSupport>true</CLRSupport>
   </PropertyGroup>
@@ -49,6 +49,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -59,6 +60,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <EntryPointSymbol>main</EntryPointSymbol>
+      <AdditionalDependencies>winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
@@ -69,6 +71,7 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -80,6 +83,7 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
     <Link>
       <SubSystem>Windows</SubSystem>
       <EntryPointSymbol>main</EntryPointSymbol>
+      <AdditionalDependencies>winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
@@ -93,6 +97,8 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Security" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssemblyInfo.cpp" />
@@ -101,13 +107,19 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="RebelionGranja.cpp" />
+    <ClCompile Include="SigiloIntegrado.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Accion64.h" />
     <ClInclude Include="Animal.h" />
     <ClInclude Include="Boxer.h" />
+    <ClInclude Include="PantallaDerrota.h" />
+    <ClInclude Include="ArchivosJuego.h" />
+    <ClInclude Include="DialogoVnai.h" />
+    <ClInclude Include="FrmArchivos.h" />
     <ClInclude Include="capitulo_metodos.inl" />
     <ClInclude Include="nivel3_final.inl" />
+    <ClInclude Include="nivel23_metodos.inl" />
     <ClInclude Include="Cerdo.h" />
     <ClInclude Include="Granjero.h" />
     <ClInclude Include="Humano.h" />
@@ -127,6 +139,11 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
     <ClInclude Include="Proyectil.h" />
     <ClInclude Include="Rata.h" />
     <ClInclude Include="Sonido.h" />
+    <ClInclude Include="SigiloIntegrado.h" />
+    <ClInclude Include="Nivel3\FrmSigilo.h" />
+    <ClInclude Include="Nivel3\DueloSigilo.h" />
+    <ClInclude Include="Nivel3\GeometriaSigilo.h" />
+    <ClInclude Include="Nivel3\MicProbe.h" />
     <ClInclude Include="Sprite.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

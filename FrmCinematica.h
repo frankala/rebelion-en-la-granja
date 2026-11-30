@@ -36,7 +36,6 @@ namespace RebelionGranja
 			marcaFx = -1;
 			fxHecho = false;
 			enPausa = false;
-			pausaQuita = 0;
 			reloj = gcnew Timer();
 			reloj->Interval = 30;
 			reloj->Tick += gcnew EventHandler(this, &FrmCinematica::reloj_Tick);
@@ -56,6 +55,7 @@ namespace RebelionGranja
 			this->Paint += gcnew PaintEventHandler(this, &FrmCinematica::FrmCinematica_Paint);
 			this->KeyDown += gcnew KeyEventHandler(this, &FrmCinematica::FrmCinematica_KeyDown);
 			this->KeyUp += gcnew KeyEventHandler(this, &FrmCinematica::FrmCinematica_KeyUp);
+			this->Deactivate += gcnew EventHandler(this, &FrmCinematica::perderFoco);
 			this->FormClosed += gcnew FormClosedEventHandler(this, &FrmCinematica::FrmCinematica_FormClosed);
 		}
 
@@ -124,13 +124,22 @@ namespace RebelionGranja
 		int marcaFx;
 		bool fxHecho;
 		bool enPausa;
-		int pausaQuita;
-		int marcaPausa;
+		bool escAbajo = false;
+
+		[System::Runtime::InteropServices::DllImport("user32.dll")]
+		static short GetAsyncKeyState(int tecla);
 
 		static bool esSalto(Keys tecla)
 		{
 			return tecla == Keys::E || tecla == Keys::Enter || tecla == Keys::Space
 				|| tecla == Keys::D3 || tecla == Keys::NumPad3 || tecla == Keys::P;
+		}
+
+		static bool saltoPresionado()
+		{
+			return GetAsyncKeyState((int)Keys::E) < 0 || GetAsyncKeyState((int)Keys::Enter) < 0
+				|| GetAsyncKeyState((int)Keys::Space) < 0 || GetAsyncKeyState((int)Keys::D3) < 0
+				|| GetAsyncKeyState((int)Keys::NumPad3) < 0 || GetAsyncKeyState((int)Keys::P) < 0;
 		}
 
 		String^ buscarRuta()
@@ -146,11 +155,7 @@ namespace RebelionGranja
 
 		int tiempoCine()
 		{
-			if (cronometro == nullptr) return 0;
-			int t = (int)cronometro->ElapsedMilliseconds - pausaQuita;
-			if (enPausa) t -= (Environment::TickCount - marcaPausa);
-			if (t < 0) t = 0;
-			return t;
+			return cronometro == nullptr ? 0 : (int)cronometro->ElapsedMilliseconds;
 		}
 
 		void soltarVoces()
@@ -174,6 +179,7 @@ namespace RebelionGranja
 		void detener()
 		{
 			if (reloj != nullptr) reloj->Stop();
+			if (enPausa) { enPausa = false; Sonido::pausar(false); }
 			if (sono)
 			{
 				if (mezclarConNivel) Sonido::cortarVoz();
@@ -255,31 +261,20 @@ namespace RebelionGranja
 				this->Close();
 				return;
 			}
+			puedeSaltar = !ignorarHastaSoltar || !saltoPresionado();
 			this->Invalidate();
 		}
 
 		System::Void reloj_Tick(System::Object^ sender, System::EventArgs^ e)
 		{
 			if (imagen == nullptr || !arranco || enPausa) return;
+			if (!puedeSaltar && !saltoPresionado()) puedeSaltar = true;
 			soltarVoces();
 			cuadroSegunReloj();
 		}
 
 		System::Void FrmCinematica_Paint(System::Object^ sender, PaintEventArgs^ e)
 		{
-			// El primer dibujo y el WAV salen en el mismo instante.
-			if (!arranco && imagen != nullptr)
-			{
-				arranco = true;
-				cronometro = Stopwatch::StartNew();
-				if (!String::IsNullOrEmpty(audio))
-				{
-					if (mezclarConNivel) Sonido::vozSobreNivel(audio);
-					else Sonido::unaVez(audio);
-					sono = true;
-				}
-				reloj->Start();
-			}
 			e->Graphics->Clear(Color::Black);
 			if (imagen == nullptr) return;
 
@@ -296,21 +291,68 @@ namespace RebelionGranja
 			if (h < 1) h = 1;
 			int x = (ancho - w) / 2;
 			int y = (alto - h) / 2;
-			e->Graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::HighQualityBicubic;
+			e->Graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::Bilinear;
 			e->Graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::HighQuality;
 			e->Graphics->DrawImage(imagen, x, y, w, h);
+			if (!arranco)
+			{
+				arranco = true;
+				cronometro = Stopwatch::StartNew();
+				if (!String::IsNullOrEmpty(audio))
+				{
+					if (mezclarConNivel) Sonido::vozSobreNivel(audio);
+					else Sonido::unaVez(audio);
+					sono = true;
+				}
+				soltarVoces();
+				if (enPausa) { cronometro->Stop(); Sonido::pausar(true); }
+				reloj->Start();
+			}
+			if (enPausa)
+			{
+				SolidBrush^ velo = gcnew SolidBrush(Color::FromArgb(165, 0, 0, 0));
+				e->Graphics->FillRectangle(velo, 0, 0, ancho, alto);
+				delete velo;
+				StringFormat^ centrado = gcnew StringFormat();
+				centrado->Alignment = StringAlignment::Center;
+				e->Graphics->DrawString(L"PAUSA   ·   Esc para continuar", this->Font, Brushes::White,
+					RectangleF(0, alto * 0.47f, (float)ancho, 50), centrado);
+				delete centrado;
+			}
+
 		}
 
 		System::Void FrmCinematica_KeyDown(System::Object^ sender, KeyEventArgs^ e)
 		{
+			if (e->KeyCode == Keys::Escape)
+			{
+				if (!escAbajo)
+				{
+					escAbajo = true;
+					enPausa = !enPausa;
+					if (cronometro != nullptr)
+					{
+						if (enPausa) cronometro->Stop();
+						else cronometro->Start();
+					}
+					Sonido::pausar(enPausa);
+					this->Invalidate();
+				}
+				e->SuppressKeyPress = true;
+				return;
+			}
+
 			if (!puedeSaltar || enPausa) return;
 			if (esSalto(e->KeyCode)) this->Close();
 		}
 
 		System::Void FrmCinematica_KeyUp(System::Object^ sender, KeyEventArgs^ e)
 		{
-			if (ignorarHastaSoltar && esSalto(e->KeyCode)) puedeSaltar = true;
+			if (e->KeyCode == Keys::Escape) escAbajo = false;
+			if (ignorarHastaSoltar && esSalto(e->KeyCode) && !saltoPresionado()) puedeSaltar = true;
 		}
+
+		void perderFoco(Object^, EventArgs^) { escAbajo = false; }
 
 		System::Void FrmCinematica_FormClosed(System::Object^ sender, FormClosedEventArgs^ e)
 		{

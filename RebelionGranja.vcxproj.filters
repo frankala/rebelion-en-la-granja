@@ -5,6 +5,9 @@
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx</Extensions>
     </Filter>
+    <Filter Include="Nivel 3">
+      <UniqueIdentifier>{FA94D1C6-97EB-4544-98BC-8D044F1D27EB}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Archivos de encabezado">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp</Extensions>
@@ -20,17 +23,30 @@
     <ClCompile Include="pch.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="SigiloIntegrado.cpp"><Filter>Nivel 3</Filter></ClCompile>
     <ClCompile Include="RebelionGranja.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SigiloIntegrado.h"><Filter>Nivel 3</Filter></ClInclude>
+    <ClInclude Include="Nivel3\FrmSigilo.h"><Filter>Nivel 3</Filter></ClInclude>
+    <ClInclude Include="Nivel3\DueloSigilo.h"><Filter>Nivel 3</Filter></ClInclude>
+    <ClInclude Include="Nivel3\GeometriaSigilo.h"><Filter>Nivel 3</Filter></ClInclude>
+    <ClInclude Include="Nivel3\MicProbe.h"><Filter>Nivel 3</Filter></ClInclude>
+    <ClInclude Include="nivel23_metodos.inl"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Animal.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="Boxer.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="PantallaDerrota.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="ArchivosJuego.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="DialogoVnai.h"><Filter>Archivos de encabezado</Filter></ClInclude>
+    <ClInclude Include="FrmArchivos.h"><Filter>Archivos de encabezado</Filter></ClInclude>
     <ClInclude Include="Cerdo.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
