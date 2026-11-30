@@ -1,0 +1,4 @@
+# id;nombre;corral;ancho;alto;filaAbajo;filaArriba;filaIzquierda;filaDerecha;inicioX;inicioY;lineaPie;mira
+11;Bola de Nieve;2;90;82;0;1;2;3;1980;301;352;0
+12;Napoleon;2;94;88;0;1;2;3;2210;292;352;0
+13;Cerdito;2;68;62;0;1;2;3;2440;306;352;0

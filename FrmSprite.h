@@ -58,6 +58,8 @@ namespace RebelionGranja
 			historiaHecha = false;
 			pausa = false;
 			espacioAbajo = false;
+			ignorarPHastaSoltar = false;
+			pAbajo = false;
 			creditosListos = false;
 			avisoMs = 0;
 		}
@@ -132,13 +134,23 @@ namespace RebelionGranja
 		bool pausa;
 		bool creditosListos;
 		bool espacioAbajo;
+		bool interaccionAbajo = false;
+		bool ignorarPHastaSoltar;
+		bool pAbajo;
 		System::Drawing::Rectangle zonaMenu;
 		System::Drawing::Rectangle zonaRejuego;
 		int avisoMs;
 		int acumLetra;
 
+		bool yaPantallaCompleta()
+		{
+			return this->FormBorderStyle == System::Windows::Forms::FormBorderStyle::None
+				&& this->WindowState == FormWindowState::Maximized;
+		}
+
 		void cubrirPantalla()
 		{
+			if (yaPantallaCompleta()) return;
 			System::Drawing::Rectangle zona = Screen::PrimaryScreen->Bounds;
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = FormStartPosition::Manual;
@@ -156,7 +168,7 @@ namespace RebelionGranja
 
 			this->pnlSprite->Dock = DockStyle::Fill;
 			this->pnlSprite->TabStop = false;
-			this->pnlSprite->BackColor = Color::FromArgb(36, 30, 26);
+			this->pnlSprite->BackColor = Color::Black;
 			this->pnlSprite->Paint += gcnew PaintEventHandler(this, &FrmSprite::pnlSprite_Paint);
 			this->pnlSprite->MouseDown += gcnew MouseEventHandler(this, &FrmSprite::pnlSprite_MouseDown);
 			this->pnlSprite->MouseMove += gcnew MouseEventHandler(this, &FrmSprite::pnlSprite_MouseMove);
@@ -173,6 +185,7 @@ namespace RebelionGranja
 			this->MaximizedBounds = Screen::PrimaryScreen->Bounds;
 			this->Bounds = Screen::PrimaryScreen->Bounds;
 			this->WindowState = FormWindowState::Maximized;
+			this->BackColor = Color::Black;
 			this->Text = L"Rebelion en la granja";
 			this->Load += gcnew EventHandler(this, &FrmSprite::FrmSprite_Load);
 			this->KeyDown += gcnew KeyEventHandler(this, &FrmSprite::FrmSprite_KeyDown);
@@ -205,7 +218,7 @@ namespace RebelionGranja
 
 		void dibujarHud(Graphics^ g, int ancho, int alto)
 		{
-			if (juego == nullptr) return;
+			if (juego == nullptr || juego->enCasaJones()) return;
 			if (fuenteHud == nullptr) fuenteHud = gcnew Drawing::Font(L"Georgia", 13, FontStyle::Bold);
 
 			int cajaAlto = 118;
@@ -222,13 +235,40 @@ namespace RebelionGranja
 
 			String^ linea1 = "Llaves: " + juego->getTotalLlaves() + "/5";
 			String^ linea2 = "Corrales: " + juego->getCorralesLiberados() + "/5";
-			String^ linea3 = "Reunidos: " + juego->getTotalLlegaron() + "/11";
+			String^ linea3 = "Reunidos: " + juego->getTotalLlegaron() + "/" + juego->getTotalAnimales();
 			if (juego->getFase() == 1) { linea1 = "Convencidos: " + juego->getConvencidos() + "/4"; linea2 = "Escribe y pulsa Enter"; linea3 = juego->getUsoIa() ? "Clasificacion externa" : "Respaldo local"; }
 			if (juego->getFase() == 2 && juego->esMapaNuevo())
 			{
-				linea1 = "Vida " + juego->getVidaJugador();
-				linea2 = juego->jefeVisible() ? ("Napoleon " + juego->getVidaJefe() + "/5") : ("Herraduras " + juego->getHerraduras() + "   Vida " + juego->getVidaJugador());
-				linea3 = "E mira   Espacio ataca   Q embiste";
+				if (juego->enGranjaAnimal())
+				{
+					linea1 = "Bola de Nieve";
+					linea2 = "Mandamientos " + juego->getPanelRegla() + "/" + juego->getTotalMandamientos();
+					linea3 = juego->getPanelRegla() < juego->getTotalMandamientos() ? L"E para escribir y escuchar" : L"E en la salida";
+				}
+				else if (juego->enCorredorFinal())
+				{
+					linea1 = L"Vida " + juego->getVidaJugador() + L"/5";
+					linea2 = L"Napole\u00f3n " + juego->getVidaJefe() + L"/3";
+					linea3 = juego->tienePildoraActiva() ? L"Mant\u00e9n Q para embestir (2 s)" : L"E para tomar la p\u00edldora";
+				}
+				else if (juego->enGranjaLibre())
+				{
+					linea1 = L"Bola de Nieve";
+					linea2 = L"";
+					linea3 = L"Camina hacia el cuervo.";
+				}
+				else if (juego->enExilio())
+				{
+					linea1 = L"Bola de Nieve";
+					linea2 = L"";
+					linea3 = L"Camina hasta el farol.";
+				}
+				else
+				{
+					linea1 = "Vida " + juego->getVidaJugador();
+					linea2 = juego->jefeVisible() ? ("Napoleon " + juego->getVidaJefe() + "/5") : ("Herraduras " + juego->getHerraduras() + "   Vida " + juego->getVidaJugador());
+					linea3 = "E mira   Espacio ataca   Q embiste";
+				}
 			}
 			else if (juego->getFase() == 2) { linea1 = "Cabana"; linea2 = "Vida " + juego->getSalud() + "/5"; linea3 = "Herraduras " + juego->getHerraduras(); }
 			if (juego->getFase() == 3) { linea1 = "Duelo por las llaves"; linea2 = "Vida " + juego->getSalud() + "/5"; linea3 = "Herraduras " + juego->getHerraduras(); }
@@ -236,13 +276,18 @@ namespace RebelionGranja
 			g->DrawString(linea1, fuenteHud, oro, 28.0f, 24.0f);
 			g->DrawString(linea2, fuenteHud, oro, 168.0f, 24.0f);
 			g->DrawString(linea3, fuenteHud, crema, 28.0f, 50.0f);
+			if (juego->enCorredorFinal() && juego->progresoCargaFinal() > 0)
+			{
+				g->DrawRectangle(borde, 360, 55, 152, 11);
+				g->FillRectangle(oro, 362, 57, juego->progresoCargaFinal() * 148 / 100, 8);
+			}
 
 			String^ pista = ATexto(juego->getContexto());
 			RectangleF zona(28.0f, 76.0f, 530.0f, 36.0f);
 			g->DrawString(pista, fuenteHud, crema, zona);
 			if (avisoMs > 0 && avisoTexto != nullptr && avisoTexto->Length > 0)
 			{
-				RectangleF zonaAviso(28.0f, 112.0f, 400.0f, 36.0f);
+				RectangleF zonaAviso(28.0f, 112.0f, juego->enGranjaAnimal() ? 530.0f : 400.0f, 42.0f);
 				g->DrawString(avisoTexto, fuenteHud, oro, zonaAviso);
 			}
 
@@ -270,7 +315,7 @@ namespace RebelionGranja
 			}
 
 			Graphics^ g = bufferPantalla->Graphics;
-			g->Clear(Color::FromArgb(36, 30, 26));
+			g->Clear(Color::Black);
 			juego->dibujar(g, ancho, alto);
 
 			float fundido = juego->getFundido();
@@ -302,11 +347,11 @@ namespace RebelionGranja
 			Sonido::nivel(true);
 			FrmCinematica^ voz = gcnew FrmCinematica(L"nivel1_nuevas\\discurso_n1.gif", L"discurso_n1_voz.wav", true);
 			voz->sobreMusicaDeNivel();
-			voz->ShowDialog(this);
+			mostrarCine(voz);
 			delete voz;
 			Sonido::detener();
 			FrmCinematica^ fin = gcnew FrmCinematica(L"nivel1_nuevas\\final_n1.gif", L"final_n1_voz_y_musica.wav", true);
-			fin->ShowDialog(this);
+			mostrarCine(fin);
 			delete fin;
 			if (juego != nullptr) juego->iniciarBoxer();
 			Sonido::nivel(true);
@@ -314,10 +359,18 @@ namespace RebelionGranja
 			timer1->Start();
 		}
 
+		void mostrarCine(FrmCinematica^ cine)
+		{
+			if (cine == nullptr) return;
+			if (cine->alistar()) cine->ShowDialog(this);
+			ignorarPHastaSoltar = true;
+		}
+
 		void jugarCorte(const char* id)
 		{
 			bool seguia = timer1->Enabled;
 			timer1->Stop();
+			if (juego != nullptr) dibujarJuego();
 			String^ gif = nullptr;
 			FrmCinematica^ cine = nullptr;
 			String^ raiz = Path::Combine(Application::StartupPath, "assets", "niveles_2_3", "audio", "voces_elevenlabs");
@@ -327,73 +380,53 @@ namespace RebelionGranja
 			else if (strcmp(id, "n2_03") == 0) gif = L"niveles_2_3/cinematicas/n2_03_granja_animal.gif";
 			else if (strcmp(id, "n3_00") == 0) gif = L"niveles_2_3/cinematicas/n3_00_molino_y_trampa.gif";
 			else if (strcmp(id, "n3_01") == 0) gif = L"niveles_2_3/cinematicas/n3_01_acusacion_y_exilio.gif";
+			else if (strcmp(id, "n3_molino") == 0) gif = L"niveles_2_3/cinematicas/n3_01_molino_usurpado.gif";
 			else if (strcmp(id, "n3_recuerdo") == 0) gif = L"niveles_2_3/cinematicas/n3_02_recuerdo.gif";
 			else if (strcmp(id, "n3_reencuentro") == 0) gif = L"niveles_2_3/cinematicas/n3_02_reencuentro.gif";
-			else if (strcmp(id, "n3_boxer") == 0) gif = L"niveles_2_3/cinematicas/n3_03_boxer_se_interpone.gif";
-			else if (strcmp(id, "n3_duelo") == 0) gif = L"niveles_2_3/cinematicas/n3_04_duelo.gif";
-			else if (strcmp(id, "n3_voto") == 0) gif = L"niveles_2_3/cinematicas/n3_04_voto.gif";
+			else if (strcmp(id, "n3_festejo") == 0) gif = L"niveles_2_3/cinematicas/n3_04_granja_libre.gif";
+			else if (strcmp(id, "n3_mensaje") == 0) gif = L"niveles_2_3/cinematicas/n3_04_mensaje_cuervo.gif";
 			if (gif != nullptr)
 			{
-				Sonido::nivel(true);
-				cine = gcnew FrmCinematica(gif, L"", true);
-				cine->sobreMusicaDeNivel();
+				bool mezclaCompleta = strcmp(id, "n3_molino") == 0;
+				cine = gcnew FrmCinematica(gif, mezclaCompleta ? L"n3_01m.wav" : L"", true);
+				if (!mezclaCompleta)
+				{
+					Sonido::nivel(true);
+					cine->sobreMusicaDeNivel();
+				}
 				if (strcmp(id, "n2_01") == 0)
 				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n2_01_rastro_y_plan_01_boxer.mp3"));
-					cine->agregarVoz(5000, Path::Combine(raiz, L"n2_01_rastro_y_plan_02_snowball.mp3"));
-					cine->agregarVoz(9550, Path::Combine(raiz, L"n2_01_rastro_y_plan_03_boxer.mp3"));
+					cine->agregarVoz(200, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_01a.wav"));
+					cine->agregarVoz(5000, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_01b.wav"));
+					cine->agregarVoz(9550, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_01c.wav"));
 				}
 				else if (strcmp(id, "n2_02") == 0)
 				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n2_02_entrada_y_jones_01_jones.mp3"));
-					cine->agregarVoz(3600, Path::Combine(raiz, L"n2_02_entrada_y_jones_02_snowball.mp3"));
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_02j.wav"));
 				}
 				else if (strcmp(id, "n2_jones") == 0)
-					cine->agregarVoz(200, Path::Combine(raiz, L"n2_02_entrada_y_jones_03_boxer.mp3"));
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_02s.wav"));
 				else if (strcmp(id, "n2_03") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n2_03_granja_animal_01_snowball.mp3"));
-					cine->agregarVoz(3450, Path::Combine(raiz, L"n2_03_granja_animal_02_napoleon.mp3"));
-					cine->agregarVoz(7650, Path::Combine(raiz, L"n2_03_granja_animal_03_boxer.mp3"));
-				}
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n2_03f.wav"));
 				else if (strcmp(id, "n3_00") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_00_molino_y_trampa_01_snowball.mp3"));
-					cine->agregarVoz(5300, Path::Combine(raiz, L"n3_00_molino_y_trampa_02_napoleon.mp3"));
-				}
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_00m.wav"));
 				else if (strcmp(id, "n3_01") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_01_acusacion_y_exilio_01_napoleon.mp3"));
-					cine->agregarVoz(4250, Path::Combine(raiz, L"n3_01_acusacion_y_exilio_02_snowball.mp3"));
-					cine->agregarVoz(9050, Path::Combine(raiz, L"n3_01_acusacion_y_exilio_03_boxer.mp3"));
-				}
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_01e.wav"));
 				else if (strcmp(id, "n3_recuerdo") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_02_prueba_y_regreso_01_mayor.mp3"));
-					cine->agregarVoz(4400, Path::Combine(raiz, L"n3_02_prueba_y_regreso_02_snowball.mp3"));
-				}
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_02r.wav"));
 				else if (strcmp(id, "n3_reencuentro") == 0)
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_02_prueba_y_regreso_03_boxer.mp3"));
-				else if (strcmp(id, "n3_boxer") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_03_boxer_se_interpone_01_boxer.mp3"));
-					cine->agregarVoz(4150, Path::Combine(raiz, L"n3_03_boxer_se_interpone_02_napoleon.mp3"));
-					cine->agregarVoz(8450, Path::Combine(raiz, L"n3_03_boxer_se_interpone_03_boxer.mp3"));
-					cine->agregarDisparo(7850);
-				}
-				else if (strcmp(id, "n3_duelo") == 0)
-				{
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_04_duelo_y_voto_01_snowball.mp3"));
-					cine->agregarVoz(3550, Path::Combine(raiz, L"n3_04_duelo_y_voto_02_napoleon.mp3"));
-				}
-				else if (strcmp(id, "n3_voto") == 0)
-					cine->agregarVoz(200, Path::Combine(raiz, L"n3_04_duelo_y_voto_03_snowball.mp3"));
-				cine->ShowDialog(this);
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_02b.wav"));
+				else if (strcmp(id, "n3_festejo") == 0)
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_04f.wav"));
+				else if (strcmp(id, "n3_mensaje") == 0)
+					cine->agregarVoz(0, Path::Combine(Application::StartupPath, "assets", "audio", L"n3_04c.wav"));
+				mostrarCine(cine);
 				delete cine;
 			}
 			if (juego != nullptr) juego->confirmarCorte(id);
-			cubrirPantalla();
-			if (strcmp(id, "n3_boxer") != 0) Sonido::nivel(false);
+			if (!yaPantallaCompleta()) cubrirPantalla();
+			dibujarJuego();
+			Sonido::nivel(false);
 			if (seguia) timer1->Start();
 		}
 
@@ -404,7 +437,7 @@ namespace RebelionGranja
 			Sonido::nivel(true);
 			FrmCinematica^ plan = gcnew FrmCinematica(L"nivel1_nuevas\\plan_n1.gif", L"plan_n1_voz.wav", true);
 			plan->sobreMusicaDeNivel();
-			plan->ShowDialog(this);
+			mostrarCine(plan);
 			delete plan;
 			Sonido::cortarVoz();
 			jugarCorte("n2_01");
@@ -516,7 +549,7 @@ namespace RebelionGranja
 					timer1->Stop();
 					Sonido::detener();
 					FrmCinematica^ fin = gcnew FrmCinematica(L"nivel1_nuevas\\final_n1.gif", L"final_n1_voz_y_musica.wav", true);
-					fin->ShowDialog(this);
+					mostrarCine(fin);
 					delete fin;
 					cerrado = true;
 					this->Close();
@@ -558,7 +591,16 @@ namespace RebelionGranja
 			SolidBrush^ oro = gcnew SolidBrush(Color::FromArgb(232, 190, 96));
 			SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(236, 226, 206));
 			SolidBrush^ tinta = gcnew SolidBrush(Color::FromArgb(32, 24, 18));
-			if (juego != nullptr && juego->esMapaNuevo() && !juego->yaEligio())
+			if (juego != nullptr && juego->enGranjaLibre())
+			{
+				g->DrawString(L"Granja Animal", titulo, oro, 70.0f, 70.0f);
+				g->DrawString(L"El cuervo lleva el mensaje a las granjas vecinas.", cuerpo, crema, 70.0f, 140.0f);
+				g->FillRectangle(oro, 70, 230, 280, 52);
+				g->DrawString(L"Volver al men\u00fa", cuerpo, tinta, 100.0f, 242.0f);
+				zonaMenu = System::Drawing::Rectangle(70, 230, 280, 52);
+				zonaRejuego = System::Drawing::Rectangle::Empty;
+			}
+			else if (juego != nullptr && juego->esMapaNuevo() && !juego->yaEligio())
 			{
 				g->DrawString(L"¿Debemos entregar todo el poder a un solo animal?", titulo, oro, 70.0f, 70.0f);
 				g->FillRectangle(oro, 70, 180, 340, 64);
@@ -852,6 +894,9 @@ namespace RebelionGranja
 			}
 			if (e->KeyCode == Keys::P)
 			{
+				e->Handled = true;
+				if (ignorarPHastaSoltar || pAbajo) return;
+				pAbajo = true;
 				if (pausa)
 				{
 					pausa = false;
@@ -859,7 +904,6 @@ namespace RebelionGranja
 				}
 				teclaPresionada = Ninguno;
 				juego->saltarHastaSiguienteCine();
-				e->Handled = true;
 				return;
 			}
 			if (juego->getEsperaTexto())
@@ -898,9 +942,21 @@ namespace RebelionGranja
 				teclaPresionada = Ninguno;
 				return;
 			}
+			if (e->KeyCode == Keys::R && juego->enCasaJones() && juego->getDerrota())
+			{
+				juego->reiniciarNivel2();
+				return;
+			}
 			if (e->KeyCode == Keys::Q)
 			{
-				juego->usarEmbestida();
+				if (juego->enCorredorFinal())
+				{
+					juego->teclaEmbestidaFinal(true);
+					return;
+				}
+				if (juego->enCamino() || juego->enGranjaAnimal() || juego->enExilio() || juego->enGranjaLibre()) return;
+				if (juego->enCasaJones()) juego->golpear();
+				else juego->usarEmbestida();
 				return;
 			}
 			if (e->Control && e->KeyCode == Keys::S)
@@ -910,13 +966,28 @@ namespace RebelionGranja
 			}
 			if (e->KeyCode == Keys::Space)
 			{
-				if (!espacioAbajo) juego->lanzarHerradura();
+				if (!espacioAbajo && !juego->enCamino() && !juego->enGranjaAnimal() && !juego->enExilio()
+					&& !juego->enCorredorFinal() && !juego->enGranjaLibre())
+				{
+					if (juego->enCasaJones()) juego->lanzar();
+					else juego->lanzarHerradura();
+				}
 				espacioAbajo = true;
 				return;
 			}
 			if (e->KeyCode == Keys::E || e->KeyCode == Keys::D3 || e->KeyCode == Keys::NumPad3)
 			{
+				if (juego->enCamino() || juego->enGranjaAnimal())
+				{
+					if (interaccionAbajo) return;
+					interaccionAbajo = true;
+				}
 				juego->interactuar();
+				if (juego->getEsperaTexto())
+				{
+					linea = L"";
+					e->SuppressKeyPress = true;
+				}
 				return;
 			}
 
@@ -939,7 +1010,15 @@ namespace RebelionGranja
 
 		System::Void FrmSprite_KeyUp(System::Object^ sender, KeyEventArgs^ e)
 		{
+			if (e->KeyCode == Keys::P)
+			{
+				pAbajo = false;
+				ignorarPHastaSoltar = false;
+			}
 			if (e->KeyCode == Keys::Space) espacioAbajo = false;
+			if (e->KeyCode == Keys::Q && juego != nullptr) juego->teclaEmbestidaFinal(false);
+			if (e->KeyCode == Keys::E || e->KeyCode == Keys::D3 || e->KeyCode == Keys::NumPad3)
+				interaccionAbajo = false;
 			if (e->KeyCode == Keys::E || e->KeyCode == Keys::D3 || e->KeyCode == Keys::NumPad3 || e->KeyCode == Keys::Enter || e->KeyCode == Keys::Space)
 				avanceListo = true;
 			if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S)
@@ -963,7 +1042,12 @@ namespace RebelionGranja
 		System::Void FrmSprite_Deactivate(System::Object^ sender, System::EventArgs^ e)
 		{
 			teclaPresionada = Ninguno;
-			if (juego != nullptr) juego->soltarArrastre();
+			interaccionAbajo = false;
+			if (juego != nullptr)
+			{
+				juego->teclaEmbestidaFinal(false);
+				juego->soltarArrastre();
+			}
 		}
 
 		System::Void pnlSprite_MouseDown(System::Object^ sender, MouseEventArgs^ e)

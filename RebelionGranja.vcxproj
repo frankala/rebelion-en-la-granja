@@ -22,7 +22,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <CLRSupport>true</CLRSupport>
   </PropertyGroup>
@@ -105,8 +105,12 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
   <ItemGroup>
     <ClInclude Include="Accion64.h" />
     <ClInclude Include="Animal.h" />
+    <ClInclude Include="Boxer.h" />
     <ClInclude Include="capitulo_metodos.inl" />
+    <ClInclude Include="nivel3_final.inl" />
     <ClInclude Include="Cerdo.h" />
+    <ClInclude Include="Granjero.h" />
+    <ClInclude Include="Humano.h" />
     <ClInclude Include="Cuervo.h" />
     <ClInclude Include="FrmCinematica.h">
       <FileType>CppForm</FileType>
@@ -118,7 +122,9 @@ xcopy /E /I /Y "$(ProjectDir)datos" "$(OutDir)datos\"</Command>
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Juego.h" />
+    <ClInclude Include="nivel2_jones.inl" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Proyectil.h" />
     <ClInclude Include="Rata.h" />
     <ClInclude Include="Sonido.h" />
     <ClInclude Include="Sprite.h" />

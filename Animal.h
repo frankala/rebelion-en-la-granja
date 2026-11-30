@@ -1,7 +1,7 @@
 #pragma once
 #include "Sprite.h"
 // SI TE PREGUNTAN: un animal del corral. No hay clase Gallina ni Vaca:
-// el nombre sale de animales.csv. Son 11, en 5 corrales.
+// Los CSV de animales indican su nombre y el corral donde empiezan.
 // Al abrir su porton, avisarPuerta lo suelta y camina la ruta hasta Esperar.
 // Estados: Encerrado, SalirCorral, IrPuerta, CruzarPuerta,
 // EntrarPodio, IrPosicion, Esperar. getLlego es true solo en Esperar.
@@ -175,7 +175,7 @@ public:
 		if (lineaPie <= 0) lineaPie = 350;
 		//HAMP Explica: en una jaula hay varios del mismo tipo.
 		// Se escalonan un instante para no salir todos encima.
-		if (nombre == "Cerdito") velocidad = 6;
+		if (esCerdo()) velocidad = 6;
 		else velocidad = 4;
 		esperaInicial = 2 + (id % 3) * 6;
 		esperaSalir = esperaInicial;
@@ -209,6 +209,25 @@ public:
 		rutaPodio.push_back(p);
 	}
 
+	void colocarEnPodio()
+	{
+		if (estado == Esperar && escena == "podio") return;
+		escena = "podio";
+		estado = Esperar;
+		liberado = true;
+		tieneMeta = false;
+		dx = 0;
+		dy = 0;
+		indiceX = 0;
+		if (rutaPodio.size() > 0)
+		{
+			PuntoRuta ult = rutaPodio[rutaPodio.size() - 1];
+			ponerPies(ult.x, ult.y);
+		}
+		aplicarMirada();
+		anclar();
+	}
+
 	void fijarCruce(vector<PuntoRuta> salida, vector<PuntoRuta> entrada)
 	{
 		cruceSalida = salida;
@@ -221,6 +240,7 @@ public:
 	int getId() { return id; }
 	int getCorral() { return corral; }
 	string getNombre() { return nombre; }
+	bool esCerdo() const { return nombre == "Cerdito" || nombre == "Bola de Nieve" || nombre == "Napoleon"; }
 	string getEscena() { return escena; }
 	EstadoAnimal getEstado() { return estado; }
 	bool getLiberado() { return liberado; }

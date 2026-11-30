@@ -1,0 +1,26 @@
+# grupo;nombre;imagen;x;y;ancho;alto;profundidad;colX;colY;colAncho;colAlto;puerta
+acabado_visual;pared_ventana_izquierda_luna;jones_resplandor_luna.png;1006;932;761;367;-1;0;0;0;0;-1
+acabado_visual;pared_ventana_central_luna;jones_resplandor_luna.png;2218;932;1170;367;-1;0;0;0;0;-1
+acabado_visual;pared_ventana_derecha_luna;jones_resplandor_luna.png;3834;932;761;367;-1;0;0;0;0;-1
+acabado_visual;luz_aplique_izquierdo_luz;jones_resplandor_ambar.png;1778;376;481;311;-1;0;0;0;0;-1
+acabado_visual;luz_aplique_derecho_luz;jones_resplandor_ambar.png;3370;376;481;311;-1;0;0;0;0;-1
+acabado_visual;suelo_alfombra_borde;jones_sombra_suelo.png;1909;1746;2115;63;-1;0;0;0;0;-1
+acabado_visual;cama_cama_principal_sombra;jones_sombra_suelo.png;553;1186;777;138;-1;0;0;0;0;-1
+acabado_visual;cama_lavamanos_sombra;jones_sombra_suelo.png;271;1027;238;81;-1;0;0;0;0;-1
+acabado_visual;cama_banqueta_sombra;jones_sombra_suelo.png;669;1314;552;66;-1;0;0;0;0;-1
+acabado_visual;muebles_baul_sombra;jones_sombra_suelo.png;1494;1335;314;71;-1;0;0;0;0;-1
+acabado_visual;muebles_tocador_sombra;jones_sombra_suelo.png;2226;973;467;131;-1;0;0;0;0;-1
+acabado_visual;muebles_armario_sombra;jones_sombra_suelo.png;4494;871;554;128;-1;0;0;0;0;-1
+pared;ventana_izquierda;jones_ventana_dormitorio.png;1117;428;733;476;-1;0;0;0;0;-1
+pared;ventana_central;jones_ventana_dormitorio.png;2533;428;733;476;-1;0;0;0;0;-1
+pared;ventana_derecha;jones_ventana_dormitorio.png;3945;428;733;476;-1;0;0;0;0;-1
+pared;puerta_dormitorio;jones_puerta_dormitorio.png;5079;556;386;380;-1;0;0;0;0;-1
+luz;aplique_izquierdo;jones_aplique_dormitorio.png;1906;493;224;131;-1;0;0;0;0;-1
+luz;aplique_derecho;jones_aplique_dormitorio.png;3498;493;224;131;-1;0;0;0;0;-1
+suelo;alfombra;jones_alfombra.png;1841;1222;2250;557;-1;0;0;0;0;-1
+cama;cama_principal;jones_cama.png;493;427;826;839;1253;540;982;737;257;-1
+cama;lavamanos;jones_lavamanos.png;229;810;253;264;1061;257;953;198;98;-1
+cama;banqueta;jones_banqueta.png;615;1141;586;212;1342;651;1255;502;75;-1
+muebles;baul;jones_baul.png;1449;1147;335;229;1362;1472;1248;282;103;-1
+muebles;tocador;jones_tocador.png;2177;516;497;533;1036;2230;895;393;129;-1
+muebles;armario;jones_armario.png;4441;412;589;533;935;4478;787;510;134;-1

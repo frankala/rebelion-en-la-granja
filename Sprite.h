@@ -298,6 +298,16 @@ public:
 		return System::Drawing::Rectangle(pieX - w / 2, pieY - h / 2, w, h);
 	}
 
+	void dibujarRecorte(Graphics^ g, Bitmap^ celda, float pieX, float pieY, float s)
+	{
+		if (celda == nullptr) return;
+		if (s < 0.2f) s = 0.2f;
+		float dw = ancho * s;
+		float dh = alto * s;
+		float pieLocal = dh * (float)lineaPie / (float)altoCelda;
+		g->DrawImage(celda, System::Drawing::RectangleF(pieX - dw / 2.0f, pieY - pieLocal, dw, dh));
+	}
+
 	void dibujarRectangulo(Graphics^ g)
 	{
 		System::Drawing::Rectangle r = getPies();
@@ -324,6 +334,8 @@ public:
 	int getIndiceX() { return indiceX; }
 	int getDirAtlas() { return dirAtlas; }
 	int getIndiceY() { return indiceY; }
+	int getFilas() { return filas; }
+	int getColumnas() { return columnas; }
 	int getDx() { return dx; }
 	int getDy() { return dy; }
 };

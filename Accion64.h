@@ -30,14 +30,15 @@ inline FichaAccion fichaAccion(const std::string& id)
 		|| id == "escolta_rojo/caminar" || id == "escolta_azul/caminar" || id == "cuervo/volar"
 		|| id == "vaca/celebrar" || id == "oveja/celebrar" || id == "gallina/celebrar"
 		|| id == "boxer/caminar" || id == "vaca/salir_corral" || id == "oveja/salir_corral"
-		|| id == "gallina/salir_corral"
-		|| id == "efectos/herradura_proyectil" || id == "efectos/botella_vuelo"
+		|| id == "gallina/salir_corral" || id == "rata/caminar"
+		|| id == "efectos/herradura_proyectil" || id == "efectos/botella_vuelo" || id == "efectos/botella_cerveza_giro"
 		|| id == "efectos/perdigones" || id == "efectos/polvo_embestida")
 		f.bucle = true;
 	if (id == "boxer/lanzar_herradura" || id == "humano_botella/lanzar_botella"
 		|| id == "jones/apuntar_disparar" || id == "napoleon/disparar_escopeta"
 		|| id == "escolta_rojo/apuntar_disparar" || id == "escolta_azul/apuntar_disparar")
 		f.proyectil = 37;
+	if (id == "humano_botella/beber_lanzar_botella") f.proyectil = 40;
 	if (id == "jones/recargar" || id == "napoleon/recargar")
 		f.listo = 55;
 	if (id == "humano_llaves/entregar_llaves")

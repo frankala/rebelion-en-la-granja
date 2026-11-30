@@ -58,7 +58,8 @@ namespace RebelionGranja
 		{
 			if (String::IsNullOrEmpty(ruta) || !File::Exists(ruta)) return;
 			cerrar(L"voz", vozAbierta);
-			if (orden("open \"" + ruta + "\" alias voz") != 0) return;
+			String^ tipo = String::Equals(Path::GetExtension(ruta), L".wav", StringComparison::OrdinalIgnoreCase) ? L" type waveaudio" : L"";
+			if (orden("open \"" + ruta + "\"" + tipo + " alias voz") != 0) return;
 			vozAbierta = true;
 			orden("play voz");
 		}

@@ -1,0 +1,872 @@
+	Bitmap^ cargarPng(const string& nombre)
+	{
+		for (int i = 0; i < (int)pngs.size(); i++)
+			if (pngs[i].nombre == nombre) return pngs[i].bmp;
+		PngGuardado guardado;
+		guardado.nombre = nombre;
+		guardado.bmp = nullptr;
+		try
+		{
+			System::String^ ruta = gcnew System::String(unir(carpetaAssets, nombre).c_str());
+			if (System::IO::File::Exists(ruta)) guardado.bmp = gcnew Bitmap(ruta);
+		}
+		catch (System::Exception^) {}
+		if (static_cast<Bitmap^>(guardado.bmp) == nullptr) guardado.bmp = bmpPaja;
+		pngs.push_back(guardado);
+		return pngs[(int)pngs.size() - 1].bmp;
+	}
+
+	void borrarProyectiles()
+	{
+		for (int i = 0; i < (int)proyectiles.size(); i++) delete proyectiles[i];
+		proyectiles.clear();
+		efectos.clear();
+	}
+
+	void borrarEnemigos()
+	{
+		for (int i = 0; i < (int)humanos.size(); i++) delete humanos[i];
+		humanos.clear();
+		if (granjero != NULL)
+		{
+			delete granjero;
+			granjero = NULL;
+		}
+	}
+
+	Direccion rumboTexto(const string& s)
+	{
+		if (s == "Arriba") return Arriba;
+		if (s == "Izquierda") return Izquierda;
+		if (s == "Derecha") return Derecha;
+		return Abajo;
+	}
+
+	void vectorDe(Direccion d, float& vx, float& vy)
+	{
+		vx = 0;
+		vy = 0;
+		if (d == Derecha) vx = 1;
+		else if (d == Izquierda) vx = -1;
+		else if (d == Abajo) vy = 1;
+		else if (d == Arriba) vy = -1;
+	}
+
+	void cargarAcceso()
+	{
+		accesoX = 5139;
+		accesoY = 1050;
+		accesoAncho = 339;
+		accesoAlto = 76;
+		string errorAntes = error;
+		vector<string> lineas;
+		if (!leerLineas(unir(carpeta, "acceso_piso2.csv"), lineas))
+		{
+			error = errorAntes;
+			return;
+		}
+		error = errorAntes;
+		for (int i = 0; i < (int)lineas.size(); i++)
+		{
+			if (lineas[i].size() == 0 || lineas[i][0] == '#') continue;
+			vector<string> c = columnas(lineas[i]);
+			if (c.size() < 6) continue;
+			accesoX = aEntero(c[2]);
+			accesoY = aEntero(c[3]);
+			accesoAncho = aEntero(c[4]);
+			accesoAlto = aEntero(c[5]);
+			return;
+		}
+	}
+
+	void entrarPiso(int piso, int vidas)
+	{
+		string id = piso == 2 ? "jones_piso2" : "jones_piso1";
+		Escena* e = buscarEscena(id);
+		if (e == NULL) return;
+		pisoJones = piso;
+		escenaId = id;
+		fondoCocidoId = "";
+		cortarCamara = true;
+		borrarProyectiles();
+		borrarEnemigos();
+		relojCombate = 0;
+		derrota = false;
+		victoria = false;
+		anchoMundo = 5760;
+		altoMundo = 2880;
+
+		string errorAntes = error;
+		vector<string> lineas;
+		if (!leerLineas(unir(carpeta, "patrullas.csv"), lineas))
+		{
+			error = errorAntes;
+			aviso = "Faltan las patrullas del nivel 2.";
+			return;
+		}
+		error = errorAntes;
+
+		int orden = 0;
+		for (int i = 0; i < (int)lineas.size(); i++)
+		{
+			if (lineas[i].size() == 0 || lineas[i][0] == '#') continue;
+			vector<string> c = columnas(lineas[i]);
+			if (c.size() < 10) continue;
+			if (aEntero(c[0]) != piso) continue;
+			int px = aEntero(c[2]);
+			int py = aEntero(c[3]);
+			int vidasEnemigo = aEntero(c[9]);
+			if (c[1] == "jones")
+			{
+				granjero = new Granjero(px, py, vidasEnemigo);
+				granjero->setProximo(900 + orden * 540);
+			}
+			else
+			{
+				int eje = c[4] == "Y" ? 1 : 0;
+				int minMarcha = aEntero(c[5]);
+				int maxMarcha = aEntero(c[6]);
+				Direccion mira = rumboTexto(c[7]);
+				int sentido = 1;
+				if (mira == Izquierda || mira == Arriba) sentido = -1;
+				Humano* h = new Humano(px, py, eje, minMarcha, maxMarcha, sentido, mira, rumboTexto(c[8]), vidasEnemigo);
+				h->setProximo(900 + orden * 540);
+				humanos.push_back(h);
+			}
+			orden++;
+		}
+
+		int herradurasAntes = 4;
+		if (boxer != NULL)
+		{
+			herradurasAntes = boxer->getHerraduras();
+			delete boxer;
+		}
+		Direccion miraBoxer = piso == 2 ? Izquierda : Derecha;
+		boxer = new Boxer(e->spawnX, e->spawnY, miraBoxer, vidas);
+		boxer->setHerraduras(herradurasAntes);
+		aviso = piso == 2 ? "Dormitorio de Jones. Espacio lanza. Q golpea." : "Taberna de Jones. Espacio lanza. Q golpea.";
+	}
+
+	bool huellaBloqueada(int px, int py)
+	{
+		return bloqueado(System::Drawing::Rectangle(px - 100, py - 36, 200, 72), false);
+	}
+
+	void moverBoxer(Direccion tecla)
+	{
+		if (boxer == NULL) return;
+		boxer->elegirMirada(tecla);
+		int dx = 0;
+		int dy = 0;
+		if (tecla == Izquierda) dx = -1;
+		if (tecla == Derecha) dx = 1;
+		if (tecla == Arriba) dy = -1;
+		if (tecla == Abajo) dy = 1;
+		if (dx == 0 && dy == 0)
+		{
+			boxer->setCaminando(false);
+			return;
+		}
+		int avance = (dx != 0 && dy != 0) ? 28 : 40;
+		int px = boxer->getPieX();
+		int py = boxer->getPieY();
+		bool camino = false;
+		if (deslizar(px, py, dx, 0, avance)) camino = true;
+		if (deslizar(px, py, 0, dy, avance)) camino = true;
+		boxer->ponerPies(px, py);
+		boxer->setCaminando(camino);
+	}
+
+	bool deslizar(int& px, int& py, int sx, int sy, int avance)
+	{
+		if (sx == 0 && sy == 0) return false;
+		int paso = avance;
+		while (paso >= 8)
+		{
+			if (!huellaBloqueada(px + sx * paso, py + sy * paso))
+			{
+				px += sx * paso;
+				py += sy * paso;
+				return true;
+			}
+			paso -= 8;
+		}
+		return false;
+	}
+
+	void sumarEfecto(float x, float y, int tipo)
+	{
+		Efecto e;
+		e.x = x;
+		e.y = y;
+		e.tipo = tipo;
+		e.hasta = relojCombate + (tipo == 1 ? 110 : 205);
+		efectos.push_back(e);
+	}
+
+	void crearProyectil(float x, float y, float vx, float vy, Proyectil::Tipo tipo)
+	{
+		float largo = sqrtf(vx * vx + vy * vy);
+		if (largo < 0.01f) return;
+		vx /= largo;
+		vy /= largo;
+		float rapidez = 1.44f;
+		if (tipo == Proyectil::Tipo::Herradura) rapidez = 2.2f;
+		if (tipo == Proyectil::Tipo::Botella) rapidez = 1.15f;
+		Proyectil* p = new Proyectil(x, y, vx * rapidez, vy * rapidez, tipo);
+		if (p->esHerradura()) p->alcance = 680;
+		p->anclar();
+		proyectiles.push_back(p);
+	}
+
+	bool enAlcance(float px, float py, float vx, float vy)
+	{
+		if (boxer == NULL) return false;
+		float dx = px - boxer->getPieX();
+		float dy = py - boxer->getPieY();
+		if (dx * vx + dy * vy < 0) return false;
+		if (dx < 0) dx = -dx;
+		if (dy < 0) dy = -dy;
+		return dx <= 580.0f && dy <= 320.0f;
+	}
+
+	void aplicarGolpe()
+	{
+		if (boxer == NULL) return;
+		float vx, vy;
+		boxer->vectorMirada(vx, vy);
+		for (int i = 0; i < (int)humanos.size(); i++)
+		{
+			if (!humanos[i]->estaVivo()) continue;
+			if (enAlcance((float)humanos[i]->getPieX(), (float)humanos[i]->getPieY(), vx, vy))
+				humanos[i]->recibirDano(vx, vy);
+		}
+		if (granjero != NULL && granjero->estaVivo() && enAlcance((float)granjero->getPieX(), (float)granjero->getPieY(), vx, vy))
+			granjero->recibirDano();
+		for (int i = 0; i < (int)proyectiles.size(); i++)
+		{
+			if (!proyectiles[i]->activa || proyectiles[i]->esHerradura()) continue;
+			if (enAlcance(proyectiles[i]->x, proyectiles[i]->y, vx, vy)) proyectiles[i]->activa = false;
+		}
+		sumarEfecto((float)boxer->getPieX() + vx * 328.0f, (float)boxer->getPieY() + vy * 116.0f - 176.0f, 0);
+	}
+
+	void rumboHacia(int x0, int y0, int x1, int y1, float& vx, float& vy)
+	{
+		float dirs[8][2] = {
+			{ 1, 0 }, { 0.7071f, 0.7071f }, { 0, 1 }, { -0.7071f, 0.7071f },
+			{ -1, 0 }, { -0.7071f, -0.7071f }, { 0, -1 }, { 0.7071f, -0.7071f }
+		};
+		float dx = (float)(x1 - x0);
+		float dy = (float)(y1 - y0);
+		if (dx == 0 && dy == 0)
+		{
+			vx = 1;
+			vy = 0;
+			return;
+		}
+		int sector = (int)floorf(atan2f(dy, dx) / (3.14159265f / 4.0f) + 0.5f);
+		sector = (sector % 8 + 8) % 8;
+		vx = dirs[sector][0];
+		vy = dirs[sector][1];
+	}
+
+	void atacarEnemigos()
+	{
+		for (int i = 0; i < (int)humanos.size(); i++)
+		{
+			if (!humanos[i]->soltarBotella(relojCombate)) continue;
+			float vx, vy;
+			vectorDe(humanos[i]->getTiro(), vx, vy);
+			crearProyectil((float)humanos[i]->getPieX() + vx * 188.0f, (float)humanos[i]->getPieY() + vy * 96.0f, vx, vy, Proyectil::Tipo::Botella);
+		}
+		if (granjero == NULL || !granjero->estaVivo() || boxer == NULL) return;
+		granjero->mirarA(boxer->getPieX(), boxer->getPieY());
+		if (granjero->quererApuntar(relojCombate))
+		{
+			float vx, vy;
+			rumboHacia(granjero->getPieX(), granjero->getPieY(), boxer->getPieX(), boxer->getPieY(), vx, vy);
+			crearProyectil((float)granjero->getPieX() + vx * 188.0f, (float)granjero->getPieY() + vy * 96.0f, vx, vy, Proyectil::Tipo::Bala);
+			sumarEfecto((float)granjero->getPieX(), (float)granjero->getPieY() - 260.0f, 1);
+		}
+		if (!granjero->quererDisparar(relojCombate)) return;
+		float dirs[8][2] = {
+			{ 1, 0 }, { 0.7071f, 0.7071f }, { 0, 1 }, { -0.7071f, 0.7071f },
+			{ -1, 0 }, { -0.7071f, -0.7071f }, { 0, -1 }, { 0.7071f, -0.7071f }
+		};
+		for (int i = 0; i < 8; i++)
+			crearProyectil((float)granjero->getPieX() + dirs[i][0] * 188.0f, (float)granjero->getPieY() + dirs[i][1] * 96.0f, dirs[i][0], dirs[i][1], Proyectil::Tipo::Bala);
+		sumarEfecto((float)granjero->getPieX(), (float)granjero->getPieY() - 260.0f, 1);
+	}
+
+	void dejarHerradura(Proyectil* p)
+	{
+		p->enPiso = true;
+		p->vx = 0;
+		p->vy = 0;
+		p->edad = 0;
+		p->xAntes = p->x;
+		p->yAntes = p->y;
+		p->verX = p->x;
+		p->verY = p->y;
+	}
+
+	bool cercaDeBoxer(float x, float y, float radio)
+	{
+		if (boxer == NULL) return false;
+		float dx = boxer->getPieX() - x;
+		float dy = boxer->getPieY() - y;
+		return dx * dx + dy * dy <= radio * radio;
+	}
+
+	void moverProyectiles()
+	{
+		for (int i = 0; i < (int)proyectiles.size(); i++)
+		{
+			Proyectil* p = proyectiles[i];
+			if (!p->activa) continue;
+			if (p->enPiso)
+			{
+				p->edad += 30;
+				if (p->edad > 7000) p->activa = false;
+				else if (cercaDeBoxer(p->x, p->y, 184))
+				{
+					boxer->recogerHerradura();
+					p->activa = false;
+				}
+				continue;
+			}
+			float xAntesPaso = p->x;
+			float yAntesPaso = p->y;
+			p->avanzar(30);
+			if (p->esHerradura())
+			{
+				float pasoX = p->x - xAntesPaso;
+				float pasoY = p->y - yAntesPaso;
+				p->recorrido += sqrtf(pasoX * pasoX + pasoY * pasoY);
+			}
+			if (bloqueado(System::Drawing::Rectangle((int)p->x - 2, (int)p->y - 2, 4, 4), false))
+			{
+				if (p->esHerradura())
+				{
+					p->x = xAntesPaso;
+					p->y = yAntesPaso;
+					dejarHerradura(p);
+				}
+				else p->activa = false;
+				continue;
+			}
+			if (p->esHerradura() && p->alcance > 0 && p->recorrido >= p->alcance)
+			{
+				float pasoLargo = sqrtf((p->x - xAntesPaso) * (p->x - xAntesPaso) + (p->y - yAntesPaso) * (p->y - yAntesPaso));
+				float sobra = p->recorrido - p->alcance;
+				if (pasoLargo > 0.01f && sobra > 0.0f && sobra < pasoLargo)
+				{
+					float queda = (pasoLargo - sobra) / pasoLargo;
+					p->x = xAntesPaso + (p->x - xAntesPaso) * queda;
+					p->y = yAntesPaso + (p->y - yAntesPaso) * queda;
+				}
+				p->recorrido = p->alcance;
+				dejarHerradura(p);
+				continue;
+			}
+			if (p->esHerradura())
+			{
+				bool golpeo = false;
+				for (int h = 0; h < (int)humanos.size(); h++)
+				{
+					if (!humanos[h]->estaVivo()) continue;
+					float dx = humanos[h]->getPieX() - p->x;
+					float dy = humanos[h]->getPieY() - p->y;
+					if (dx < 0) dx = -dx;
+					if (dy < 0) dy = -dy;
+					if (dx < 196.0f && dy < 136.0f)
+					{
+						humanos[h]->recibirDano(p->vx, p->vy);
+						sumarEfecto((float)humanos[h]->getPieX(), (float)humanos[h]->getPieY() - 232.0f, 0);
+						dejarHerradura(p);
+						golpeo = true;
+						break;
+					}
+				}
+				if (!golpeo && granjero != NULL && granjero->estaVivo())
+				{
+					float dx = granjero->getPieX() - p->x;
+					float dy = granjero->getPieY() - p->y;
+					if (dx < 0) dx = -dx;
+					if (dy < 0) dy = -dy;
+					if (dx < 196.0f && dy < 136.0f)
+					{
+						granjero->recibirDano();
+						sumarEfecto((float)granjero->getPieX(), (float)granjero->getPieY() - 232.0f, 0);
+						dejarHerradura(p);
+					}
+				}
+			}
+			else if (boxer != NULL && !boxer->esInvulnerable())
+			{
+				float dx = boxer->getPieX() - p->x;
+				float dy = boxer->getPieY() - p->y;
+				if (dx < 0) dx = -dx;
+				if (dy < 0) dy = -dy;
+				if (dx < 184.0f && dy < 116.0f)
+				{
+					boxer->recibirDano();
+					sumarEfecto((float)boxer->getPieX(), (float)boxer->getPieY() - 176.0f, 0);
+					p->activa = false;
+				}
+			}
+		}
+		for (int i = 0; i < (int)proyectiles.size(); )
+		{
+			if (!proyectiles[i]->activa)
+			{
+				delete proyectiles[i];
+				proyectiles.erase(proyectiles.begin() + i);
+			}
+			else i++;
+		}
+		for (int i = 0; i < (int)efectos.size(); )
+		{
+			if (efectos[i].hasta <= relojCombate) efectos.erase(efectos.begin() + i);
+			else i++;
+		}
+	}
+
+	int enemigosVivos()
+	{
+		int n = 0;
+		for (int i = 0; i < (int)humanos.size(); i++)
+			if (humanos[i]->estaVivo()) n++;
+		if (granjero != NULL && granjero->estaVivo()) n++;
+		return n;
+	}
+
+	bool enAcceso()
+	{
+		if (boxer == NULL) return false;
+		int px = boxer->getPieX();
+		int py = boxer->getPieY();
+		return px >= accesoX && px < accesoX + accesoAncho && py >= accesoY && py < accesoY + accesoAlto;
+	}
+
+	void moverJones()
+	{
+		if (granjero == NULL || !granjero->estaVivo() || boxer == NULL) return;
+		if (granjero->enGolpe() || granjero->enRetroceso())
+		{
+			granjero->setCaminando(false);
+			return;
+		}
+		int px = granjero->getPieX();
+		int py = granjero->getPieY();
+		int mx = boxer->getPieX();
+		int my = boxer->getPieY();
+		int dx = 0;
+		int dy = 0;
+		if (mx - px > 90) dx = 1;
+		else if (px - mx > 90) dx = -1;
+		if (my - py > 60) dy = 1;
+		else if (py - my > 60) dy = -1;
+		if (dx == 0 && dy == 0)
+		{
+			granjero->setCaminando(false);
+			granjero->mirarA(mx, my);
+			return;
+		}
+		int avance = (dx != 0 && dy != 0) ? 12 : 16;
+		int nx = px;
+		int ny = py;
+		bool camino = false;
+		if (deslizar(nx, ny, dx, 0, avance)) camino = true;
+		if (deslizar(nx, ny, 0, dy, avance)) camino = true;
+		if (camino) granjero->ponerPies(nx, ny);
+		if (dx != 0) granjero->mirar(dx > 0 ? Derecha : Izquierda);
+		else if (dy != 0) granjero->mirar(dy > 0 ? Abajo : Arriba);
+		granjero->setCaminando(camino);
+	}
+
+	void moverPatrullero(Humano* humano)
+	{
+		humano->encarar(boxer->getPieX(), boxer->getPieY());
+		humano->mover(Ninguno, 2880, 720);
+		if (!humano->enGolpe()) return;
+
+		int empujeX, empujeY;
+		humano->pasoDeImpacto(empujeX, empujeY);
+		int x = humano->getPieX();
+		int y = humano->getPieY();
+		if (empujeX != 0 && !huellaBloqueada(x + empujeX, y)) x += empujeX;
+		if (empujeY != 0 && !huellaBloqueada(x, y + empujeY)) y += empujeY;
+		humano->ponerPies(x, y);
+	}
+
+	void pasoCombate(Direccion tecla)
+	{
+		if (boxer == NULL || derrota || victoria) return;
+		if (esperaCine || !cortePedido.empty()) return;
+		relojCombate += 30;
+		boxer->tick(30);
+		int evento = boxer->consumirEvento();
+		if (evento == 1 && boxer->getHerraduras() > 0)
+		{
+			float vx, vy;
+			boxer->vectorMirada(vx, vy);
+			boxer->gastarHerradura();
+			crearProyectil((float)boxer->getPieX() + vx * 440.0f, (float)boxer->getPieY() + vy * 256.0f, vx, vy, Proyectil::Tipo::Herradura);
+		}
+		else if (evento == 2) aplicarGolpe();
+
+		if (!boxer->enAtaque() || boxer->getAtaqueMs() >= 240) moverBoxer(tecla);
+		else boxer->setCaminando(false);
+
+		for (int i = 0; i < (int)humanos.size(); i++)
+			moverPatrullero(humanos[i]);
+		if (granjero != NULL) granjero->mover(Ninguno, 2880, 720);
+		moverJones();
+		atacarEnemigos();
+		moverProyectiles();
+
+		if (boxer->getVidas() <= 0)
+		{
+			derrota = true;
+			aviso = "Boxer cayo. Pulsa R para volver a la taberna.";
+			return;
+		}
+		if (enemigosVivos() == 0)
+		{
+			for (int i = 0; i < (int)humanos.size(); i++)
+				if (humanos[i]->enGolpe()) return;
+			if (pisoJones == 2)
+			{
+				victoria = true;
+				aviso = "Boxer tomo la casa de Jones. Pulsa E para seguir.";
+				return;
+			}
+			if (enAcceso()) pedirCine("n2_jones", "jones_piso2");
+		}
+	}
+
+	void ordenarCapas(vector<Capa>& capas)
+	{
+		for (int i = 1; i < (int)capas.size(); i++)
+		{
+			Capa clave = capas[i];
+			int j = i - 1;
+			while (j >= 0 && antes(clave, capas[j]))
+			{
+				capas[j + 1] = capas[j];
+				j--;
+			}
+			capas[j + 1] = clave;
+		}
+	}
+
+	void dibujarCelda(Graphics^ g, Bitmap^ img, int fila, int col, float x, float y, int lado)
+	{
+		if (img == nullptr || img->Width < 8 || img->Height < 8) return;
+		int celda = img->Width / 8;
+		if (fila < 0) fila = 0;
+		if (col < 0) col = 0;
+		if (fila > 7) fila = 7;
+		if (col > 7) col = 7;
+		System::Drawing::Rectangle origen(col * celda, fila * celda, celda, celda);
+		g->DrawImage(img, System::Drawing::RectangleF(x - lado / 2.0f, y - lado / 2.0f, (float)lado, (float)lado), origen, GraphicsUnit::Pixel);
+	}
+
+	void dibujarProyectil(Graphics^ g, Proyectil* p)
+	{
+		GraphicsState^ estado = g->Save();
+		float s = tallaEn((int)p->verY);
+		if (p->esHerradura())
+		{
+			Bitmap^ img = cargarPng("herradura_giro_8x8.png");
+			float levanta = (p->enPiso ? 64.0f : 248.0f) * s;
+			int lado = (int)(232.0f * s);
+			int col = p->enPiso ? 0 : (p->edad / 42) % 8;
+			g->InterpolationMode = InterpolationMode::NearestNeighbor;
+			dibujarCelda(g, img, p->filaGiro, col, p->verX, p->verY - levanta, lado);
+			g->Restore(estado);
+			return;
+		}
+		if (p->tipo == Proyectil::Tipo::Botella)
+		{
+			Bitmap^ img = cargarPng("niveles_2_3/sprites/acciones_64/efectos/botella_cerveza_giro_8x8_64.png");
+			int cuadro = p->edad / 30 % 64;
+			dibujarCelda(g, img, cuadro / 8, cuadro % 8, p->verX, p->verY - 164.0f * s, (int)(180.0f * s));
+			g->Restore(estado);
+			return;
+		}
+		float altura = 164.0f * s;
+		g->TranslateTransform(p->verX, p->verY - altura);
+		g->RotateTransform(atan2f(p->vy, p->vx) * 180.0f / 3.14159265f);
+		Bitmap^ img = cargarPng("proyectil.png");
+		if (img != nullptr) g->DrawImage(img, System::Drawing::RectangleF(-96 * s, -44 * s, 192 * s, 88 * s));
+		g->Restore(estado);
+	}
+
+	float tallaEn(int pieY)
+	{
+		Escena* e = buscarEscena(escenaId);
+		int arriba = 1040;
+		int abajo = 2840;
+		if (e != NULL)
+		{
+			arriba = e->minY;
+			abajo = e->maxY;
+		}
+		float tramo = (float)(abajo - arriba);
+		if (tramo < 1) tramo = 1;
+		float t = (pieY - arriba) / tramo;
+		if (t < 0) t = 0;
+		if (t > 1) t = 1;
+		return 0.72f + 0.50f * t;
+	}
+
+	Bitmap^ celdaDe(const char* nombre, Bitmap^ hoja, int fila, int col, int filas, int columnas)
+	{
+		if (hoja == nullptr) return nullptr;
+		if (filas < 1) filas = 1;
+		if (columnas < 1) columnas = 1;
+		if (fila < 0) fila = 0;
+		if (col < 0) col = 0;
+		if (fila >= filas) fila = filas - 1;
+		if (col >= columnas) col = columnas - 1;
+		string clave = string(nombre) + ":" + to_string(fila) + ":" + to_string(col);
+		for (int i = 0; i < (int)celdas.size(); i++)
+			if (celdas[i].clave == clave) return celdas[i].bmp;
+		int cw = hoja->Width / columnas;
+		int ch = hoja->Height / filas;
+		if (cw < 1) cw = 1;
+		if (ch < 1) ch = 1;
+		Bitmap^ bmp = gcnew Bitmap(cw, ch, PixelFormat::Format32bppPArgb);
+		Graphics^ recorte = Graphics::FromImage(bmp);
+		recorte->CompositingMode = CompositingMode::SourceCopy;
+		recorte->InterpolationMode = InterpolationMode::NearestNeighbor;
+		recorte->DrawImage(hoja, System::Drawing::Rectangle(0, 0, cw, ch), System::Drawing::Rectangle(col * cw, fila * ch, cw, ch), GraphicsUnit::Pixel);
+		delete recorte;
+		CeldaGuardada guardada;
+		guardada.clave = clave;
+		guardada.bmp = bmp;
+		celdas.push_back(guardada);
+		return bmp;
+	}
+
+	void dibujarConTalla(Graphics^ g, Sprite* quien, const char* nombre, Bitmap^ img, float inclinacion = 0.0f)
+	{
+		System::Drawing::Rectangle cuerpo = quien->getCuerpoVisual();
+		float pieX = cuerpo.X + cuerpo.Width / 2.0f;
+		float pieY = quien->getPieVisualY();
+		float s = tallaEn((int)pieY);
+		Bitmap^ celda = celdaDe(nombre, img, quien->getIndiceY(), quien->getIndiceX(), quien->getFilas(), quien->getColumnas());
+		if (inclinacion == 0.0f)
+			quien->dibujarRecorte(g, celda, pieX, pieY, s);
+		else
+		{
+			GraphicsState^ estado = g->Save();
+			g->TranslateTransform(pieX, pieY);
+			g->RotateTransform(inclinacion);
+			quien->dibujarRecorte(g, celda, 0.0f, 0.0f, s);
+			g->Restore(estado);
+		}
+		float dw = cuerpo.Width * s;
+		float dh = cuerpo.Height * s;
+		float anchoPata = dw * 0.28f;
+		float altoPata = dh * 0.22f;
+		System::Drawing::Rectangle patas((int)(pieX - anchoPata / 2.0f), (int)(pieY - altoPata), (int)anchoPata, (int)(altoPata + dh * 0.06f));
+		cubrir(g, patas, (int)pieY);
+	}
+
+	void dibujarCombate(Graphics^ g)
+	{
+		if (boxer == NULL) return;
+		vector<Capa> capas;
+		Capa jugador;
+		jugador.profundidad = (int)boxer->getPieVisualY();
+		jugador.tipo = 1;
+		jugador.indice = 0;
+		capas.push_back(jugador);
+		for (int i = 0; i < (int)humanos.size(); i++)
+		{
+			if (humanos[i]->getVidas() <= 0 && !humanos[i]->enGolpe()) continue;
+			Capa c;
+			c.profundidad = (int)humanos[i]->getPieVisualY();
+			c.tipo = 2;
+			c.indice = i;
+			capas.push_back(c);
+		}
+		if (granjero != NULL && (granjero->estaVivo() || granjero->enGolpe()))
+		{
+			Capa c;
+			c.profundidad = (int)granjero->getPieVisualY();
+			c.tipo = 3;
+			c.indice = 0;
+			capas.push_back(c);
+		}
+		ordenarCapas(capas);
+		for (int i = 0; i < (int)capas.size(); i++)
+		{
+			if (capas[i].tipo == 1)
+			{
+				boxer->prepararCuadro(relojCombate);
+				if (!boxer->parpadea(relojCombate))
+				{
+					const char* nombreHoja = "boxer_marcha_4x8_HD.png";
+					if (boxer->getAtaque() == 1) nombreHoja = "boxer_lanzamiento_4x8_HD.png";
+					else if (boxer->getAtaque() == 2) nombreHoja = "boxer_golpe_4x8_HD.png";
+					dibujarConTalla(g, boxer, nombreHoja, cargarPng(nombreHoja));
+				}
+			}
+			else if (capas[i].tipo == 2)
+			{
+				Humano* humano = humanos[capas[i].indice];
+				humano->prepararCuadro();
+				const char* hoja = "humano_botella_8x8.png";
+				dibujarConTalla(g, humano, hoja, cargarPng(hoja), humano->inclinacionImpacto());
+			}
+			else
+			{
+				granjero->prepararCuadro();
+				dibujarConTalla(g, granjero, "granjero_jones_8x8.png", cargarPng("granjero_jones_8x8.png"));
+			}
+		}
+		for (int i = 0; i < (int)proyectiles.size(); i++)
+			if (proyectiles[i]->activa) dibujarProyectil(g, proyectiles[i]);
+		for (int i = 0; i < (int)efectos.size(); i++)
+		{
+			string archivo = efectos[i].tipo == 1 ? "destello.png" : "impacto.png";
+			Bitmap^ img = cargarPng(archivo);
+			if (img == nullptr) continue;
+			g->DrawImage(img, System::Drawing::RectangleF(efectos[i].x - 24, efectos[i].y - 24, 48, 48));
+		}
+		if (debug)
+		{
+			g->DrawRectangle(Pens::Lime, boxer->getPieX() - 100, boxer->getPieY() - 36, 200, 72);
+			if (pisoJones == 1 && enemigosVivos() == 0)
+				g->DrawRectangle(Pens::Yellow, accesoX, accesoY, accesoAncho, accesoAlto);
+		}
+	}
+
+	void dibujarHudJones(Graphics^ g, int ancho, int alto)
+	{
+		if (!enJones || boxer == NULL) return;
+		if (static_cast<Font^>(fuenteHudJones) == nullptr)
+			fuenteHudJones = gcnew Font(L"Georgia", 16, FontStyle::Bold);
+		Bitmap^ llena = cargarPng("vida_llena.png");
+		Bitmap^ vacia = cargarPng("vida_vacia.png");
+		SolidBrush^ caja = gcnew SolidBrush(Color::FromArgb(210, 24, 17, 15));
+		SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(247, 224, 195));
+		g->FillRectangle(caja, 24, 18, 260, 52);
+		g->DrawString(L"Boxer", fuenteHudJones, crema, 36.0f, 30.0f);
+		for (int i = 0; i < 3; i++)
+		{
+			Bitmap^ corazon = i < boxer->getVidas() ? llena : vacia;
+			if (corazon != nullptr) g->DrawImage(corazon, System::Drawing::Rectangle(128 + i * 42, 26, 34, 34));
+		}
+		if (pisoJones == 2 && granjero != NULL)
+		{
+			g->FillRectangle(caja, ancho - 260, 18, 236, 52);
+			g->DrawString(L"Jones", fuenteHudJones, crema, (float)(ancho - 246), 30.0f);
+			int vj = granjero->getVidas();
+			if (vj < 0) vj = 0;
+			for (int i = 0; i < 3; i++)
+			{
+				Bitmap^ corazon = i < vj ? llena : vacia;
+				if (corazon != nullptr) g->DrawImage(corazon, System::Drawing::Rectangle(ancho - 150 + i * 42, 26, 34, 34));
+			}
+		}
+		string linea = pisoJones == 1 ? "Taberna" : "Dormitorio";
+		if (derrota) linea = "Boxer cayo. Pulsa R para volver a la taberna.";
+		else if (victoria) linea = "Boxer tomo la casa de Jones. Pulsa E para seguir.";
+		else if (pisoJones == 1 && enemigosVivos() == 0) linea = "El paso de la derecha esta abierto.";
+		else linea += ". Enemigos: " + to_string(enemigosVivos()) + ". Herraduras: " + to_string(boxer->getHerraduras()) + "/4. Espacio lanza.";
+		g->FillRectangle(caja, 24, alto - 58, ancho - 48, 40);
+		g->DrawString(gcnew System::String(linea.c_str()), fuenteHudJones, crema, 36.0f, (float)(alto - 50));
+		delete caja;
+		delete crema;
+	}
+
+	bool enCasaJones() { return enJones; }
+	bool getDerrota() { return derrota; }
+	bool getVictoria() { return victoria; }
+
+	void lanzar()
+	{
+		if (!enJones || boxer == NULL || derrota || victoria) return;
+		if (boxer->getHerraduras() <= 0) return;
+		boxer->empezarAtaque(1);
+	}
+
+	void golpear()
+	{
+		if (!enJones || boxer == NULL || derrota || victoria) return;
+		boxer->empezarAtaque(2);
+	}
+
+	void entrarTrasCorte(const string& luego)
+	{
+		if (luego == "jones_piso1")
+		{
+			empezarNivel2();
+			return;
+		}
+		if (luego == "jones_piso2")
+		{
+			int vidas = boxer != NULL ? boxer->getVidas() : 3;
+			entrarPiso(2, vidas);
+			enJones = boxer != NULL;
+			fase = 2;
+			return;
+		}
+		if (!luego.empty()) entrarMapa(luego);
+	}
+
+	void empezarNivel2()
+	{
+		if (buscarEscena("jones_piso1") == NULL)
+		{
+			aviso = "Falta el mapa de la taberna.";
+			return;
+		}
+		cargarAcceso();
+		entrarPiso(1, 3);
+		if (boxer == NULL) return;
+		enJones = true;
+		fase = 2;
+		editor = false;
+		estadoPaso = Libre;
+		terminado = false;
+		finNivel = false;
+	}
+
+	void reiniciarNivel2()
+	{
+		if (!enJones) return;
+		entrarPiso(1, 3);
+		enJones = boxer != NULL;
+	}
+
+	void continuarTrasJones()
+	{
+		if (!enJones) return;
+		enJones = false;
+		derrota = false;
+		victoria = false;
+		borrarEnemigos();
+		borrarProyectiles();
+		if (boxer != NULL)
+		{
+			delete boxer;
+			boxer = NULL;
+		}
+		altoMundo = 720;
+		anchoMundo = 2880;
+		fondoCocidoId = "";
+		n2completo = true;
+		jonesVencido = true;
+		pildoraHallada = true;
+		granjaPedida = true;
+		fase = 2;
+		pedirCine("n2_03", "n2_granja_animal");
+	}

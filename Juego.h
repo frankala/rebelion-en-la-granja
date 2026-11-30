@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 // SI TE PREGUNTAN: Juego es el controlador. No conoce el Panel.
-// Lee los CSV, crea al jugador, a los 11 animales, a las 5 ratas y al cuervo.
+// Lee los CSV, crea al jugador, los animales de los corrales, las ratas y el cuervo.
 // llaves[5] y abiertas[5] son los 5 colores. El jugador es el puntero cerdo.
 //
 // Si te dicen "busca la logica", di estas funciones:
@@ -9,10 +9,10 @@
 //   bloqueado         la huella contra cercas, portones cerrados y el borde
 //   interactuar       la tecla E: rata, cuervo, porton, escalera, puerta, atril
 //   abrirConCuervo    abre todos los corrales cuya llave ya tienes.
-//   actualizarAnimales mueve a los 11 aunque tu cambies de escena
+//   actualizarAnimales mueve el grupo aunque tu cambies de escena
 //   mover             la logica corre cada 30 ms; el dibujo va mas seguido
 //   dibujar           fondo ya pintado, camara, y encima los que se mueven
-// El nivel termina en interactuar, en el atril, cuando los 11 estan en Esperar.
+// El nivel termina en el atril cuando todos los animales estan en Esperar.
 #include <string>
 #include <fstream>
 #include <cstdlib>
@@ -27,6 +27,10 @@
 #include "Rata.h"
 #include "Cuervo.h"
 #include "Accion64.h"
+#include "Boxer.h"
+#include "Humano.h"
+#include "Granjero.h"
+#include "Proyectil.h"
 using namespace std;
 using namespace System::Drawing::Drawing2D;
 using namespace System::Drawing::Imaging;
@@ -95,6 +99,25 @@ struct CacheEscena
 {
 	string id;
 	vector<CachePieza> piezas;
+};
+
+struct Efecto
+{
+	float x, y;
+	int hasta;
+	int tipo;
+};
+
+struct PngGuardado
+{
+	string nombre;
+	msclr::gcroot<Bitmap^> bmp;
+};
+
+struct CeldaGuardada
+{
+	string clave;
+	msclr::gcroot<Bitmap^> bmp;
 };
 
 //HAMP Explica: Juego crea, mueve, choca, borra y dibuja. No conoce el Panel.
@@ -177,7 +200,23 @@ private:
 	int balaViva;
 	int balaX, balaY, balaDx, balaDy;
 	int anchoMundo;
+	int altoMundo;
+	bool enJones;
+	int pisoJones;
+	int relojCombate;
+	bool derrota;
+	bool victoria;
+	Boxer* boxer;
+	Granjero* granjero;
+	vector<Humano*> humanos;
+	vector<Proyectil*> proyectiles;
+	vector<Efecto> efectos;
+	vector<PngGuardado> pngs;
+	vector<CeldaGuardada> celdas;
+	string carpetaAssets;
+	int accesoX, accesoY, accesoAncho, accesoAlto;
 	bool vioHuellas;
+	bool entradaCaminoPendiente = false;
 	bool vioSacos;
 	bool ambienteBoxer;
 	bool ambienteNapoleon;
@@ -187,11 +226,29 @@ private:
 	int nAct;
 	int vidaJugador;
 	int vidaJefe;
+	static constexpr int napoleonFinalX = 2010;
+	static constexpr int alturaBalaFinal = 115;
+	static constexpr int cuervoFinalX = 1640;
+	static constexpr int cuervoFinalY = 526;
+	struct PerroFinal
+	{
+		int x, y, avisoMs, animMs;
+		bool activo;
+	};
+	PerroFinal perrosFinal[3] = {};
+	int napoleonFinalY, sentidoNapoleon;
+	int relojTiroFinal, relojPerrosFinal, cantidadPerrosFinal;
+	int origenEmbestidaX, origenEmbestidaY, metaEmbestidaX;
+	int tramoEmbestida = 0;
+	int cargaFinalMs = 0;
+	bool qFinalAbajo = false;
+	bool impactoEmbestidaFinal;
 	int faseJefe;
 	int ckX, ckY;
 	int refugioX, refugioY;
 	int invulJugador;
 	int pulsoE;
+	static constexpr int cantidadMandamientos = 8;
 	int panelRegla;
 	int eleccionFinal;
 	int golpeEmbestida;
@@ -199,8 +256,6 @@ private:
 	bool tieneLlavero;
 	bool almacenAbierto;
 	bool jonesVencido;
-	bool pruebaPlano;
-	bool pruebaLibro;
 	bool vioMuerteBoxer;
 	bool herraduraSuelo;
 	bool pildoraHallada;
@@ -233,7 +288,6 @@ private:
 	int checkpointX, checkpointY;
 	int golpesDuelo;
 	bool finNivel;
-	bool planTrasVoz;
 	int esperaPlan;
 	int iaUsos;
 	int enojoG[4];
@@ -308,6 +362,9 @@ private:
 	msclr::gcroot<Bitmap^> fondoRapidoCorrales;
 	msclr::gcroot<Bitmap^> fondoRapidoAltillo;
 	msclr::gcroot<Bitmap^> fondoRapidoPodio;
+	msclr::gcroot<Bitmap^> fondoRapidoJones1;
+	msclr::gcroot<Bitmap^> fondoRapidoJones2;
+	msclr::gcroot<Font^> fuenteHudJones;
 	vector<CacheEscena> capasListas;
 
 	static int aEntero(const string& s) { return atoi(s.c_str()); }
@@ -486,6 +543,9 @@ private:
 
 		lineas.clear();
 		if (!leerLineas(unir(carpeta, "animales.csv"), lineas)) return false;
+		string adicionales = unir(carpeta, "animales_adicionales.csv");
+		if (System::IO::File::Exists(gcnew System::String(adicionales.c_str()))
+			&& !leerLineas(adicionales, lineas)) return false;
 		for (int i = 0; i < (int)lineas.size(); i++)
 		{
 			if (lineas[i].size() == 0 || lineas[i][0] == '#') continue;
@@ -550,9 +610,9 @@ private:
 			error = "Falta la escena corrales";
 			return false;
 		}
-		if (animales.size() != 11 || ratas.size() != 5)
+		if (animales.size() < 11 || animales.size() > 16 || ratas.size() != 5)
 		{
-			error = "Se requieren once animales y cinco ratas";
+			error = "Se requieren de 11 a 16 animales y cinco ratas";
 			return false;
 		}
 		return true;
@@ -964,12 +1024,14 @@ private:
 	{
 		if (anchoPanel < 1) anchoPanel = 1;
 		if (altoPanel < 1) altoPanel = 1;
-		escala = altoPanel / 720.0f;
+		float altoMapa = altoMundo > 0 ? (float)altoMundo : 720.0f;
+		escala = altoPanel / altoMapa;
 		if (escala < 0.1f) escala = 0.1f;
 		float visible = anchoPanel / escala;
 		float maximo = (float)anchoMundo - visible;
 		if (maximo < 0) maximo = 0;
 		float px = (float)cerdo->getPieX();
+		if (enJones && boxer != NULL) px = (float)boxer->getPieX();
 		float objetivo = camara;
 		if (editor) objetivo = centroEditor - visible / 2.0f;
 		else objetivo = px - visible / 2.0f;
@@ -998,16 +1060,17 @@ private:
 		if (archivo == "escondite.png") return bmpEscondite;
 		if (archivo == "banco.png") return bmpBanco;
 		if (archivo == "tarima_atril.png") return bmpTarima;
-		return bmpPaja;
+		if (archivo.size() == 0) return bmpPaja;
+		return cargarPng(archivo);
 	}
 
 	Bitmap^ imagenAnimal(int id)
 	{
-		string nombre = "";
-		for (int i = 0; i < (int)animales.size(); i++)
-			if (animales[i]->getId() == id) nombre = animales[i]->getNombre();
+		Animal* animal = buscarAnimal(id);
+		if (animal == NULL) return bmpGallina;
+		if (animal->esCerdo()) return bmpCerdo;
+		string nombre = animal->getNombre();
 		if (nombre == "Oveja") return bmpOveja;
-		if (nombre == "Cerdito") return bmpCerdo;
 		if (nombre == "Vaca") return bmpVaca;
 		if (nombre == "Caballo") return bmpBoxer;
 		return bmpGallina;
@@ -1049,11 +1112,18 @@ private:
 
 	Bitmap^ copiarFondo(Bitmap^ origen)
 	{
-		Bitmap^ bmp = gcnew Bitmap(2880, 720, Imaging::PixelFormat::Format32bppPArgb);
+		return copiarFondoTam(origen, 2880, 720);
+	}
+
+	Bitmap^ copiarFondoTam(Bitmap^ origen, int ancho, int alto)
+	{
+		if (ancho < 1) ancho = 2880;
+		if (alto < 1) alto = 720;
+		Bitmap^ bmp = gcnew Bitmap(ancho, alto, Imaging::PixelFormat::Format32bppPArgb);
 		Graphics^ g = Graphics::FromImage(bmp);
 		g->CompositingMode = CompositingMode::SourceCopy;
 		g->InterpolationMode = InterpolationMode::NearestNeighbor;
-		g->DrawImage(origen, System::Drawing::Rectangle(0, 0, 2880, 720));
+		g->DrawImage(origen, System::Drawing::Rectangle(0, 0, ancho, alto));
 		delete g;
 		return bmp;
 	}
@@ -1084,6 +1154,18 @@ private:
 				fondoRapidoPodio = copiarFondo(bmpFondoPodio);
 			return fondoRapidoPodio;
 		}
+		if (escenaId == "jones_piso1")
+		{
+			if (static_cast<Bitmap^>(fondoRapidoJones1) == nullptr)
+				fondoRapidoJones1 = copiarFondoTam(cargarPng("fondo_jones_piso1.png"), 5760, 2880);
+			return fondoRapidoJones1;
+		}
+		if (escenaId == "jones_piso2")
+		{
+			if (static_cast<Bitmap^>(fondoRapidoJones2) == nullptr)
+				fondoRapidoJones2 = copiarFondoTam(cargarPng("fondo_jones_piso2.png"), 5760, 2880);
+			return fondoRapidoJones2;
+		}
 		if (static_cast<Bitmap^>(fondoRapidoCorrales) == nullptr)
 			fondoRapidoCorrales = copiarFondo(bmpFondoCorrales);
 		return fondoRapidoCorrales;
@@ -1103,7 +1185,15 @@ private:
 		g->PixelOffsetMode = PixelOffsetMode::Half;
 		g->SmoothingMode = SmoothingMode::None;
 		Bitmap^ img = abierto ? bmpPortonAbierto : imagenPieza(p.archivo);
-		g->DrawImage(img, System::Drawing::Rectangle(0, 0, w, h));
+		if (img == nullptr) img = bmpPaja;
+		if (!abierto && p.archivo == "jones_armario.png")
+		{
+			g->TranslateTransform((float)w, 0);
+			g->ScaleTransform(-1, 1);
+			g->DrawImage(img, System::Drawing::Rectangle(0, 0, w, h));
+			g->ResetTransform();
+		}
+		else g->DrawImage(img, System::Drawing::Rectangle(0, 0, w, h));
 		if (!abierto && p.puerta >= 0 && p.puerta < 5)
 		{
 			int cx = p.ancho / 2;
@@ -1261,7 +1351,9 @@ private:
 		int firma = firmaAbiertas();
 		if (fondoCocidoId == escenaId && firmaFondo == firma && static_cast<Bitmap^>(fondoCocido) != nullptr)
 			return fondoCocido;
-		Bitmap^ bmp = gcnew Bitmap(2880, 720, PixelFormat::Format32bppPArgb);
+		int wFondo = anchoMundo > 0 ? anchoMundo : 2880;
+		int hFondo = altoMundo > 0 ? altoMundo : 720;
+		Bitmap^ bmp = gcnew Bitmap(wFondo, hFondo, PixelFormat::Format32bppPArgb);
 		Graphics^ g = Graphics::FromImage(bmp);
 		g->InterpolationMode = InterpolationMode::NearestNeighbor;
 		g->PixelOffsetMode = PixelOffsetMode::Half;
@@ -1284,8 +1376,12 @@ private:
 		if (secuaz1 != NULL) secuaz1->anclar();
 		if (secuaz2 != NULL) secuaz2->anclar();
 		if (cuervo != NULL) cuervo->anclar();
+		if (boxer != NULL) boxer->anclar();
+		if (granjero != NULL) granjero->anclar();
 		for (int i = 0; i < (int)animales.size(); i++) animales[i]->anclar();
 		for (int i = 0; i < (int)ratas.size(); i++) ratas[i]->anclar();
+		for (int i = 0; i < (int)humanos.size(); i++) humanos[i]->anclar();
+		for (int i = 0; i < (int)proyectiles.size(); i++) proyectiles[i]->anclar();
 	}
 
 	void aplicarVisualTodos()
@@ -1297,8 +1393,12 @@ private:
 		if (secuaz1 != NULL) secuaz1->aplicarVisual(alfaDibujo);
 		if (secuaz2 != NULL) secuaz2->aplicarVisual(alfaDibujo);
 		if (cuervo != NULL) cuervo->aplicarVisual(alfaDibujo);
+		if (boxer != NULL) boxer->aplicarVisual(alfaDibujo);
+		if (granjero != NULL) granjero->aplicarVisual(alfaDibujo);
 		for (int i = 0; i < (int)animales.size(); i++) animales[i]->aplicarVisual(alfaDibujo);
 		for (int i = 0; i < (int)ratas.size(); i++) ratas[i]->aplicarVisual(alfaDibujo);
+		for (int i = 0; i < (int)humanos.size(); i++) humanos[i]->aplicarVisual(alfaDibujo);
+		for (int i = 0; i < (int)proyectiles.size(); i++) proyectiles[i]->aplicarVisual(alfaDibujo);
 	}
 
 	System::Drawing::Rectangle rectPieza(Pieza& p)
@@ -1336,6 +1436,8 @@ private:
 		string nombre = animal->getNombre();
 		if (nombre == "Oveja") return atlasOveja;
 		if (nombre == "Cerdito") return atlasCerdo;
+		if (nombre == "Bola de Nieve") return atlasBola;
+		if (nombre == "Napoleon") return atlasNapoleon;
 		if (nombre == "Vaca") return atlasVaca;
 		if (nombre == "Caballo") return atlasBoxer;
 		return atlasGallina;
@@ -1389,6 +1491,11 @@ private:
 
 	void dibujarVivos(Graphics^ g)
 	{
+		if (enJones)
+		{
+			dibujarCombate(g);
+			return;
+		}
 		Escena* e = buscarEscena(escenaId);
 		if (e == NULL) return;
 
@@ -1629,6 +1736,12 @@ public:
 	Juego(const string& carpetaDatos, bool continuar, int capitulo)
 	{
 		carpeta = carpetaDatos;
+		carpetaAssets = carpetaDatos;
+		{
+			int corteAssets = (int)carpetaAssets.find_last_of("\\/");
+			if (corteAssets > 0) carpetaAssets = carpetaAssets.substr(0, corteAssets);
+			carpetaAssets = unir(carpetaAssets, "assets");
+		}
 		error = "";
 		listo = false;
 		cerdo = NULL;
@@ -1695,6 +1808,9 @@ public:
 		if (napoleonNpc != NULL) delete napoleonNpc;
 		if (secuaz1 != NULL) delete secuaz1;
 		if (secuaz2 != NULL) delete secuaz2;
+		if (boxer != NULL) delete boxer;
+		borrarEnemigos();
+		borrarProyectiles();
 		for (int i = 0; i < (int)animales.size(); i++) delete animales[i];
 		for (int i = 0; i < (int)ratas.size(); i++) delete ratas[i];
 	}
@@ -1813,6 +1929,8 @@ public:
 		}
 		return n;
 	}
+
+	int getTotalAnimales() { return (int)animales.size(); }
 
 	int getTotalLlegaron()
 	{
@@ -1941,6 +2059,7 @@ public:
 
 	string getContexto()
 	{
+		if (enJones) return aviso;
 		if (!listo) return error;
 		if (esMapaNuevo()) return getContextoNuevo();
 		if (editor) return "F2 jugar | Arrastrar pieza | Shift grupo | Ctrl+S guardar";
@@ -1982,6 +2101,11 @@ public:
 
 	void interactuar()
 	{
+		if (enJones)
+		{
+			if (victoria) continuarTrasJones();
+			return;
+		}
 		if (!listo || editor || estadoPaso != Libre) return;
 		if (fase == 1) { hablarBoxer(); return; }
 		if (esMapaNuevo()) { interactuarNivel23(); return; }
@@ -2073,9 +2197,15 @@ public:
 
 	void pasoLogico(Direccion tecla, int anchoPanel, int altoPanel)
 	{
+		if (enJones)
+		{
+			pasoCombate(tecla);
+			calcularVista(anchoPanel, altoPanel);
+			return;
+		}
 		if (fase >= 1)
 		{
-			if (esperandoTexto || finNivel || accionBoxer.enCurso() || esperaCine || !cortePedido.empty()) tecla = Ninguno;
+			if (esperandoTexto || finNivel || accionBoxer.enCurso() || esperaCine || !cortePedido.empty() || entradaCaminoPendiente || (enCorredorFinal() && tramoEmbestida != 0)) tecla = Ninguno;
 			moverJugador(tecla);
 			if (cerdo != NULL && !finNivel && !accionBoxer.enCurso() && (cerdo->getDx() != 0 || cerdo->getDy() != 0))
 			{
@@ -2149,7 +2279,8 @@ public:
 		if (!vistaLista) calcularVista(anchoPanel, altoPanel);
 		else
 		{
-			escala = altoPanel / 720.0f;
+			float altoMapa = altoMundo > 0 ? (float)altoMundo : 720.0f;
+			escala = altoPanel / altoMapa;
 			if (escala < 0.1f) escala = 0.1f;
 			anchoVisible = anchoPanel / escala;
 			offsetX = 0;
@@ -2190,12 +2321,21 @@ public:
 		if (cam + srcW > (float)anchoMundo) srcW = (float)anchoMundo - cam;
 		if (srcW < 1) srcW = 1;
 
-		g->InterpolationMode = InterpolationMode::HighQualityBilinear;
-		g->PixelOffsetMode = PixelOffsetMode::HighQuality;
+		float altoMapa = altoMundo > 0 ? (float)altoMundo : 720.0f;
+		if (enJones)
+		{
+			g->InterpolationMode = InterpolationMode::NearestNeighbor;
+			g->PixelOffsetMode = PixelOffsetMode::Half;
+		}
+		else
+		{
+			g->InterpolationMode = InterpolationMode::HighQualityBilinear;
+			g->PixelOffsetMode = PixelOffsetMode::HighQuality;
+		}
 		g->SmoothingMode = SmoothingMode::None;
 		g->CompositingQuality = CompositingQuality::HighQuality;
 		g->DrawImage(fijo, System::Drawing::RectangleF(offsetX, 0, srcW * escala, (float)altoPanel),
-			System::Drawing::RectangleF(cam, 0, srcW, 720), GraphicsUnit::Pixel);
+			System::Drawing::RectangleF(cam, 0, srcW, altoMapa), GraphicsUnit::Pixel);
 
 		GraphicsState^ estado = g->Save();
 		g->TranslateTransform(offsetX, 0);
@@ -2206,6 +2346,7 @@ public:
 		g->CompositingQuality = CompositingQuality::HighSpeed;
 		dibujarVivos(g);
 		g->Restore(estado);
+		if (enJones) dibujarHudJones(g, anchoPanel, altoPanel);
 	}
 
 	int mundoX(int pantallaX)
@@ -2311,4 +2452,6 @@ public:
 	}
 #include "capitulo_metodos.inl"
 #include "nivel23_metodos.inl"
+#include "nivel3_final.inl"
+#include "nivel2_jones.inl"
 };

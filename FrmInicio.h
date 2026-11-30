@@ -4,7 +4,7 @@
 // SI TE PREGUNTAN: es el menu. main abre esta ventana, no el juego directo.
 // Iniciar juego la esconde y abre FrmSprite con ShowDialog.
 // Al cerrar el nivel vuelves aqui. Salir cierra el programa.
-// No tiene timer ni sprites. Solo pinta el titulo y los dos botones.
+// Dibuja el fondo y el titulo del menu, sin iniciar una partida.
 
 namespace RebelionGranja
 {
@@ -26,21 +26,22 @@ namespace RebelionGranja
 				Button^ seguir = gcnew Button();
 				seguir->Name = L"seguir";
 				seguir->Text = L"Continuar";
-				seguir->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
 				seguir->Size = System::Drawing::Size(280, 48);
 				seguir->FlatStyle = FlatStyle::Flat;
 				seguir->BackColor = Color::FromArgb(92, 64, 36);
 				seguir->ForeColor = Color::FromArgb(236, 226, 206);
 				seguir->Cursor = Cursors::Hand;
 				seguir->Click += gcnew EventHandler(this, &FrmInicio::btnContinuar_Click);
-			this->Controls->Add(seguir);
-			acomodar();
-		}
+				this->Controls->Add(seguir);
+				acomodar();
+			}
 		}
 
 	protected:
 		~FrmInicio()
 		{
+			if (fondoInicio != nullptr) delete fondoInicio;
+			if (fuenteBoton != nullptr) delete fuenteBoton;
 			if (components) delete components;
 		}
 
@@ -49,9 +50,10 @@ namespace RebelionGranja
 		Button^ btnIniciar;
 		Button^ btnNivel2;
 		Button^ btnNivel3;
+		Button^ btnCreditos;
 		Button^ btnSalir;
-		Drawing::Font^ fuenteTitulo;
-		Drawing::Font^ fuenteCuerpo;
+		Bitmap^ fondoInicio;
+		Drawing::Font^ fuenteBoton;
 
 		void InitializeComponent(void)
 		{
@@ -59,13 +61,18 @@ namespace RebelionGranja
 			this->btnIniciar = gcnew Button();
 			this->btnNivel2 = gcnew Button();
 			this->btnNivel3 = gcnew Button();
+			this->btnCreditos = gcnew Button();
 			this->btnSalir = gcnew Button();
-			this->fuenteTitulo = gcnew Drawing::Font(L"Georgia", 32, FontStyle::Bold);
-			this->fuenteCuerpo = gcnew Drawing::Font(L"Georgia", 14, FontStyle::Regular);
+			String^ rutaFondo = Path::Combine(Application::StartupPath, L"assets", L"menu", L"fondo_inicio.png");
+			if (File::Exists(rutaFondo))
+			{
+				Image^ original = Image::FromFile(rutaFondo);
+				try { fondoInicio = gcnew Bitmap(original); }
+				finally { delete original; }
+			}
 
 			this->btnIniciar->Name = L"n1";
 			this->btnIniciar->Text = L"Nivel 1";
-			this->btnIniciar->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
 			this->btnIniciar->Size = System::Drawing::Size(280, 48);
 			this->btnIniciar->Location = System::Drawing::Point(0, 0);
 			this->btnIniciar->FlatStyle = FlatStyle::Flat;
@@ -76,7 +83,6 @@ namespace RebelionGranja
 
 			this->btnNivel2->Name = L"n2";
 			this->btnNivel2->Text = L"Nivel 2";
-			this->btnNivel2->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
 			this->btnNivel2->Size = System::Drawing::Size(280, 48);
 			this->btnNivel2->FlatStyle = FlatStyle::Flat;
 			this->btnNivel2->BackColor = Color::FromArgb(92, 64, 36);
@@ -86,7 +92,6 @@ namespace RebelionGranja
 
 			this->btnNivel3->Name = L"n3";
 			this->btnNivel3->Text = L"Nivel 3";
-			this->btnNivel3->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
 			this->btnNivel3->Size = System::Drawing::Size(280, 48);
 			this->btnNivel3->FlatStyle = FlatStyle::Flat;
 			this->btnNivel3->BackColor = Color::FromArgb(72, 52, 40);
@@ -94,9 +99,16 @@ namespace RebelionGranja
 			this->btnNivel3->Cursor = Cursors::Hand;
 			this->btnNivel3->Click += gcnew EventHandler(this, &FrmInicio::btnNivel3_Click);
 
+			this->btnCreditos->Name = L"creditos";
+			this->btnCreditos->Text = L"Cr\u00e9ditos";
+			this->btnCreditos->FlatStyle = FlatStyle::Flat;
+			this->btnCreditos->BackColor = Color::FromArgb(72, 52, 40);
+			this->btnCreditos->ForeColor = Color::FromArgb(236, 226, 206);
+			this->btnCreditos->Cursor = Cursors::Hand;
+			this->btnCreditos->Click += gcnew EventHandler(this, &FrmInicio::btnCreditos_Click);
+
 			this->btnSalir->Name = L"salir";
 			this->btnSalir->Text = L"Salir";
-			this->btnSalir->Font = gcnew Drawing::Font(L"Georgia", 16, FontStyle::Bold);
 			this->btnSalir->Size = System::Drawing::Size(280, 48);
 			this->btnSalir->Location = System::Drawing::Point(0, 0);
 			this->btnSalir->FlatStyle = FlatStyle::Flat;
@@ -110,6 +122,7 @@ namespace RebelionGranja
 			this->Controls->Add(this->btnIniciar);
 			this->Controls->Add(this->btnNivel2);
 			this->Controls->Add(this->btnNivel3);
+			this->Controls->Add(this->btnCreditos);
 			this->Controls->Add(this->btnSalir);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::Manual;
@@ -117,30 +130,53 @@ namespace RebelionGranja
 			this->Bounds = Screen::PrimaryScreen->Bounds;
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->BackColor = Color::FromArgb(28, 22, 18);
-			this->Text = L"Rebelion en la granja";
+			this->Text = L"Rebeli\u00f3n en la granja";
 			this->DoubleBuffered = true;
 			this->Paint += gcnew PaintEventHandler(this, &FrmInicio::FrmInicio_Paint);
 			this->Resize += gcnew EventHandler(this, &FrmInicio::FrmInicio_Resize);
 			acomodar();
 		}
 
+		float escalaMenu()
+		{
+			return Math::Min(ClientSize.Width / 1280.0f, ClientSize.Height / 720.0f);
+		}
+
+		float margenMenu()
+		{
+			return ClientSize.Width * 0.072f;
+		}
+
+		float arribaMenu(float escala)
+		{
+			int cantidad = Controls[L"seguir"] == nullptr ? 5 : 6;
+			float altoContenido = (246 + cantidad * 43 + (cantidad - 1) * 10) * escala;
+			return (ClientSize.Height - altoContenido) / 2;
+		}
+
 		void acomodar()
 		{
-			int w = this->ClientSize.Width;
-			int h = this->ClientSize.Height;
-			if (w < 1 || h < 1) return;
-			int y = h / 2 + 10;
-			int x = w / 2 - 140;
-			if (y < 280) y = 280;
-			for each (Control^ control in this->Controls)
+			float escala = escalaMenu();
+			if (escala <= 0) return;
+			float tamFuente = 18 * escala;
+			Drawing::Font^ anterior = nullptr;
+			if (fuenteBoton == nullptr || Math::Abs(fuenteBoton->Size - tamFuente) > 0.1f)
 			{
-				if (control->Name == L"n1" || control->Name == L"n2" || control->Name == L"n3"
-					|| control->Name == L"seguir" || control->Name == L"salir")
-				{
-					control->Location = System::Drawing::Point(x, y);
-					y += 56;
-				}
+				anterior = fuenteBoton;
+				fuenteBoton = gcnew Drawing::Font(L"Georgia", tamFuente, FontStyle::Bold, GraphicsUnit::Pixel);
 			}
+			int x = (int)margenMenu();
+			float y = arribaMenu(escala) + 246 * escala;
+			int orden = 0;
+			for each (Control^ boton in gcnew cli::array<Control^>{ btnIniciar, btnNivel2, btnNivel3, Controls[L"seguir"], btnCreditos, btnSalir })
+			{
+				if (boton == nullptr) continue;
+				boton->Font = fuenteBoton;
+				boton->SetBounds(x, (int)y, (int)(246 * escala), (int)(43 * escala));
+				boton->TabIndex = orden++;
+				y += 53 * escala;
+			}
+			if (anterior != nullptr) delete anterior;
 		}
 
 		System::Void FrmInicio_Resize(System::Object^ sender, System::EventArgs^ e)
@@ -149,35 +185,54 @@ namespace RebelionGranja
 			this->Invalidate();
 		}
 
-		void dibujarCentro(Graphics^ g, String^ texto, Drawing::Font^ fuente, Brush^ tinta, int y)
+		void pintarFondo(Graphics^ g)
 		{
-			SizeF medida = g->MeasureString(texto, fuente);
-			float x = (this->ClientSize.Width - medida.Width) / 2.0f;
-			g->DrawString(texto, fuente, tinta, x, (float)y);
+			int w = ClientSize.Width;
+			int h = ClientSize.Height;
+			if (fondoInicio != nullptr)
+			{
+				float escala = Math::Max(w / (float)fondoInicio->Width, h / (float)fondoInicio->Height);
+				float ancho = fondoInicio->Width * escala;
+				float alto = fondoInicio->Height * escala;
+				g->InterpolationMode = Drawing2D::InterpolationMode::HighQualityBicubic;
+				g->DrawImage(fondoInicio, RectangleF((w - ancho) * 0.78f, (h - alto) / 2, ancho, alto));
+			}
+			System::Drawing::Rectangle zona(0, 0, Math::Max(1, w * 3 / 5), h);
+			Drawing2D::LinearGradientBrush^ sombra = gcnew Drawing2D::LinearGradientBrush(
+				zona, Color::FromArgb(126, 12, 11, 13), Color::FromArgb(0, 12, 11, 13), Drawing2D::LinearGradientMode::Horizontal);
+			g->FillRectangle(sombra, zona);
+			delete sombra;
 		}
 
 		System::Void FrmInicio_Paint(System::Object^ sender, PaintEventArgs^ e)
 		{
+			float escala = escalaMenu();
+			if (escala <= 0) return;
 			Graphics^ g = e->Graphics;
+			pintarFondo(g);
 			g->TextRenderingHint = System::Drawing::Text::TextRenderingHint::AntiAliasGridFit;
-			SolidBrush^ oro = gcnew SolidBrush(Color::FromArgb(232, 190, 96));
-			SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(236, 226, 206));
-			SolidBrush^ tenue = gcnew SolidBrush(Color::FromArgb(176, 160, 132));
-			Pen^ linea = gcnew Pen(Color::FromArgb(214, 168, 72), 2);
+			Drawing::Font^ titulo = gcnew Drawing::Font(L"Georgia", 60 * escala, FontStyle::Bold, GraphicsUnit::Pixel);
+			Drawing::Font^ segundaLinea = gcnew Drawing::Font(L"Georgia", 36 * escala, FontStyle::Bold, GraphicsUnit::Pixel);
+			Drawing::Font^ cuerpo = gcnew Drawing::Font(L"Georgia", 16 * escala, FontStyle::Regular, GraphicsUnit::Pixel);
+			SolidBrush^ oro = gcnew SolidBrush(Color::FromArgb(240, 192, 101));
+			SolidBrush^ crema = gcnew SolidBrush(Color::FromArgb(249, 237, 215));
+			Pen^ linea = gcnew Pen(Color::FromArgb(188, 146, 76), Math::Max(escala, 1.0f));
 
-			int base = this->ClientSize.Height / 2 - 210;
-			if (base < 40) base = 40;
-			dibujarCentro(g, L"REBELION EN LA GRANJA", fuenteTitulo, oro, base);
-			dibujarCentro(g, L"Granja Manor, Inglaterra", fuenteCuerpo, tenue, base + 70);
-			g->DrawLine(linea, this->ClientSize.Width / 2 - 220, base + 115, this->ClientSize.Width / 2 + 220, base + 115);
+			float x = margenMenu();
+			float y = arribaMenu(escala);
+			g->DrawString(L"REBELI\u00d3N", titulo, oro, x - 10 * escala, y);
+			g->DrawString(L"EN LA GRANJA", segundaLinea, crema, x - 6 * escala, y + 65 * escala);
+			g->DrawLine(linea, x, y + 114 * escala, x + 78 * escala, y + 114 * escala);
+			g->DrawString(L"Granja Manor, Inglaterra", cuerpo, oro, x - 3 * escala, y + 127 * escala);
+			g->DrawString(L"Jones se lleva el grano, los huevos y la leche.", cuerpo, crema, x - 3 * escala, y + 165 * escala);
+			g->DrawString(L"Al amanecer una carreta se llevar\u00e1 a los marcados.", cuerpo, crema, x - 3 * escala, y + 185 * escala);
+			g->DrawString(L"Esta noche los animales todav\u00eda est\u00e1n encerrados.", cuerpo, crema, x - 3 * escala, y + 205 * escala);
 
-			dibujarCentro(g, L"Jones se lleva el grano, los huevos y la leche.", fuenteCuerpo, crema, base + 150);
-			dibujarCentro(g, L"Al amanecer una carreta se llevara a los marcados.", fuenteCuerpo, crema, base + 188);
-			dibujarCentro(g, L"Esta noche los animales todavia estan encerrados.", fuenteCuerpo, crema, base + 226);
-
+			delete titulo;
+			delete segundaLinea;
+			delete cuerpo;
 			delete oro;
 			delete crema;
-			delete tenue;
 			delete linea;
 		}
 
@@ -269,6 +324,71 @@ namespace RebelionGranja
 				this->Show();
 				this->Activate();
 			}
+		}
+
+		Form^ crearCreditos()
+		{
+			Form^ ventana = gcnew Form();
+			ventana->Name = L"creditos";
+			ventana->Text = L"Cr\u00e9ditos";
+			ventana->ClientSize = System::Drawing::Size(580, 442);
+			ventana->StartPosition = FormStartPosition::CenterParent;
+			ventana->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			ventana->ShowInTaskbar = false;
+			ventana->MaximizeBox = false;
+			ventana->MinimizeBox = false;
+			ventana->BackColor = Color::FromArgb(36, 27, 23);
+			ventana->ForeColor = Color::FromArgb(249, 237, 215);
+			ventana->Font = gcnew Drawing::Font(L"Georgia", 12);
+
+			Color oro = Color::FromArgb(240, 192, 101);
+			Drawing::Font^ titulo = gcnew Drawing::Font(L"Georgia", 26, FontStyle::Bold);
+			Drawing::Font^ subtitulo = gcnew Drawing::Font(L"Georgia", 14, FontStyle::Bold);
+			agregarTextoCreditos(ventana, L"Cr\u00e9ditos", titulo, oro, 34, 24);
+			agregarTextoCreditos(ventana, L"Integrantes del grupo", subtitulo, oro, 34, 92);
+			agregarTextoCreditos(ventana,
+				L"Rodrigo Miguel Cahuana Cuti\nJose Carlos Vicuna Ara\nFrank Alonzo Alania Rodsriguez",
+				ventana->Font, ventana->ForeColor, 34, 124);
+			agregarTextoCreditos(ventana, L"Herramientas de IA usadas", subtitulo, oro, 34, 211);
+			agregarTextoCreditos(ventana,
+				L"Gemini\nChatGPT\nElevenLabs\nCursor",
+				ventana->Font, ventana->ForeColor, 34, 245);
+			agregarTextoCreditos(ventana,
+				L"Generaci\u00f3n de ideas preliminares\nGeneraci\u00f3n de im\u00e1genes y GIF\nGeneraci\u00f3n de audios\nApoyo en la programaci\u00f3n del juego",
+				ventana->Font, ventana->ForeColor, 152, 245);
+
+			Button^ volver = gcnew Button();
+			volver->Name = L"volver";
+			volver->Text = L"Volver";
+			volver->SetBounds(34, 369, 155, 42);
+			volver->FlatStyle = FlatStyle::Flat;
+			volver->BackColor = Color::FromArgb(214, 168, 72);
+			volver->ForeColor = Color::FromArgb(32, 24, 18);
+			volver->Cursor = Cursors::Hand;
+			volver->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+			ventana->Controls->Add(volver);
+			ventana->CancelButton = volver;
+			ventana->AcceptButton = volver;
+			return ventana;
+		}
+
+		void agregarTextoCreditos(Form^ ventana, String^ texto, Drawing::Font^ fuente, Color color, int x, int y)
+		{
+			Label^ etiqueta = gcnew Label();
+			etiqueta->UseMnemonic = false;
+			etiqueta->AutoSize = true;
+			etiqueta->Text = texto;
+			etiqueta->Font = fuente;
+			etiqueta->ForeColor = color;
+			etiqueta->Location = System::Drawing::Point(x, y);
+			ventana->Controls->Add(etiqueta);
+		}
+
+		System::Void btnCreditos_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			Form^ ventana = crearCreditos();
+			try { ventana->ShowDialog(this); }
+			finally { delete ventana; }
 		}
 
 		System::Void btnSalir_Click(System::Object^ sender, System::EventArgs^ e)

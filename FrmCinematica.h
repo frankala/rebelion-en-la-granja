@@ -79,6 +79,21 @@ namespace RebelionGranja
 			fxHecho = false;
 		}
 
+		bool alistar()
+		{
+			if (imagen != nullptr) return total >= 1;
+			String^ ruta = buscarRuta();
+			if (ruta == nullptr) return false;
+			imagen = Image::FromFile(ruta);
+			total = imagen->GetFrameCount(FrameDimension::Time);
+			if (total < 1) return false;
+			indice = 0;
+			arranco = false;
+			armarEsperas();
+			mostrarCuadro();
+			return true;
+		}
+
 	protected:
 		~FrmCinematica()
 		{
@@ -115,7 +130,7 @@ namespace RebelionGranja
 		static bool esSalto(Keys tecla)
 		{
 			return tecla == Keys::E || tecla == Keys::Enter || tecla == Keys::Space
-				|| tecla == Keys::D3 || tecla == Keys::NumPad3;
+				|| tecla == Keys::D3 || tecla == Keys::NumPad3 || tecla == Keys::P;
 		}
 
 		String^ buscarRuta()
@@ -235,23 +250,11 @@ namespace RebelionGranja
 			this->MaximizedBounds = Screen::PrimaryScreen->Bounds;
 			this->Bounds = Screen::PrimaryScreen->Bounds;
 			this->WindowState = FormWindowState::Maximized;
-			String^ ruta = buscarRuta();
-			if (ruta == nullptr)
+			if (!alistar())
 			{
 				this->Close();
 				return;
 			}
-			imagen = Image::FromFile(ruta);
-			total = imagen->GetFrameCount(FrameDimension::Time);
-			if (total < 1)
-			{
-				this->Close();
-				return;
-			}
-			indice = 0;
-			arranco = false;
-			armarEsperas();
-			mostrarCuadro();
 			this->Invalidate();
 		}
 
@@ -301,7 +304,7 @@ namespace RebelionGranja
 		System::Void FrmCinematica_KeyDown(System::Object^ sender, KeyEventArgs^ e)
 		{
 			if (!puedeSaltar || enPausa) return;
-			if (esSalto(e->KeyCode) || e->KeyCode == Keys::P) this->Close();
+			if (esSalto(e->KeyCode)) this->Close();
 		}
 
 		System::Void FrmCinematica_KeyUp(System::Object^ sender, KeyEventArgs^ e)

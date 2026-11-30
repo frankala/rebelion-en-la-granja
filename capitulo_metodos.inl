@@ -19,6 +19,18 @@
 		saludEnemigo = 4;
 		herraduras = 6;
 		anchoMundo = 2880;
+		altoMundo = 720;
+		enJones = false;
+		pisoJones = 1;
+		relojCombate = 0;
+		derrota = false;
+		victoria = false;
+		boxer = NULL;
+		granjero = NULL;
+		accesoX = 5139;
+		accesoY = 1050;
+		accesoAncho = 339;
+		accesoAlto = 76;
 		vioHuellas = false;
 		vioSacos = false;
 		ambienteBoxer = false;
@@ -38,8 +50,6 @@
 		tieneLlavero = false;
 		almacenAbierto = false;
 		jonesVencido = false;
-		pruebaPlano = false;
-		pruebaLibro = false;
 		vioMuerteBoxer = false;
 		herraduraSuelo = false;
 		pildoraHallada = false;
@@ -75,7 +85,6 @@
 		checkpointY = 560;
 		golpesDuelo = 0;
 		finNivel = false;
-		planTrasVoz = false;
 		esperaPlan = 0;
 		iaUsos = 0;
 		anclasListas = false;
@@ -206,6 +215,7 @@
 			{
 				escenaId = "podio";
 				cerdo->ponerPies(1100, 460);
+				sentarAnimalesEnPodio();
 				aviso = textoBoxer();
 			}
 			return;
@@ -222,10 +232,11 @@
 		for (int i = 0; i < 5; i++) { int v = 0; in >> v; abiertas[i] = v != 0; }
 		terminado = false;
 		if (fase >= 2) { iniciarCamino(); return; }
-		if (finNivel) { fase = 1; escenaId = "podio"; return; }
+		if (finNivel) { fase = 1; escenaId = "podio"; sentarAnimalesEnPodio(); return; }
 		if (fase <= 0) return;
 		escenaId = "podio";
 		if (cerdo != NULL) cerdo->ponerPies(1100, 460);
+		sentarAnimalesEnPodio();
 		fondoCocidoId = "";
 		cortarCamara = true;
 		aviso = textoBoxer();
@@ -315,8 +326,35 @@
 		if (n == "Vaca") return 0;
 		if (n == "Gallina") return 1;
 		if (n == "Oveja") return 2;
-		if (n == "Cerdito") return 3;
+		if (animal->esCerdo()) return 3;
 		return -1;
+	}
+
+	Animal* animalParaBoxer()
+	{
+		if (cerdo == NULL) return NULL;
+		Animal* mejor = NULL;
+		bool mejorPendiente = false;
+		int mejorD = 0;
+		for (Animal* animal : animales)
+		{
+			if (animal->getEscena() != escenaId) continue;
+			int grupo = grupoDe(animal);
+			if (grupo < 0) continue;
+			int dx = cerdo->getPieX() - animal->getPieX();
+			int dy = cerdo->getPieY() - animal->getPieY();
+			int distancia = dx * dx + dy * dy;
+			if (distancia > 130 * 130) continue;
+			bool pendiente = !grupoOk[grupo];
+			if (mejor == NULL || (pendiente && !mejorPendiente)
+				|| (pendiente == mejorPendiente && distancia < mejorD))
+			{
+				mejor = animal;
+				mejorPendiente = pendiente;
+				mejorD = distancia;
+			}
+		}
+		return mejor;
 	}
 
 	string textoBoxer()
@@ -325,6 +363,12 @@
 		int faltan = 0;
 		for (int i = 0; i < 4; i++) if (!grupoOk[i]) faltan++;
 		if (faltan == 0) return "Los cuatro grupos vienen. En un momento, el plan.";
+		int grupo = grupoDe(animalParaBoxer());
+		if (grupo >= 0 && !grupoOk[grupo])
+		{
+			const char* nombres[] = { "las vacas", "las gallinas", "las ovejas", "los cerditos" };
+			return "E: hablar con " + string(nombres[grupo]);
+		}
 		return "Grupos por convencer: " + to_string(faltan) + ". Acercate y pulsa E.";
 	}
 
@@ -347,18 +391,7 @@
 	void hablarBoxer()
 	{
 		if (esperandoTexto || finNivel || esperaPlan != 0) return;
-		if (RebelionGranja::Sonido::vozActiva()) return;
-		Animal* mejor = NULL;
-		int mejorD = 130 * 130;
-		for (int i = 0; i < (int)animales.size(); i++)
-		{
-			if (animales[i]->getEscena() != escenaId) continue;
-			if (grupoDe(animales[i]) < 0) continue;
-			int dx = cerdo->getPieX() - animales[i]->getPieX();
-			int dy = cerdo->getPieY() - animales[i]->getPieY();
-			int d = dx * dx + dy * dy;
-			if (d < mejorD) { mejorD = d; mejor = animales[i]; }
-		}
+		Animal* mejor = animalParaBoxer();
 		if (mejor == NULL)
 		{
 			aviso = "Busca a las vacas, las gallinas, las ovejas o los cerditos.";
@@ -653,7 +686,6 @@
 			{
 				planYa = true;
 				esperaPlan = 1;
-				planTrasVoz = false;
 			}
 		}
 		guardarProgreso();
@@ -662,7 +694,6 @@
 	void responder(const string& bruto)
 	{
 		if (!esperandoTexto || grupoHabla < 0 || finNivel) return;
-		if (RebelionGranja::Sonido::vozActiva()) return;
 		string tipo = consultarTipo(bruto, grupoHabla);
 		bool ia = tipo.size() > 0;
 		if (!ia) tipo = clasificarLocal(bruto, grupoHabla);
@@ -826,6 +857,14 @@
 		}
 	}
 
+	void sentarAnimalesEnPodio()
+	{
+		for (int i = 0; i < (int)animales.size(); i++)
+			animales[i]->colocarEnPodio();
+		for (int i = 0; i < 5; i++) abiertas[i] = true;
+		anclasListas = false;
+	}
+
 	void iniciarBoxer()
 	{
 		fase = 1;
@@ -833,6 +872,7 @@
 		escenaId = "podio";
 		esperandoTexto = false;
 		if (cerdo != NULL) cerdo->ponerPies(1100, 460);
+		sentarAnimalesEnPodio();
 		cortarCamara = true;
 		fondoCocidoId = "";
 		aviso = "El Mayor ya no esta. La carreta vendra al amanecer por los marcados. Quiero saber que os detiene.";
@@ -846,7 +886,6 @@
 		fase = 1;
 		esperandoTexto = false;
 		esperaPlan = 0;
-		planTrasVoz = false;
 		aviso = "Fin del nivel 1. La promesa.";
 		guardarProgreso();
 	}
@@ -854,14 +893,7 @@
 	void tickCierre()
 	{
 		if (esperaPlan == 0 || finNivel) return;
-		bool suena = RebelionGranja::Sonido::vozActiva();
-		if (suena)
-		{
-			planTrasVoz = true;
-			return;
-		}
-		if (!planTrasVoz) return;
-		planTrasVoz = false;
+		if (!vozPendiente.empty() || RebelionGranja::Sonido::vozActiva()) return;
 		if (esperaPlan == 1)
 		{
 			esperaPlan = 2;
@@ -898,6 +930,7 @@
 	{
 		Bitmap^ hoja = emocionHoja[grupo];
 		if (hoja == nullptr || animal == NULL) return false;
+		if (grupo == 3 && animal->getNombre() != "Cerdito") return false;
 		int celda = grupoOk[grupo] ? 4 : poseCelda[grupo];
 		if (celda < 0) celda = 0;
 		if (celda > 4) celda = 4;
@@ -1048,10 +1081,10 @@
 			if (!vioHuellas || !vioSacos)
 				aviso = "Antes de la puerta, mira las huellas y los sacos.";
 			else
-				aviso = "La cabaña esta delante. Espacio lanza una herradura. El piso de dentro aun no abre.";
+				aviso = "La cabana esta delante. Camina hasta la puerta y pulsa E.";
 			return;
 		}
-		aviso = "Sigue las huellas. Espacio lanza una herradura, una sola vez por pulsacion.";
+		aviso = "Sigue las huellas. En este camino Boxer solo camina.";
 	}
 
 	void pasoCamino()
@@ -1111,6 +1144,10 @@
 	}
 
 	bool enCamino() { return escenaId == "n2_camino_alba"; }
+	bool enGranjaAnimal() { return escenaId == "n2_granja_animal"; }
+	bool enExilio() { return escenaId == "n3_pueblo_exilio"; }
+	int getPanelRegla() { return panelRegla; }
+	int getTotalMandamientos() { return cantidadMandamientos; }
 	string getEscenaId() { return escenaId; }
 	int getFase() { return fase; }
 	int getSalud() { return salud; }

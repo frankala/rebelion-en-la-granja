@@ -1,0 +1,8 @@
+# piso;id;pieX;pieY;ejeMarcha;minMarcha;maxMarcha;sentidoInicial;tiroFijo;vidas
+1;humano_1;850;1285;X;850;2180;Derecha;Abajo;1
+1;humano_2;5200;2490;X;2800;5200;Izquierda;Arriba;1
+1;humano_3;2600;1180;Y;1180;2420;Abajo;Izquierda;1
+1;humano_4;4400;2270;Y;1150;2420;Arriba;Derecha;1
+2;humano_5;800;1550;X;800;2240;Derecha;Abajo;1
+2;humano_6;4090;1090;Y;1030;2290;Abajo;Izquierda;1
+2;jones;2960;1649;Ninguno;0;0;Abajo;Ocho direcciones;3

@@ -40,6 +40,17 @@ public:
 		anclar();
 	}
 
+	void cambiarTamano(int nuevoAncho, int nuevoAlto)
+	{
+		int px = getPieX(), py = getPieY();
+		ancho = nuevoAncho;
+		alto = nuevoAlto;
+		ponerPies(px, py);
+		anclar();
+	}
+
+	void cambiarRitmo(int paso) { velocidad = paso; }
+
 	Direccion getDireccion() { return direccion; }
 	void mirarHacia(int dir) { mirarAtlas(dir); }
 
